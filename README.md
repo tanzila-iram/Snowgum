@@ -10,7 +10,12 @@ Its using a startup template [check here](https://github.com/spree/spree_starter
 This a dockerized [Spree Commerce](https://spreecommerce.org) application template ready to for local development and deployment to cloud providers.
 
 # Spree MVC and API generate
-Admin dashboard view generate `rails g spree:backend:copy_views` 
+
+
+| Command | Description |
+| ------ | ------ |
+| `rails g spree:backend:copy_views` | Admin dashboard view generate |
+| `bin/rails generate --help` | See all Spree command |
 
 Want to customise Spree? [Link here](https://stackoverflow.com/questions/37533643/how-do-i-customize-the-views-for-spree)
 
