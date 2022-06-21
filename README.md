@@ -2,12 +2,22 @@
 Spree - 4.4 Rails bakend-api application for vue-storefront2
 
 # Run and Install
- Need Ruby version `3.0.3`, Rails version `6.1.4.4`
+ Need Ruby version `3.0.3`, Rails version `6.1.4.4`, Node version ``
 
 Simply run(no dockerize run) `bin/setup-no-docker`
 Its using a startup template [check here](https://github.com/spree/spree_starter)
 
 This a dockerized [Spree Commerce](https://spreecommerce.org) application template ready to for local development and deployment to cloud providers.
+
+# Spree MVC and API generate
+
+
+| Command | Description |
+| ------ | ------ |
+| `rails g spree:backend:copy_views` | Admin dashboard view generate |
+| `bin/rails generate --help` | See all Spree command |
+
+Want to customise Spree? [Link here](https://stackoverflow.com/questions/37533643/how-do-i-customize-the-views-for-spree)
 
 ## Deploy in the cloud
 
