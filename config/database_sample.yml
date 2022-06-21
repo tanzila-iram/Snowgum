@@ -1,0 +1,23 @@
+default: &default
+  adapter: <%= ENV.fetch('DB_ADAPTER') { 'postgresql' } %>
+  encoding: unicode
+  username: pg_username
+  password: pg_password
+  pool: 5
+
+development:
+  <<: *default
+  database: snowgum_development
+  host: <%= ENV.fetch('DB_HOST', 'localhost') %>
+  port: <%= ENV.fetch('DB_PORT', '5432') %>
+
+test:
+  <<: *default
+  database: snowgum_test
+  host: <%= ENV.fetch('DB_HOST', 'localhost') %>
+  port: <%= ENV.fetch('DB_PORT', '5432') %>
+
+production:
+  <<: *default
+  url: <%= ENV['DATABASE_URL'] %>
+  pool: <%= ENV["DB_POOL"] || ENV['MAX_THREADS'] || 25 %>
