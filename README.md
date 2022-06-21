@@ -1,13 +1,14 @@
+<img src="https://img.shields.io/static/v1?label=Build&message=success&color=success" alt="build success" /> <img src="https://img.shields.io/static/v1?label=Spree&message=4.4&color=blue" alt="Spree version" /> 
+
 # Snowgum
-Spree - 4.4 Rails bakend-api application for vue-storefront2
+Store application, Rails API based with Spree 4.4 using for Vue-storefront2.
 
 # Run and Install
- Need Ruby version `3.0.3`, Rails version `6.1.4.4`, Node version ``
+<img src="https://img.shields.io/static/v1?label=Ruby&message=3.0.3&color=red" alt="Ruby version" /> <img src="https://img.shields.io/static/v1?label=Rails&message=6.1.4.4&color=red" alt="Rails version" /> <img src="https://img.shields.io/static/v1?label=Node&message=18.2.0&color=blueviolet" alt="Node version" />
+
+Need Ruby version `3.0.3`, Rails version `6.1.4.4`, Node version `18.2.0`
 
 Simply run(no dockerize run) `bin/setup-no-docker`
-Its using a startup template [check here](https://github.com/spree/spree_starter)
-
-This a dockerized [Spree Commerce](https://spreecommerce.org) application template ready to for local development and deployment to cloud providers.
 
 # Spree MVC and API generate
 
@@ -141,4 +142,5 @@ docker-compose restart
 | MEMCACHED_POOL_SIZE | memcache connection pool | 5 |
 | SENDGRID_API_KEY | API key to interface Sendgrid API | |
 
-
+## Help Link
+Its using a startup template [check here](https://github.com/spree/spree_starter)
