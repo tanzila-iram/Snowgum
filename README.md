@@ -1,4 +1,11 @@
-# Spree Starter
+# Snowgum
+Spree - 4.4 Rails bakend-api application for vue-storefront2
+
+# Run and Install
+ Need Ruby version `3.0.3`, Rails version `6.1.4.4`
+
+Simply run(no dockerize run) `bin/setup-no-docker`
+Its using a startup template [check here](https://github.com/spree/spree_starter)
 
 This a dockerized [Spree Commerce](https://spreecommerce.org) application template ready to for local development and deployment to cloud providers.
 
@@ -124,21 +131,4 @@ docker-compose restart
 | MEMCACHED_POOL_SIZE | memcache connection pool | 5 |
 | SENDGRID_API_KEY | API key to interface Sendgrid API | |
 
-## License
 
-Spree Starter (formerly Spark Starter Kit) is copyright © 2015-2021
-[Spark Solutions Sp. z o.o.][spark]. It is free software,
-and may be redistributed under the terms specified in the
-[LICENSE](LICENSE.md) file.
-
-## About Spark Solutions
-
-[![Spark Solutions](http://sparksolutions.co/wp-content/uploads/2015/01/logo-ss-tr-221x100.png)][spark]
-
-Spree Starter is maintained and funded by [Spark Solutions Sp. z o.o.](http://sparksolutions.co?utm_source=github)
-The names and logos are trademarks of Spark Solutions Sp. z o.o.
-
-We are passionate about open source software.
-We are [available for hire][spark].
-
-[spark]:http://sparksolutions.co?utm_source=github
