@@ -1,7 +1,7 @@
 default: &default
   adapter: <%= ENV.fetch('DB_ADAPTER') { 'postgresql' } %>
   encoding: unicode
-  username: pg_username
+  username: pg_username 
   password: pg_password
   pool: 5
 
