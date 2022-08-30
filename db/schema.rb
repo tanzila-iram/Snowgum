@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_12_03_185387) do
+ActiveRecord::Schema.define(version: 2022_08_23_042105) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -96,6 +96,9 @@ ActiveRecord::Schema.define(version: 2021_12_03_185387) do
     t.string "label"
     t.jsonb "public_metadata"
     t.jsonb "private_metadata"
+    t.boolean "authority_to_leave"
+    t.string "business_name"
+    t.datetime "billing_changed_at", default: "2020-01-01 00:00:00"
     t.index ["country_id"], name: "index_spree_addresses_on_country_id"
     t.index ["deleted_at"], name: "index_spree_addresses_on_deleted_at"
     t.index ["firstname"], name: "index_addresses_on_firstname"
@@ -536,6 +539,9 @@ ActiveRecord::Schema.define(version: 2021_12_03_185387) do
     t.boolean "store_owner_notification_delivered"
     t.jsonb "public_metadata"
     t.jsonb "private_metadata"
+    t.string "affiliate_code"
+    t.boolean "ftp_generated", default: true
+    t.datetime "ftp_generated_at", default: "1970-01-01 00:00:00"
     t.index ["approver_id"], name: "index_spree_orders_on_approver_id"
     t.index ["bill_address_id"], name: "index_spree_orders_on_bill_address_id"
     t.index ["canceler_id"], name: "index_spree_orders_on_canceler_id"
@@ -681,6 +687,11 @@ ActiveRecord::Schema.define(version: 2021_12_03_185387) do
     t.datetime "discontinue_on"
     t.jsonb "public_metadata"
     t.jsonb "private_metadata"
+    t.boolean "wholesale_only", default: false
+    t.decimal "wholesale_price", precision: 10, scale: 2
+    t.boolean "member_only", default: false
+    t.decimal "member_price", precision: 10, scale: 2
+    t.boolean "gift_card", default: false
     t.index ["available_on"], name: "index_spree_products_on_available_on"
     t.index ["deleted_at"], name: "index_spree_products_on_deleted_at"
     t.index ["discontinue_on"], name: "index_spree_products_on_discontinue_on"
@@ -1346,6 +1357,9 @@ ActiveRecord::Schema.define(version: 2021_12_03_185387) do
     t.string "confirmation_token"
     t.datetime "confirmed_at"
     t.datetime "confirmation_sent_at"
+    t.string "first_name"
+    t.string "last_name"
+    t.string "stamina_customer_number"
     t.index ["bill_address_id"], name: "index_spree_users_on_bill_address_id"
     t.index ["deleted_at"], name: "index_spree_users_on_deleted_at"
     t.index ["email"], name: "email_idx_unique", unique: true
