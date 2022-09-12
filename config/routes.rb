@@ -8,5 +8,8 @@ Rails.application.routes.draw do
     username == Rails.application.secrets.sidekiq_username &&
       password == Rails.application.secrets.sidekiq_password
   end
+
   mount Sidekiq::Web, at: '/sidekiq'
+
+  post '/tinymce_assets' => 'tinymce_assets#create'
 end
