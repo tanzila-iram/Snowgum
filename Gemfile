@@ -103,3 +103,4 @@ gem 'oj'
 gem 'sassc', github: 'sass/sassc-ruby', group: :development
 
 gem 'activerecord-import'
+gem 'tinymce-rails', '~> 6.1'

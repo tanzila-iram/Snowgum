@@ -627,7 +627,7 @@ GEM
     tilt (2.0.10)
     timecop (0.9.4)
     timers (4.3.3)
-    tinymce-rails (5.10.2)
+    tinymce-rails (6.2.0)
       railties (>= 3.1.1)
     turbo-rails (1.0.1)
       actionpack (>= 6.0.0)
@@ -704,6 +704,7 @@ DEPENDENCIES
   spring
   stackprof
   terser
+  tinymce-rails (~> 6.1)
   vcr
   web-console (~> 4.0)
   webmock
