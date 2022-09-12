@@ -79,6 +79,10 @@ gem 'spree_auth_devise'
 gem 'spree_i18n', '>= 5.0'
 gem 'spree_dev_tools', require: false, group: %w[test development]
 
+# Spree extensions
+gem 'deface'
+gem 'spree_virtual_gift_card', github: 'ShopFelixGray/spree_virtual_gift_card', branch: '4-0'
+
 # Sentry Client
 gem 'sentry-raven'
 

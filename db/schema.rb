@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_12_03_185387) do
+ActiveRecord::Schema.define(version: 2022_09_12_034555) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -681,6 +681,7 @@ ActiveRecord::Schema.define(version: 2021_12_03_185387) do
     t.datetime "discontinue_on"
     t.jsonb "public_metadata"
     t.jsonb "private_metadata"
+    t.boolean "gift_card", default: false
     t.index ["available_on"], name: "index_spree_products_on_available_on"
     t.index ["deleted_at"], name: "index_spree_products_on_deleted_at"
     t.index ["discontinue_on"], name: "index_spree_products_on_discontinue_on"
@@ -1380,6 +1381,32 @@ ActiveRecord::Schema.define(version: 2021_12_03_185387) do
     t.index ["sku"], name: "index_spree_variants_on_sku"
     t.index ["tax_category_id"], name: "index_spree_variants_on_tax_category_id"
     t.index ["track_inventory"], name: "index_spree_variants_on_track_inventory"
+  end
+
+  create_table "spree_virtual_gift_cards", id: :serial, force: :cascade do |t|
+    t.integer "purchaser_id"
+    t.integer "redeemer_id"
+    t.integer "store_credit_id"
+    t.integer "amount"
+    t.string "currency"
+    t.string "redemption_code"
+    t.datetime "redeemed_at"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+    t.integer "line_item_id"
+    t.string "recipient_name"
+    t.string "recipient_email"
+    t.text "gift_message"
+    t.string "purchaser_name"
+    t.boolean "redeemable", default: false
+    t.date "send_email_at"
+    t.datetime "sent_at"
+    t.datetime "deactivated_at"
+    t.integer "inventory_unit_id"
+    t.index ["line_item_id"], name: "index_spree_virtual_gift_cards_on_line_item_id"
+    t.index ["redeemed_at"], name: "index_spree_virtual_gift_cards_on_redeemed_at"
+    t.index ["redemption_code"], name: "index_spree_virtual_gift_cards_on_redemption_code"
+    t.index ["send_email_at"], name: "index_spree_virtual_gift_cards_on_send_email_at"
   end
 
   create_table "spree_webhooks_events", force: :cascade do |t|
