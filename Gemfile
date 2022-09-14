@@ -79,6 +79,9 @@ gem 'spree_auth_devise'
 gem 'spree_i18n', '>= 5.0'
 gem 'spree_dev_tools', require: false, group: %w[test development]
 
+# Spree extensions
+gem 'spree_related_products', github: 'spree-contrib/spree_related_products'
+
 # Sentry Client
 gem 'sentry-raven'
 
