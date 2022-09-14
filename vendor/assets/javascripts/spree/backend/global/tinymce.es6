@@ -7,6 +7,6 @@ document.addEventListener("spree:load", function() {
     menubar: false,
     toolbar: 'undo redo | styleselect | bold italic link forecolor backcolor | alignleft aligncenter alignright alignjustify | table | bullist numlist outdent indent | image | code ',
     images_upload_url: '/tinymce_assets',
-    images_upload_credentials: true
+    convert_urls: false
   });
 });
