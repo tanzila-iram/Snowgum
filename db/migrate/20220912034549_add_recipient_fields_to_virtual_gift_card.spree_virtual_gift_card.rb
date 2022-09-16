@@ -1,0 +1,9 @@
+# This migration comes from spree_virtual_gift_card (originally 20151013172931)
+class AddRecipientFieldsToVirtualGiftCard < ActiveRecord::Migration[4.2]
+  def change
+    add_column :spree_virtual_gift_cards, :recipient_name, :string
+    add_column :spree_virtual_gift_cards, :recipient_email, :string
+    add_column :spree_virtual_gift_cards, :gift_message, :text
+    add_column :spree_virtual_gift_cards, :purchaser_name, :string
+  end
+end

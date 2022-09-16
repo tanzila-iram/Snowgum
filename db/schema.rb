@@ -1416,6 +1416,32 @@ ActiveRecord::Schema.define(version: 2022_09_14_062358) do
     t.index ["track_inventory"], name: "index_spree_variants_on_track_inventory"
   end
 
+  create_table "spree_virtual_gift_cards", id: :serial, force: :cascade do |t|
+    t.integer "purchaser_id"
+    t.integer "redeemer_id"
+    t.integer "store_credit_id"
+    t.integer "amount"
+    t.string "currency"
+    t.string "redemption_code"
+    t.datetime "redeemed_at"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+    t.integer "line_item_id"
+    t.string "recipient_name"
+    t.string "recipient_email"
+    t.text "gift_message"
+    t.string "purchaser_name"
+    t.boolean "redeemable", default: false
+    t.date "send_email_at"
+    t.datetime "sent_at"
+    t.datetime "deactivated_at"
+    t.integer "inventory_unit_id"
+    t.index ["line_item_id"], name: "index_spree_virtual_gift_cards_on_line_item_id"
+    t.index ["redeemed_at"], name: "index_spree_virtual_gift_cards_on_redeemed_at"
+    t.index ["redemption_code"], name: "index_spree_virtual_gift_cards_on_redemption_code"
+    t.index ["send_email_at"], name: "index_spree_virtual_gift_cards_on_send_email_at"
+  end
+
   create_table "spree_webhooks_events", force: :cascade do |t|
     t.integer "execution_time"
     t.string "name", null: false
