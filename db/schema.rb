@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_09_12_034555) do
+ActiveRecord::Schema.define(version: 2022_09_18_233743) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -302,6 +302,34 @@ ActiveRecord::Schema.define(version: 2022_09_12_034555) do
     t.text "preferences"
     t.index ["active"], name: "index_spree_gateways_on_active"
     t.index ["test_mode"], name: "index_spree_gateways_on_test_mode"
+  end
+
+  create_table "spree_gift_card_transactions", force: :cascade do |t|
+    t.decimal "amount", precision: 6, scale: 2
+    t.bigint "gift_card_id"
+    t.bigint "order_id"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.string "action"
+    t.string "authorization_code"
+    t.index ["gift_card_id"], name: "index_spree_gift_card_transactions_on_gift_card_id"
+    t.index ["order_id"], name: "index_spree_gift_card_transactions_on_order_id"
+  end
+
+  create_table "spree_gift_cards", force: :cascade do |t|
+    t.integer "variant_id", null: false
+    t.integer "line_item_id"
+    t.string "email", null: false
+    t.string "name"
+    t.text "note"
+    t.string "code", null: false
+    t.datetime "sent_at"
+    t.decimal "current_value", precision: 8, scale: 2, null: false
+    t.decimal "original_value", precision: 8, scale: 2, null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.decimal "authorized_amount", precision: 8, scale: 2, default: "0.0", null: false
+    t.boolean "enabled", default: false
   end
 
   create_table "spree_inventory_units", force: :cascade do |t|
@@ -681,7 +709,7 @@ ActiveRecord::Schema.define(version: 2022_09_12_034555) do
     t.datetime "discontinue_on"
     t.jsonb "public_metadata"
     t.jsonb "private_metadata"
-    t.boolean "gift_card", default: false
+    t.boolean "is_gift_card", default: false, null: false
     t.index ["available_on"], name: "index_spree_products_on_available_on"
     t.index ["deleted_at"], name: "index_spree_products_on_deleted_at"
     t.index ["discontinue_on"], name: "index_spree_products_on_discontinue_on"
@@ -1381,32 +1409,6 @@ ActiveRecord::Schema.define(version: 2022_09_12_034555) do
     t.index ["sku"], name: "index_spree_variants_on_sku"
     t.index ["tax_category_id"], name: "index_spree_variants_on_tax_category_id"
     t.index ["track_inventory"], name: "index_spree_variants_on_track_inventory"
-  end
-
-  create_table "spree_virtual_gift_cards", id: :serial, force: :cascade do |t|
-    t.integer "purchaser_id"
-    t.integer "redeemer_id"
-    t.integer "store_credit_id"
-    t.integer "amount"
-    t.string "currency"
-    t.string "redemption_code"
-    t.datetime "redeemed_at"
-    t.datetime "created_at"
-    t.datetime "updated_at"
-    t.integer "line_item_id"
-    t.string "recipient_name"
-    t.string "recipient_email"
-    t.text "gift_message"
-    t.string "purchaser_name"
-    t.boolean "redeemable", default: false
-    t.date "send_email_at"
-    t.datetime "sent_at"
-    t.datetime "deactivated_at"
-    t.integer "inventory_unit_id"
-    t.index ["line_item_id"], name: "index_spree_virtual_gift_cards_on_line_item_id"
-    t.index ["redeemed_at"], name: "index_spree_virtual_gift_cards_on_redeemed_at"
-    t.index ["redemption_code"], name: "index_spree_virtual_gift_cards_on_redemption_code"
-    t.index ["send_email_at"], name: "index_spree_virtual_gift_cards_on_send_email_at"
   end
 
   create_table "spree_webhooks_events", force: :cascade do |t|
