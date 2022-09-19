@@ -81,6 +81,7 @@ gem 'spree_dev_tools', require: false, group: %w[test development]
 
 # Spree extensions
 gem 'spree_related_products', github: 'spree-contrib/spree_related_products'
+gem 'spree_slider', github: 'spree-contrib/spree_slider'
 
 # Sentry Client
 gem 'sentry-raven'
