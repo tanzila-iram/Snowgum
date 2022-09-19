@@ -105,4 +105,6 @@ gem 'oj'
 # Fix SCSS errors with Ruby 3 on MacOS
 gem 'sassc', github: 'sass/sassc-ruby', group: :development
 
+gem 'deface'
+gem 'spree_gift_card', git: 'https://github.com/olympusone/spree_gift_card'
 gem 'tinymce-rails', '~> 6.1'

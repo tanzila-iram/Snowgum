@@ -8,3 +8,6 @@ Spree::Webhooks.disable_webhooks do
     require file
   end
 end
+
+
+SpreeVirtualGiftCard::Engine.load_seed if defined?(SpreeVirtualGiftCard::Engine)
