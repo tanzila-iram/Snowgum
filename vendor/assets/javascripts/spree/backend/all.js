@@ -6,4 +6,4 @@
 //
 //= require spree/backend
 //= require_tree .
-//= require spree/backend/spree_virtual_gift_card
+//= require spree/backend/spree_gift_card

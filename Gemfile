@@ -79,11 +79,6 @@ gem 'spree_auth_devise'
 gem 'spree_i18n', '>= 5.0'
 gem 'spree_dev_tools', require: false, group: %w[test development]
 
-# Spree extensions
-gem 'spree_related_products', github: 'spree-contrib/spree_related_products'
-gem 'deface'
-gem 'spree_virtual_gift_card', github: 'ShopFelixGray/spree_virtual_gift_card', branch: '4-0'
-
 # Sentry Client
 gem 'sentry-raven'
 
@@ -108,4 +103,7 @@ gem 'oj'
 gem 'sassc', github: 'sass/sassc-ruby', group: :development
 
 gem 'activerecord-import'
+gem 'deface'
+gem 'spree_gift_card', git: 'https://github.com/olympusone/spree_gift_card'
+gem 'spree_related_products', github: 'spree-contrib/spree_related_products'
 gem 'tinymce-rails', '~> 6.1'
