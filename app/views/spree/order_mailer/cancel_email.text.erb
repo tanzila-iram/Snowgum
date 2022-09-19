@@ -1,0 +1,22 @@
+Dear <%= @order.billing_address.first_name %>,
+
+Your order has been CANCELLED. Please retain this cancellation information for your records
+
+<% @order.line_items.each do |item| %>
+  <%= item.variant.sku %> <%= raw(item.variant.product.name) %> <%= raw(item.variant.options_text) -%> (<%=item.quantity%>) <%= Spree.t('at_symbol') %> <%= item.single_money %> = <%= item.display_amount %>
+<% end %>
+
+<% @order.adjustments.eligible.each do |adjustment| %>
+  <%= raw(adjustment.label) %> <%= adjustment.display_amount %>
+<% end %>
+
+Postage: $<%= @order.shipments.first.cost.to_f %>
+Total: <%= @order.display_total %>
+
+We have refunded the amount in the manner in which it was originally paid. Please allow 3-5 working days for a refund to appear on your statement.
+
+
+Yours faithfully,
+
+Team @ <%= SITE_TITLE %>
+<%= CLIENT_DETAILS[:website] %>

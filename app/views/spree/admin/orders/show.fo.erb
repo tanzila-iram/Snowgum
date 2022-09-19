@@ -1,0 +1,442 @@
+<% order = OrderDecorator.new(@order) %>
+<?xml version="1.0"?>
+<fo:root xmlns:fo="http://www.w3.org/1999/XSL/Format">
+  <fo:layout-master-set>
+    <fo:simple-page-master master-name="content" margin-bottom="1.2cm"
+      page-width="210mm" page-height="297mm">
+      <fo:region-body margin-top="20pt" margin-left="40pt" margin-right="40pt"
+        margin-bottom="30pt" />
+    </fo:simple-page-master>
+  </fo:layout-master-set>
+  <fo:page-sequence master-reference="content">
+    <fo:flow flow-name="xsl-region-body" font-size="10pt">
+
+
+      <fo:table table-layout="fixed" width="100%" margin-bottom="1em">
+        <fo:table-column column-width="40%" />
+        <fo:table-column column-width="60%" />
+
+        <fo:table-body>
+          <fo:table-cell display-align="after">
+            <fo:block>
+              Inspire Apparel Pty Ltd
+            </fo:block>
+            <fo:block>
+              Trading as <%= SITE_TITLE %>
+            </fo:block>
+            <fo:block>
+              ABN <%= CLIENT_DETAILS[:abn] %>
+            </fo:block>
+            <fo:block>
+              Phone: <%= CLIENT_DETAILS[:phone] %>
+            </fo:block>
+            <fo:block>
+              Email:
+              <fo:basic-link color="blue" external-destination="mailto:<%= CLIENT_DETAILS[:email] %>">
+                <%= CLIENT_DETAILS[:email] %>
+             </fo:basic-link>
+            </fo:block>
+          </fo:table-cell>
+          <fo:table-cell>
+            <fo:block text-align="right">
+
+            </fo:block>
+          </fo:table-cell>
+        </fo:table-body>
+      </fo:table>
+      <fo:block border-after-style="inset" border-after-width="1.5pt" border-before-width="5pt"
+          text-align="center" margin-bottom="5pt" />
+
+      <fo:table table-layout="fixed" width="100%">
+        <fo:table-column column-width="33%" />
+        <fo:table-column column-width="33%" />
+        <fo:table-column column-width="34%" />
+
+        <fo:table-body>
+          <fo:table-cell>
+            <fo:block margin-bottom="1em" font-weight="bold">
+              Billing Address
+            </fo:block>
+            <%# if @order.billing_address.business_name.present? %>
+              <fo:block>
+                <%#= @order.billing_address.business_name %>
+              </fo:block>
+            <%# end %>
+            <fo:block>
+              <%= order.billing_name %>
+            </fo:block>
+            <fo:block>
+              <%= @order.billing_address.address1 %>
+            </fo:block>
+            <% unless @order.billing_address.address2.empty? %>
+              <fo:block>
+                <%= @order.billing_address.address2 %>
+              </fo:block>
+            <% end %>
+            <fo:block>
+              <%= @order.billing_address.city %>
+            </fo:block>
+            <fo:block>
+              <%= order.billing_state_country %> <%= @order.billing_address.zipcode %>
+            </fo:block>
+          </fo:table-cell>
+
+          <fo:table-cell>
+            <fo:block margin-bottom="1em" font-weight="bold">
+              Shipping Address
+            </fo:block>
+            <%# if @order.billing_address.business_name.present? %>
+              <fo:block>
+                <%#= @order.billing_address.business_name %>
+              </fo:block>
+            <%# end %>
+            <fo:block>
+              <%= order.shipping_name %>
+            </fo:block>
+            <fo:block>
+              <%= @order.shipping_address.address1 %>
+            </fo:block>
+            <% unless @order.shipping_address.address2.empty? %>
+              <fo:block>
+                <%= @order.shipping_address.address2 %>
+              </fo:block>
+            <% end %>
+            <fo:block>
+              <%= @order.shipping_address.city %>
+            </fo:block>
+            <fo:block>
+              <%= order.shipping_state_country %> <%= @order.shipping_address.zipcode %>
+            </fo:block>
+          </fo:table-cell>
+
+          <fo:table-cell>
+            <fo:block text-align="right">
+              <fo:block font-size="26px" font-weight="bold">
+                <% if @order.user.try(:is_wholesaler?) %>
+                  Order Confirmation
+                <% else %>
+                  Tax Invoice
+                <% end %>
+              </fo:block>
+              <fo:block>
+                <fo:inline font-weight="bold">Order Number</fo:inline> SGM-<%= @order.number %>
+              </fo:block>
+              <fo:block>
+                <fo:inline font-weight="bold">Order Date</fo:inline>
+                <%= @order.completed_at.strftime("%d/%m/%Y") %>
+              </fo:block>
+            </fo:block>
+          </fo:table-cell>
+        </fo:table-body>
+      </fo:table>
+      <fo:block border-after-style="inset" border-after-width="1.5pt" border-before-width="5pt"
+          text-align="center" margin-bottom="15pt" margin-top="5pt" />
+
+      <fo:table table-layout="fixed" width="100%" font-size="10pt" margin-bottom="1em">
+        <fo:table-column column-width="12%" />
+        <fo:table-column column-width="43%" />
+        <fo:table-column column-width="12%" />
+        <fo:table-column column-width="20%" />
+        <fo:table-column column-width="13%" />
+
+        <fo:table-header font-weight="bold" font-size="10pt">
+          <fo:table-cell padding="5px" background-color="#ebebeb" border-color="white" border="solid">
+            <fo:block>
+              Code(SKU)
+            </fo:block>
+          </fo:table-cell>
+          <fo:table-cell padding="5px" background-color="#ebebeb" border-color="white" border="solid">
+            <fo:block>
+              Name
+            </fo:block>
+          </fo:table-cell>
+          <fo:table-cell padding="5px" background-color="#ebebeb" border-color="white" border="solid">
+            <fo:block>
+              Price(<%= @order.currency %>)
+            </fo:block>
+          </fo:table-cell>
+          <fo:table-cell padding="5px" background-color="#ebebeb" border-color="white" border="solid">
+            <fo:block>
+              Units
+            </fo:block>
+          </fo:table-cell>
+          <fo:table-cell padding="5px" background-color="#ebebeb" border-color="white" border="solid">
+            <fo:block>
+              Total(<%= @order.currency %>)
+            </fo:block>
+          </fo:table-cell>
+        </fo:table-header>
+
+        <fo:table-body>
+          <% @order.line_items.each do |li| %>
+            <fo:table-row>
+              <fo:table-cell padding="5px">
+                <fo:block>
+                  <%= li.variant.sku %>
+                </fo:block>
+              </fo:table-cell>
+              <fo:table-cell padding="5px">
+                <fo:block>
+                  <%= li.variant.product.name %>
+                </fo:block>
+                <fo:block>
+                  <%= variant_options(li.variant) %>
+                </fo:block>
+              </fo:table-cell>
+              <fo:table-cell padding="5px" text-align="right">
+                <fo:block>
+                  <%= number_to_currency li.price %>
+                </fo:block>
+              </fo:table-cell>
+              <fo:table-cell padding="5px" text-align="right">
+                <fo:block>
+                  <%= li.quantity %>
+                </fo:block>
+              </fo:table-cell>
+              <fo:table-cell padding="5px" text-align="right">
+                <fo:block>
+                  <%= number_to_currency li.amount %><%= ' *' if li.tax_category.try(:tax_code) == 'GST Free' %>
+                </fo:block>
+              </fo:table-cell>
+            </fo:table-row>
+          <% end %>
+
+          <fo:table-row border-before-width="1.5px" border-before-style="inset" border-color="#ebebeb">
+            <fo:table-cell padding="5px">
+              <fo:block>
+              </fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="5px">
+              <fo:block>
+              </fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="5px">
+              <fo:block>
+              </fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="5px" text-align="right" background-color="#ebebeb" border="solid"
+                border-color="white">
+              <fo:block>
+                Sub Total (<%= @order.currency %>):
+              </fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="5px" background-color="#ebebeb" border="solid" border-color="white"
+                text-align="right">
+              <fo:block>
+                <%= number_to_currency @order.item_total %>
+              </fo:block>
+            </fo:table-cell>
+          </fo:table-row>
+
+          <fo:table-row border-before-width="1.5px" border-before-style="inset" border-color="#ebebeb">
+            <fo:table-cell number-columns-spanned="2" padding="5px">
+              <fo:block>
+                <%= @order.shipments.first.shipping_method.name %>
+              </fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="5px">
+              <fo:block>
+              </fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="5px" text-align="right" background-color="#ebebeb" border="solid"
+                border-color="white">
+              <fo:block>
+                Shipping (<%= @order.currency %>):
+              </fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="5px" background-color="#ebebeb" border="solid" border-color="white"
+                text-align="right">
+              <fo:block>
+                <%= number_to_currency @order.shipment_total %>
+              </fo:block>
+            </fo:table-cell>
+          </fo:table-row>
+
+          <% shipment_adjustments = @order.shipment_adjustments.eligible.promotion %>
+          <% if shipment_adjustments.any? %>
+            <% shipment_adjustments.group_by(&:label).each do |label, adjustments| %>
+              <fo:table-row border-before-width="1.5px" border-before-style="inset" border-color="#ebebeb">
+                <fo:table-cell number-columns-spanned="2" padding="5px">
+                  <fo:block>
+                    <%= label %>
+                  </fo:block>
+                </fo:table-cell>
+                <fo:table-cell padding="5px">
+                  <fo:block>
+                  </fo:block>
+                </fo:table-cell>
+                <fo:table-cell padding="5px" text-align="right" background-color="#ebebeb" border="solid" border-color="white">
+                  <fo:block>
+                    Shipping Adjustment (<%= @order.currency %>):
+                  </fo:block>
+                </fo:table-cell>
+                <fo:table-cell padding="5px" background-color="#ebebeb" border="solid" border-color="white" text-align="right">
+                  <fo:block>
+                    <%= Spree::Money.new(adjustments.sum(&:amount),
+                      currency: adjustments.first.order.try(:currency)) %>
+                  </fo:block>
+                </fo:table-cell>
+              </fo:table-row>
+            <% end %>
+          <% end %>
+
+          <% adjustments = @order.adjustments.eligible %>
+          <% if adjustments.any? %>
+            <% adjustments.group_by(&:label).each do |label, adjustments| %>
+              <fo:table-row border-before-width="1.5px" border-before-style="inset" border-color="#ebebeb">
+                <fo:table-cell number-columns-spanned="2" padding="5px">
+                  <fo:block>
+                    <%= label %>
+                  </fo:block>
+                </fo:table-cell>
+                <fo:table-cell padding="5px">
+                  <fo:block>
+                  </fo:block>
+                </fo:table-cell>
+                <fo:table-cell padding="5px" text-align="right" background-color="#ebebeb" border="solid" border-color="white">
+                  <fo:block>
+                    Order Adjustment (<%= @order.currency %>):
+                  </fo:block>
+                </fo:table-cell>
+                <fo:table-cell padding="5px" background-color="#ebebeb" border="solid" border-color="white" text-align="right">
+                  <fo:block>
+                    <%= Spree::Money.new(adjustments.sum(&:amount),
+                      currency: adjustments.first.order.try(:currency)) %>
+                  </fo:block>
+                </fo:table-cell>
+              </fo:table-row>
+            <% end %>
+          <% end %>
+
+          <fo:table-row border-before-width="1.5px" border-before-style="inset" border-color="#ebebeb">
+            <fo:table-cell number-columns-spanned="2" padding="5px">
+              <fo:block>
+              </fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="5px">
+              <fo:block>
+              </fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="5px" text-align="right" background-color="#ebebeb" border="solid"
+                border-color="white">
+              <fo:block>
+                GST Inc (<%= @order.currency %>):
+              </fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="5px" background-color="#ebebeb" border="solid" border-color="white"
+                text-align="right">
+              <fo:block>
+                <% if @order.all_adjustments.tax.exists? %>
+                  <% @order.all_adjustments.tax.group_by(&:label).each do |label, adjustments| %>
+                    <%= number_to_currency adjustments.sum(&:amount) %>
+                  <% end %>
+                <% end %>
+              </fo:block>
+            </fo:table-cell>
+          </fo:table-row>
+
+           <fo:table-row border-before-width="1.5px" border-before-style="inset" border-color="#ebebeb">
+            <fo:table-cell number-columns-spanned="2" padding="5px">
+              <fo:block>
+              </fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="5px">
+              <fo:block>
+              </fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="5px" text-align="right" background-color="#ebebeb" border="solid"
+                border-color="white">
+              <fo:block font-weight="bold">
+                Grand Total (<%= @order.currency %>):
+              </fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="5px" background-color="#ebebeb" border="solid" border-color="white"
+                text-align="right"
+              display-align="center">
+              <fo:block>
+                <%= number_to_currency @order.total %>
+              </fo:block>
+            </fo:table-cell>
+          </fo:table-row>
+
+        </fo:table-body>
+      </fo:table>
+      <fo:block margin-bottom="10px">
+        * GST Exempt
+      </fo:block>
+
+
+      <fo:block border-after-style="inset" border-after-width="1.5pt" border-before-width="5pt"
+          text-align="center" margin-bottom="5pt" margin-top="10pt" />
+      <fo:table table-layout="fixed" width="100%" font-size="8px">
+        <fo:table-column column-width="50%" />
+        <fo:table-column column-width="50%" />
+
+        <fo:table-body>
+          <fo:table-cell padding-right="10px">
+            <fo:block font-weight="bold">
+              Delivery Notes
+            </fo:block>
+
+            <% if @order.user.try(:is_wholesaler?) %>
+            <fo:block font-weight="bold" padding-top="5px">
+              Processing
+            </fo:block>
+
+            <fo:block margin-bottom="5px">
+              Your order will be checked and you will be contacted within 1 business day if <%= SITE_TITLE %>
+              have any queries, otherwise your order will be despatched within 3 business day.
+            </fo:block>
+
+            <fo:block margin-bottom="5px">
+              At the time your goods are being dispatched your invoice that contains your freight costs
+              will be
+            </fo:block>
+
+            <fo:block>
+              *  emailed to you and
+            </fo:block>
+            <fo:block>
+              *  emailed to your account holder and
+            </fo:block>
+            <fo:block>
+              *  enclosed with the goods.
+            </fo:block>
+
+            <% else %>
+            <fo:block>
+              <%= @order.special_instructions %>
+            </fo:block>
+
+            <fo:block font-weight="bold" padding-top="5px">
+              Processing
+            </fo:block>
+
+            <fo:block>
+              If you have paid via credit card and your order has regular shipping it will be dispatched
+              within 2 business days. Express shipping orders placed before noon (AEST) will leave the same
+              business day.
+            </fo:block>
+
+            <fo:block>
+              If you have any questions about this order please email
+              <fo:basic-link color="blue" external-destination="mailto:<%= CLIENT_DETAILS[:email] %>">
+                <%= CLIENT_DETAILS[:email] %>
+              </fo:basic-link>
+              or call <%= CLIENT_DETAILS[:phone] %>
+            </fo:block>
+            <% end %>
+
+          </fo:table-cell>
+
+          <fo:table-cell>
+            <fo:block font-weight="bold" margin-bottom="5px">
+            </fo:block>
+          </fo:table-cell>
+        </fo:table-body>
+      </fo:table>
+    </fo:flow>
+
+  </fo:page-sequence>
+</fo:root>
+

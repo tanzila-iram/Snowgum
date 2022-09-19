@@ -1,0 +1,22 @@
+<p>Dear <%= @order.billing_address.firstname %></p>
+
+<p>Thanks for shopping with Snowgum Online.</p>
+
+<p>We have received your order and our distribution team will be busy packing it soon. We'll be in touch again when your order is shipped.</p>
+
+<p>If your order has regular shipping and the items are in stock in the distribution centre it will be dispatched within 2 business days.</p>
+
+<p>Express shipping orders placed before noon (AEST) for product that is in stock in the distribution centre will leave the same business day.</p>
+
+<p><i>In some cases products will have a dispatch delay of up to 7 days. This is noted in the product information text at time of purchase.</i></p>
+
+<p>Details of your order are attached. If you see something which is incorrect, or have any questions, please contact us immediately via email to
+<%= link_to CLIENT_DETAILS[:email], "mailto:#{CLIENT_DETAILS[:email]}" %> or call <%= CLIENT_DETAILS[:phone] %>.</p>
+
+<p>Stay Adventurous</p>
+
+<p>Team @ <%= SITE_TITLE %></p>
+
+<p><%= link_to CLIENT_DETAILS[:website], CLIENT_DETAILS[:website] %><br />
+  Like us on Facebook snowgum.australia<br />
+<img src="<%= ENV["APP_SELF_URL"] %>logo-sm.png" /></p>
