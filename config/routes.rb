@@ -1,6 +1,11 @@
 Rails.application.routes.draw do
   # Spree routes
   mount Spree::Core::Engine, at: '/'
+  mount MviDeployment::Engine => '/deployment' if Rails.env.production?
+
+  devise_scope :spree_user do
+    get '/login', to: 'spree/user_sessions#new'
+  end
 
   # sidekiq web UI
   require 'sidekiq/web'

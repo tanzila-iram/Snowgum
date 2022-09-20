@@ -76,6 +76,42 @@ ActiveRecord::Schema.define(version: 2022_09_18_233743) do
     t.index ["sluggable_type"], name: "index_friendly_id_slugs_on_sluggable_type"
   end
 
+  create_table "mvi_deployment_systems", force: :cascade do |t|
+    t.datetime "last_accessed_at"
+    t.boolean "prevent_shutdown", default: false
+    t.integer "shutdown_delay"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+  end
+
+  create_table "mvi_deployment_updates", force: :cascade do |t|
+    t.text "update_commit"
+    t.text "comment"
+    t.datetime "schedule_time"
+    t.string "database_restore"
+    t.boolean "database_reset"
+    t.boolean "database_updated"
+    t.boolean "application_updated"
+    t.integer "deleted_by"
+    t.datetime "deleted_at"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+  end
+
+  create_table "reimporter_product_exports", force: :cascade do |t|
+    t.integer "progress"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+  end
+
+  create_table "reimporter_product_imports", force: :cascade do |t|
+    t.integer "progress"
+    t.text "logs"
+    t.text "error_log"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+  end
+
   create_table "spree_addresses", force: :cascade do |t|
     t.string "firstname"
     t.string "lastname"
@@ -512,6 +548,10 @@ ActiveRecord::Schema.define(version: 2022_09_18_233743) do
     t.datetime "updated_at", precision: 6, null: false
     t.jsonb "public_metadata"
     t.jsonb "private_metadata"
+    t.string "image_file_name"
+    t.string "image_content_type"
+    t.integer "image_file_size"
+    t.datetime "image_updated_at"
     t.index ["name"], name: "index_spree_option_values_on_name"
     t.index ["option_type_id"], name: "index_spree_option_values_on_option_type_id"
     t.index ["position"], name: "index_spree_option_values_on_position"
@@ -639,6 +679,18 @@ ActiveRecord::Schema.define(version: 2022_09_18_233743) do
     t.index ["order_id"], name: "index_spree_payments_on_order_id"
     t.index ["payment_method_id"], name: "index_spree_payments_on_payment_method_id"
     t.index ["source_id", "source_type"], name: "index_spree_payments_on_source_id_and_source_type"
+  end
+
+  create_table "spree_paypal_express_checkouts", force: :cascade do |t|
+    t.string "token"
+    t.string "payer_id"
+    t.string "transaction_id"
+    t.string "state", default: "complete"
+    t.string "refund_transaction_id"
+    t.datetime "refunded_at"
+    t.string "refund_type"
+    t.datetime "created_at"
+    t.index ["transaction_id"], name: "index_spree_paypal_express_checkouts_on_transaction_id"
   end
 
   create_table "spree_preferences", force: :cascade do |t|

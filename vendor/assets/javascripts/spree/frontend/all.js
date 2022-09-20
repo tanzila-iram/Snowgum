@@ -8,3 +8,5 @@
 
 //= require_tree .
 //= require spree/frontend/spree_gift_card
+//= require spree/frontend/spree_variant_options
+//= require spree/frontend/spree_paypal_express

@@ -1,0 +1,23 @@
+Hi <%= @gift_card.name %>,
+
+Enclosed is your one-time-use GIFTCARD VOUCHER CODE.
+
+Please don’t delete this message, it will only be sent once.
+
+You may print this message, but the code is long, so better to save this message and copy and paste the code below into the payment screen at checkout on <%= CLIENT_DETAILS[:website] %> to apply the gift card value to your purchase.
+
+Gift Card Amount: <%= number_to_currency @gift_card.price %>
+Gift Code: <%= @gift_card.code %>
+Senders note: <%= @gift_card.note %>
+Sent to you by: <%= @order.email %>
+Issued to: <%= @gift_card.email %>
+
+To use this gift card, copy and paste the above gift code into the gift card payments box at checkout on <%= CLIENT_DETAILS[:website] %>
+Note this code is not transferable, it may only be used by you, can only be applied once and your checkout email address must match the email address that the voucher has been issued to.
+
+For any further queries please contact <%= CONTACT_US_EMAIL %> or phone <%= CLIENT_DETAILS[:phone] %> 9am-5pm EST weekdays.
+
+Happy Adventures
+
+Team @ <%= SITE_TITLE %>
+<%= CLIENT_DETAILS[:website] %>

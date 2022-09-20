@@ -1,0 +1,1 @@
+MviDeployment::System.set_last_accessed if Rails.env.production? rescue nil

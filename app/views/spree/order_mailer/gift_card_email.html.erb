@@ -1,0 +1,46 @@
+<p>Hi <%= @gift_card.name %>,</p>
+
+<p>Enclosed is your one-time-use GIFTCARD VOUCHER CODE.</p>
+
+<p>Please don’t delete this message, it will only be sent once.</p>
+
+<p>You may print this message, but the code is long, so better to save this message and copy and paste the code below into the payment screen at checkout on <%= link_to(CLIENT_DETAILS[:website], CLIENT_DETAILS[:website]) %> to apply the gift card value to your purchase.</p>
+
+<table cellspacing="0" cellpadding="0" border="0" width="650">
+  <% if @gift_card.variant.images.present? %>
+    <tr><td colspan="2" style="padding-bottom: 15px"><%= image_tag @gift_card.variant.images.first.attachment.url(:product), style: 'width: 240px; height: auto' %></td></tr>
+  <% end%>
+  <tr>
+    <td style="width: 20%">Gift Card Amount:</td>
+    <td style="width: 80%"> <%= number_to_currency @gift_card.price %> </td>
+  </tr>
+  <tr>
+    <td style="width: 20%">Gift Code: </td>
+    <td style="width: 80%"> <%= @gift_card.code %> </td>
+  </tr>
+  <tr>
+    <td style="width: 20%">Senders note:</td>
+    <td style="font-style: italic; width: 80%"> <%= @gift_card.note %> </td>
+  </tr>
+  <tr>
+    <td style="width: 20%">Sent to you by:</td>
+    <td style="width: 80%"> <%= @order.email %> </td>
+  </tr>
+  <tr>
+    <td style="width: 20%">Issued to:</td>
+    <td style="width: 80%"> <%= @gift_card.email %> </td>
+  </tr>
+</table>
+
+<p>To use this gift card, copy and paste the above gift code into the gift card payments box at checkout on <%= link_to(CLIENT_DETAILS[:website], CLIENT_DETAILS[:website]) %><br>
+  Note this code is not transferable, it may only be used by you, can only be applied once and your checkout email address must match the email address that the voucher has been issued to.</p>
+
+<p>For any further queries please contact <%= CONTACT_US_EMAIL %> or phone <%= CLIENT_DETAILS[:phone] %> 9am-5pm EST weekdays.</p>
+
+<p>Happy Adventures</p>
+
+<p>
+  Team @ <%= SITE_TITLE %><br>
+  <%= CLIENT_DETAILS[:website] %><br>
+  <img src="<%= ENV["APP_SELF_URL"] %>logo-sm.png" />
+</p>
