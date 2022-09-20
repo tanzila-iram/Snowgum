@@ -46,5 +46,11 @@ module SpreeStarter
       require "#{Rails.root}/lib/cloud_flare_middleware"
       config.middleware.insert_before(0, Rack::CloudFlareMiddleware)
     end
+
+    config.autoloader = :classic
+    # p config
+    # asdf
+    config.active_record.yaml_column_permitted_classes = [BigDecimal, Symbol]
+    # Rails.autoloaders.main.ignore(Rails.root.join('app/models/your/directory'))
   end
 end

@@ -1,14 +1,127 @@
-require 'csv'
 require 'benchmark'
 
 namespace :import do
-  desc 'imports data from csv to postgresql'
+  desc 'imports data from connected source database to destination database'
 
-  task batch_record: :environment do
-    EXCLUDED_MODELS = %w[Spree::MenuItem Spree::Menu Spree::OptionValue
-      Spree::ReimbursementType::OriginalPayment Spree::ReimbursementType::Exchange
-      Spree::ReturnsCalculator Spree::Calculator::Returns::DefaultRefundAmount]
+  task :batch_record, [:model] => :environment do |task, args|
+    # Invoke gem models so they are included when we call #descendants.
+    # There may be a better way to do this but I could not find it :/
+    MviDeployment::Update
+    Spree::Comment
+    Spree::Country
+    Spree::CustomerReturn
+    Spree::GiftCardTransaction
+    Spree::GiftCard
+    Spree::LogEntry
+    Spree::OauthAccessToken
+    Spree::OptionTypePrototype
+    Spree::OptionValueVariant
+    Spree::OrderPromotion
+    Spree::ProductOptionType
+    Spree::ProductPromotionRule
+    Spree::ProductsTaxon
+    Spree::PromotionActionLineItem
+    Spree::PromotionCategory
+    Spree::PromotionRuleTaxon
+    Spree::PromotionRuleUser
+    Spree::RefundReason
+    Spree::RelationType
+    Spree::Relation
+    Spree::ReturnAuthorizationReason
+    Spree::RoleUser
+    Spree::ShippingMethodCategory
+    Spree::ShippingMethodZone
+    Spree::SlideLocation
+    Spree::SlideSlideLocation
+    Spree::Slide
+    Spree::State
+    Spree::StateChange
+    Spree::StoreCreditEvent
+    Spree::StoreCreditType
+    Spree::Tracker
+    Spree::ZoneMember
 
+    # Exclude models with no table or empty table in old spree - therefore nothing to migrate.
+    # Also exclude models with no table in new spree, such as STI models.
+    EXCLUDED_MODELS = %w[
+      Spree::Calculator::DefaultTax
+      Spree::Calculator::FlatPercentItemTotal
+      Spree::Calculator::FlatRate
+      Spree::Calculator::FlexiRate
+      Spree::Calculator::GiftCardCalculator
+      Spree::Calculator::PercentOnLineItem
+      Spree::Calculator::RelatedProductDiscount
+      Spree::Calculator::Returns::DefaultRefundAmount
+      Spree::Calculator::Shipping::DigitalDelivery
+      Spree::Calculator::Shipping::FlatPercentItemTotal
+      Spree::Calculator::Shipping::FlatRate
+      Spree::Calculator::Shipping::FlexiRate
+      Spree::Calculator::Shipping::PerItem
+      Spree::Calculator::Shipping::PriceSack
+      Spree::Calculator::TieredPercent
+      Spree::Calculator::TieredFlatRate
+      Spree::ReturnsCalculator
+      Spree::Gateway::AuthorizeNet
+      Spree::Gateway::AuthorizeNetCim
+      Spree::Gateway::BalancedGateway
+      Spree::Gateway::Banwire
+      Spree::Gateway::Beanstream
+      Spree::Gateway::Bogus
+      Spree::Gateway::BogusSimple
+      Spree::Gateway::BraintreeGateway
+      Spree::Gateway::CardSave
+      Spree::Gateway::CyberSource
+      Spree::Gateway::DataCash
+      Spree::Gateway::Epay
+      Spree::Gateway::Eway
+      Spree::Gateway::EwayRapid
+      Spree::Gateway::Maxipago
+      Spree::Gateway::Migs
+      Spree::Gateway::Moneris
+      Spree::Gateway::PayJunction
+      Spree::Gateway::PayPalGateway
+      Spree::Gateway::PayflowPro
+      Spree::Gateway::Paymill
+      Spree::Gateway::PinGateway
+      Spree::Gateway::Quickpay
+      Spree::Gateway::SagePay
+      Spree::Gateway::SecurePayAU
+      Spree::Gateway::SpreedlyCoreGateway
+      Spree::Gateway::StripeGateway
+      Spree::Gateway::StripeElementsGateway
+      Spree::Gateway::StripeApplePayGateway
+      Spree::Gateway::StripeAchGateway
+      Spree::Gateway::UsaEpayTransaction
+      Spree::Gateway::Worldpay
+      Spree::Menu
+      Spree::MenuItem
+      Spree::PaymentMethod::Check
+      Spree::PaymentMethod::GiftCard
+      Spree::PaymentMethod::StoreCredit
+      Spree::Promotion::Actions::CreateAdjustment
+      Spree::Promotion::Actions::CreateItemAdjustments
+      Spree::Promotion::Actions::CreateLineItems
+      Spree::Promotion::Actions::FreeShipping
+      Spree::Promotion::Rules::Country
+      Spree::Promotion::Rules::FirstOrder
+      Spree::Promotion::Rules::ItemTotal
+      Spree::Promotion::Rules::OneUsePerUser
+      Spree::Promotion::Rules::OptionValue
+      Spree::Promotion::Rules::Product
+      Spree::Promotion::Rules::Taxon
+      Spree::Promotion::Rules::User
+      Spree::Promotion::Rules::UserLoggedIn
+      Spree::ReimbursementType::Exchange
+      Spree::ShippingCalculator
+      Spree::Wishlist
+      Spree::WishedItem
+      Spree::OauthAccessToken
+    ]
+
+    count = 0
+    skipped_models = []
+
+    # Override taxon column handling since Spree has it's own definition to prevent writing to these
     %w[lft rgt depth].each do |column|
       Spree::Taxon.module_eval <<-"end_eval", __FILE__, __LINE__
         def #{column}=(x)
@@ -20,32 +133,82 @@ namespace :import do
     DataSource.establish_connection(adapter: 'postgresql', encoding: 'unicode',
       database: 'snowgum-dev', host: 'localhost', user: 'postgres', password: 'password', pool: 5)
 
-    models = ActiveRecord::Base.descendants.
-      select{ |d| d.table_exists? }.
-      reject!{ |d|  EXCLUDED_MODELS.include?(d.name) }
-
-    models.each do |model|
-      puts "Importing #{model}..."
-
-      records = []
-      table = model.table_name
-
-      DataSource.set_table(table)
-      DataSource.limit(10).each { |row| records << row.attributes }
-
-      new_records = records.map do |attrs|
-        DataSource.cleanup_attributes(attrs)
-
-        model.new(attrs)
-      end
-
-      ActiveRecord::Base.transaction do
-        model.unscoped.delete_all
-        model.import(new_records, validate: false)
-
-        puts ">> Imported #{model}\n\n"
-      end
+    if args[:model]
+      models = [args[:model].constantize]
+    else
+      models = ActiveRecord::Base.descendants.
+        select{ |d| d.table_exists? }.
+        reject!{ |d| EXCLUDED_MODELS.include?(d.name) }
     end
+
+    time = Benchmark.realtime do
+      models.each do |model|
+        # begin
+          puts "Importing #{model}..."
+
+          # records = []
+
+          DataSource.set_table(model)
+
+          puts 'Deleting...'
+
+          model.unscoped.delete_all
+
+          # DataSource.limit(100).each { |row| records << row.attributes }
+          DataSource.in_batches do |batch|
+            records = batch.map(&:attributes)
+
+            puts 'Cleaning up attributes'
+
+            new_records = records.map do |attrs|
+              DataSource.cleanup_attributes(attrs)
+
+              model.new(attrs)
+              # attrs
+            end
+
+            ActiveRecord::Base.transaction do
+              # puts 'Deleting...'
+              #
+              # model.unscoped.delete_all
+
+              puts 'Importing...'
+
+              model.import(new_records, validate: false)
+              # model.insert_all(new_records)
+
+              count += 1
+
+              source_count = DataSource.unscoped.count
+              model_count = model.unscoped.count
+
+              puts ">> Imported #{model_count}/#{source_count} rows for #{model}"
+              puts "### Count mismatch" if model_count != source_count
+              puts "\n\n\n"
+            end
+          end
+        # rescue StandardError => e
+        #   skipped_models << model.to_s
+        #   puts "\n!!! Skipped #{model} because: #{e}\n\n\n"
+        # end
+      end
+
+      # Final cleanup
+      puts "Cleaning up...\n"
+      Spree::OauthAccessToken.delete_all
+      Spree::ProductsStore.delete_all
+      store = Spree::Store.first
+      product_stores = Spree::Product.unscoped.map do |p|
+        time = Time.zone.now
+        { product_id: p.id, store_id: store.id, created_at: time, updated_at: time }
+      end
+      Spree::ProductsStore.insert_all(product_stores)
+    end
+
+    puts "\n\nTotal tables imported: #{count}"
+    puts "\n\nTotal models skipped: #{skipped_models.size}"
+    puts "\nSkipped models:\n#{skipped_models.join("\n")}"
+    puts "\n\nTotal time: #{time.seconds.in_minutes.round} minutes"
   end
 end
 
@@ -54,17 +217,16 @@ class DataSource < ActiveRecord::Base
   # Without this we get issues trying to store data in the "assets.type" column
   self.inheritance_column = nil
 
-  def self.set_table(table)
-    case table
-    when 'spree_cms_pages'
-      mapped_table = 'spree_pages'
-    else
-      mapped_table = table
-    end
+  def self.set_table(model)
+    model_name = model.to_s
+    table = model.table_name
+    mapped_table = table
+    mapped_table = 'spree_pages' if table == 'spree_cms_pages'
+    mapped_table = 'spree_gateways' if model_name == 'Spree::Gateway'
 
     self.table_name = mapped_table
 
-    puts "Mapped table: #{table} to #{mapped_table}"
+    puts "Mapped: #{model_name}/#{table} to #{mapped_table}"
   end
 
   def self.cleanup_attributes(attrs)
@@ -83,12 +245,29 @@ class DataSource < ActiveRecord::Base
       attrs["store_id"] = Spree::Store.first.id
     end
 
-    if table_name == 'spree_products'
-      attrs.transform_keys!({ "is_gift_card" => "gift_card" })
-    end
+    # if table_name == 'spree_products'
+    #   attrs.transform_keys!({ "is_gift_card" => "gift_card" })
+    # end
 
-    if table_name == 'spree_calculators'
+    # if %w[spree_calculators spree_promotion_rules].include?(table_name)
       attrs["preferences"] = YAML.load(attrs["preferences"]) unless attrs["preferences"].nil?
-    end
+    # attrs["preferences"] = Psych.safe_load(attrs["preferences"], permitted_classes: [BigDecimal])
+    # end
   end
+end
+
+class Spree::ProductsTaxon < ActiveRecord::Base
+  self.table_name = 'spree_products_taxons'
+end
+
+class Spree::SlideSlideLocation < ActiveRecord::Base
+  self.table_name = 'spree_slide_slide_locations'
+end
+
+class Spree::Tracker < ActiveRecord::Base
+  self.table_name = 'spree_trackers'
+end
+
+class Spree::ProductsStore < ActiveRecord::Base
+  self.table_name = 'spree_products_stores'
 end

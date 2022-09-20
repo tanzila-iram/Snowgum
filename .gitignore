@@ -53,3 +53,5 @@ yarn-debug.log*
 !/app/assets/builds/.keep
 
 config/database.yml
+
+/config/master.key

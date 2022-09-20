@@ -121,13 +121,14 @@ group :production, :preview do
   # gem 'gelf' # Graylog for production server logs
   # gem 'sidekiq-gelf'
   # gem 'lograge'
-
-  gem 'mvi_deployment', git: 'ssh://gerrit.mindvision.com.au/mvi_deployment', branch: 'spree'
-  gem 'mvi_production', git: 'ssh://gerrit.mindvision.com.au/lib/mvi_production', branch: 'rails-6'
 end
+
+gem 'mvi_deployment', git: 'ssh://gerrit.mindvision.com.au/mvi_deployment', branch: 'spree'
+gem 'mvi_production', git: 'ssh://gerrit.mindvision.com.au/lib/mvi_production', branch: 'rails-6'
 
 gem 'simple_form'
 gem 'spree_reimporter', git: 'ssh://gerrit.mindvision.com.au/lib/spree_reimporter', branch: 'spree-4-4'
 gem 'spree_reporter', git: 'ssh://gerrit.mindvision.com.au/lib/spree_reporter', branch: 'rails6'
 gem 'spree_variant_options', git: 'ssh://gerrit.mindvision.com.au/lib/spree_variant_options', branch: 'rails6'
 gem 'spree_paypal_express', git: 'ssh://gerrit.mindvision.com.au/lib/better_spree_paypal_express', branch: 'rails6'
+gem 'spree_comments', git: 'https://github.com/ducl13/spree_comments.git'
