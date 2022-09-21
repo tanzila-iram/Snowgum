@@ -131,7 +131,7 @@ namespace :import do
     end
 
     DataSource.establish_connection(adapter: 'postgresql', encoding: 'unicode',
-      database: 'snowgum-dev', host: 'localhost', user: 'postgres', password: 'password', pool: 5)
+      database: 'snowgum-dev', host: 'localhost', user: 'postgres', password: 'password', pool: 10)
 
     if args[:model]
       models = [args[:model].constantize]
@@ -143,58 +143,52 @@ namespace :import do
 
     time = Benchmark.realtime do
       models.each do |model|
-        # begin
-          puts "Importing #{model}..."
+        puts "#{model}"
 
-          # records = []
+        begin
+          model_count = 0
+          source_count = 0
 
           DataSource.set_table(model)
 
-          puts 'Deleting...'
+          ActiveRecord::Base.transaction do
+            puts "Deleting current records for: #{model}..."
+            model.unscoped.delete_all
 
-          model.unscoped.delete_all
+            DataSource.in_batches do |batch|
+              records = batch.map(&:attributes)
 
-          # DataSource.limit(100).each { |row| records << row.attributes }
-          DataSource.in_batches do |batch|
-            records = batch.map(&:attributes)
+              puts 'Cleaning up attributes'
 
-            puts 'Cleaning up attributes'
+              new_records = records.map do |attrs|
+                DataSource.cleanup_attributes(attrs)
 
-            new_records = records.map do |attrs|
-              DataSource.cleanup_attributes(attrs)
-
-              model.new(attrs)
-              # attrs
-            end
-
-            ActiveRecord::Base.transaction do
-              # puts 'Deleting...'
-              #
-              # model.unscoped.delete_all
+                model.new(attrs)
+              end
 
               puts 'Importing...'
 
               model.import(new_records, validate: false)
-              # model.insert_all(new_records)
-
-              count += 1
 
               source_count = DataSource.unscoped.count
               model_count = model.unscoped.count
 
               puts ">> Imported #{model_count}/#{source_count} rows for #{model}"
-              puts "### Count mismatch" if model_count != source_count
-              puts "\n\n\n"
             end
+
+            puts "### Count mismatch" if model_count != source_count
           end
-        # rescue StandardError => e
-        #   skipped_models << model.to_s
-        #   puts "\n!!! Skipped #{model} because: #{e}\n\n\n"
-        # end
+        rescue StandardError => e
+          skipped_models << model.to_s
+          puts "\n!!! Skipped #{model} because: #{e}"
+        end
+
+        puts "\n\n\n"
+        count += 1
       end
 
       # Final cleanup
-      puts "Cleaning up...\n"
+      puts "Cleaning up..."
       Spree::OauthAccessToken.delete_all
       Spree::ProductsStore.delete_all
       store = Spree::Store.first
@@ -203,6 +197,21 @@ namespace :import do
         { product_id: p.id, store_id: store.id, created_at: time, updated_at: time }
       end
       Spree::ProductsStore.insert_all(product_stores)
+
+      puts "Resetting PG Sequences..."
+      tables = ActiveRecord::Base.connection.tables - %w(schema_migrations spree_payment_methods_stores ar_internal_metadata)
+      tables.each do |table_name|
+        ActiveRecord::Base.connection.execute(
+          <<-SQL
+            BEGIN;
+            -- protect against concurrent inserts while you update the counter
+            LOCK TABLE #{table_name} IN EXCLUSIVE MODE;
+            -- Update the sequence
+            SELECT setval('#{table_name}_id_seq', COALESCE((SELECT MAX(id)+1 FROM #{table_name}), 1), false);
+            COMMIT;
+          SQL
+        )
+      end
     end
 
     puts "\n\nTotal tables imported: #{count}"
@@ -245,14 +254,7 @@ class DataSource < ActiveRecord::Base
       attrs["store_id"] = Spree::Store.first.id
     end
 
-    # if table_name == 'spree_products'
-    #   attrs.transform_keys!({ "is_gift_card" => "gift_card" })
-    # end
-
-    # if %w[spree_calculators spree_promotion_rules].include?(table_name)
-      attrs["preferences"] = YAML.load(attrs["preferences"]) unless attrs["preferences"].nil?
-    # attrs["preferences"] = Psych.safe_load(attrs["preferences"], permitted_classes: [BigDecimal])
-    # end
+    attrs["preferences"] = YAML.load(attrs["preferences"]) unless attrs["preferences"].nil?
   end
 end
 
