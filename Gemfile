@@ -79,10 +79,6 @@ gem 'spree_auth_devise'
 gem 'spree_i18n', '>= 5.0'
 gem 'spree_dev_tools', require: false, group: %w[test development]
 
-# Spree extensions
-gem 'spree_related_products', github: 'spree-contrib/spree_related_products'
-gem 'spree_slider', github: 'spree-contrib/spree_slider'
-
 # Sentry Client
 gem 'sentry-raven'
 
@@ -106,16 +102,27 @@ gem 'oj'
 # Fix SCSS errors with Ruby 3 on MacOS
 gem 'sassc', github: 'sass/sassc-ruby', group: :development
 
-gem 'activerecord-import'
-gem 'deface'
+
+# Spree extensions
+gem 'deface' # Needed by spree_gift_card
 gem 'spree_gift_card', git: 'https://github.com/olympusone/spree_gift_card'
+
+gem 'spree_comments', git: 'https://github.com/ducl13/spree_comments.git'
+gem 'spree_paypal_express', git: 'ssh://gerrit.mindvision.com.au/lib/better_spree_paypal_express', branch: 'rails6'
+gem 'spree_reimporter', git: 'ssh://gerrit.mindvision.com.au/lib/spree_reimporter', branch: 'spree-4-4'
+gem 'spree_reporter', git: 'ssh://gerrit.mindvision.com.au/lib/spree_reporter', branch: 'rails6'
 gem 'spree_related_products', github: 'spree-contrib/spree_related_products'
+gem 'spree_slider', github: 'ducl13/spree_slider', ref: '8e9382981d46ee702f92adeddfd56cfb7cc87feb'
+gem 'spree_variant_options', git: 'ssh://gerrit.mindvision.com.au/lib/spree_variant_options', branch: 'rails6'
+
+
+gem 'activerecord-import'
+gem 'draper'
+gem 'figaro'
+gem 'fop_remote', git: 'ssh://gerrit.mindvision.com.au/lib/fop_remote', branch: 'master'
+gem 'simple_form'
 gem 'tinymce-rails', '~> 6.1'
 
-gem 'figaro'
-gem 'draper'
-
-gem 'fop_remote', git: 'ssh://gerrit.mindvision.com.au/lib/fop_remote', branch: 'master'
 
 group :production, :preview do
   # gem 'gelf' # Graylog for production server logs
@@ -126,9 +133,3 @@ group :production, :preview do
   gem 'mvi_production', git: 'ssh://gerrit.mindvision.com.au/lib/mvi_production', branch: 'rails-6'
 end
 
-gem 'simple_form'
-gem 'spree_reimporter', git: 'ssh://gerrit.mindvision.com.au/lib/spree_reimporter', branch: 'spree-4-4'
-gem 'spree_reporter', git: 'ssh://gerrit.mindvision.com.au/lib/spree_reporter', branch: 'rails6'
-gem 'spree_variant_options', git: 'ssh://gerrit.mindvision.com.au/lib/spree_variant_options', branch: 'rails6'
-gem 'spree_paypal_express', git: 'ssh://gerrit.mindvision.com.au/lib/better_spree_paypal_express', branch: 'rails6'
-gem 'spree_comments', git: 'https://github.com/ducl13/spree_comments.git'

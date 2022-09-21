@@ -169,4 +169,26 @@ Rails.application.configure do
   # config.active_record.database_selector = { delay: 2.seconds }
   # config.active_record.database_resolver = ActiveRecord::Middleware::DatabaseSelector::Resolver
   # config.active_record.database_resolver_context = ActiveRecord::Middleware::DatabaseSelector::Resolver::Session
+
+  # Graylog definition
+  if ENV['GRAYLOG_URL'].present?
+    config.logger = GELF::Logger.new(ENV['GRAYLOG_URL'], 12_201, 'WAN', { host: ENV['APP_SELF_URL'], level: GELF::WARN })
+  end
+
+  # Transient mailer setting
+  if ENV['TRANSIENT'] == 'true'
+    config.action_mailer.delivery_method = :smtp
+    config.action_mailer.smtp_settings = { address: 'localhost', port: 1025 }
+  elsif ENV['EXTERNAL_SMTP'].present?
+    config.action_mailer.delivery_method = :smtp
+    config.action_mailer.smtp_settings = {
+      address: ENV['SMTP_SERVER'],
+      port: ENV['SMTP_PORT'],
+      domain: ENV['SMTP_DOMAIN'],
+      authentication: 'plain',
+      enable_starttls_auto: true,
+      user_name: ENV['SMTP_USER'],
+      password: ENV['SMTP_PASSWORD']
+    }
+  end
 end
