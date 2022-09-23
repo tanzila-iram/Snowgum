@@ -191,4 +191,6 @@ Rails.application.configure do
       password: ENV['SMTP_PASSWORD']
     }
   end
+
+  config.hosts << /.*/
 end

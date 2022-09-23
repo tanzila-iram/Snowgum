@@ -108,11 +108,11 @@ gem 'deface' # Needed by spree_gift_card
 gem 'spree_gift_card', git: 'https://github.com/olympusone/spree_gift_card'
 
 gem 'spree_comments', git: 'https://github.com/ducl13/spree_comments.git'
-gem 'spree_paypal_express', git: 'ssh://gerrit.mindvision.com.au/lib/better_spree_paypal_express', branch: 'rails6'
+# gem 'spree_paypal_express', git: 'ssh://gerrit.mindvision.com.au/lib/better_spree_paypal_express', branch: 'rails6'
 gem 'spree_reimporter', git: 'ssh://gerrit.mindvision.com.au/lib/spree_reimporter', branch: 'spree-4-4'
 gem 'spree_reporter', git: 'ssh://gerrit.mindvision.com.au/lib/spree_reporter', branch: 'rails6'
 gem 'spree_related_products', github: 'spree-contrib/spree_related_products'
-gem 'spree_slider', github: 'ducl13/spree_slider', ref: '8e9382981d46ee702f92adeddfd56cfb7cc87feb'
+# gem 'spree_slider', github: 'ducl13/spree_slider'
 gem 'spree_variant_options', git: 'ssh://gerrit.mindvision.com.au/lib/spree_variant_options', branch: 'rails6'
 
 
