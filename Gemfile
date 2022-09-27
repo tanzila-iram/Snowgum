@@ -124,11 +124,10 @@ gem 'tinymce-rails', '~> 6.1'
 
 
 group :production, :preview do
-  # gem 'gelf' # Graylog for production server logs
-  # gem 'sidekiq-gelf'
-  # gem 'lograge'
+  gem 'gelf' # Graylog for production server logs
+  gem 'sidekiq-gelf'
+  gem 'lograge'
 
   gem 'mvi_deployment', git: 'ssh://gerrit.mindvision.com.au/mvi_deployment', branch: 'spree'
   gem 'mvi_production', git: 'ssh://gerrit.mindvision.com.au/lib/mvi_production', branch: 'rails-6'
 end
-
