@@ -11,7 +11,7 @@ namespace :images do
 
     time = Benchmark.realtime do
       [
-        ['option_values', Spree::OptionValue, :image, :image],
+        # ['option_values', Spree::OptionValue, :image, :image],
         ['products', Spree::Asset, :attachment],
         # ['taxons', Spree::Taxon, :icon, :attachment]
       ].each do |array|
@@ -22,22 +22,26 @@ namespace :images do
         puts "\nProcessing folder: #{folder}"
 
         Dir[File.join(Rails.root, 'public', 'spree', folder, '*')].each do |dir|
-          instance_id = dir.split('/').last
-          instance = klass.unscoped.find(instance_id)
+          begin
+            instance_id = dir.split('/').last
+            instance = klass.unscoped.find(instance_id)
+            file_path = Dir[File.join(dir, 'original', '*')].first
+            file = File.open(file_path)
+            uploaded = instance.send(attached)
+            file_name = instance.send("#{attached}_file_name")
+            content_type = instance.send("#{attached}_content_type")
 
-          file_path = Dir[File.join(dir, 'original', '*')].first
-          file = File.open(file_path)
-          uploaded = instance.send(attached)
-          file_name = instance.send("#{attached}_file_name")
-          content_type = instance.send("#{attached}_content_type")
+            uploaded.purge
+            uploaded.attach(io: file, filename: file_name, content_type: content_type)
+            instance.save!
 
-          uploaded.purge
-          uploaded.attach(io: file, filename: file_name, content_type: content_type)
-          instance.save!
-
-          puts "Processed:"
-          puts "#{instance.id} | #{instance.class}"
-          puts "#{file_path}\n\n"
+            puts "Processed:"
+            puts "#{instance.id} | #{instance.class}"
+            puts "#{file_path}\n\n"
+          rescue StandardError => e
+            puts "!!! Unable to process: #{dir}:"
+            puts "#{e}\n\n"
+          end
         end
       end
     end
