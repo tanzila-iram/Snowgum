@@ -16,3 +16,16 @@ Spree.config do |config|
 end
 
 Spree.user_class = 'Spree::User'
+
+# Permitted attributes
+Spree::PermittedAttributes.address_attributes << :authority_to_leave
+Spree::PermittedAttributes.address_attributes << :business_name
+
+Spree::PermittedAttributes.product_attributes << :wholesale_price
+Spree::PermittedAttributes.product_attributes << :wholesale_only
+Spree::PermittedAttributes.product_attributes << :member_only
+Spree::PermittedAttributes.product_attributes << :member_price
+
+Spree::PermittedAttributes.user_attributes << :first_name
+Spree::PermittedAttributes.user_attributes << :last_name
+Spree::PermittedAttributes.user_attributes << :stamina_customer_number
