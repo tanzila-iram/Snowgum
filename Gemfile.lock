@@ -89,14 +89,6 @@ GIT
       spree_core (>= 3.0.0)
 
 GIT
-  remote: ssh://gerrit.mindvision.com.au/lib/spree_variant_options
-  revision: f26a2ea0dda95c116bba7a484907452e9da8d86d
-  branch: rails6
-  specs:
-    spree_variant_options (3.1.0)
-      spree_core (>= 3.2)
-
-GIT
   remote: ssh://gerrit.mindvision.com.au/mvi_deployment
   revision: 58b18ae3a1147df68294d069a16a58261c2dc334
   branch: spree
@@ -885,7 +877,6 @@ DEPENDENCIES
   spree_related_products!
   spree_reporter!
   spree_sample (>= 4.4.0)
-  spree_variant_options!
   spring
   stackprof
   terser
