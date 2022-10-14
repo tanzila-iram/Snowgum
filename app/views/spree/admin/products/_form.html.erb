@@ -180,6 +180,52 @@
         </div>
       <% end %>
 
+      <div data-hook="admin_product_form_wholesale_only">
+        <%= f.field_container :wholesale_only do %>
+          <%= f.check_box :wholesale_only %>
+          <%= f.label :wholesale_only, Spree.t(:wholesale_only) %>
+          <%= f.error_message_on :wholesale_only %>
+        <% end %>
+      </div>
+
+      <div data-hook="admin_product_form_wholesale_price">
+        <%= f.field_container :wholesale_price do %>
+          <%= f.label :wholesale_price, Spree.t(:wholesale_price) %>
+          <div class="input-group">
+            <div class="input-group-prepend">
+              <span class="input-group-text"><%= currency_symbol(current_currency) %></span>
+            </div>
+            <%= f.text_field :wholesale_price, class: 'form-control',
+              disabled: (cannot? :update, @product.wholesale_price),
+              value: number_to_currency(@product.wholesale_price, unit: '') %>
+          </div>
+          <%= f.error_message_on :member_price %>
+        <% end %>
+      </div>
+
+      <div data-hook="admin_product_form_member_only">
+        <%= f.field_container :member_only do %>
+          <%= f.check_box :member_only %>
+          <%= f.label :member_only, Spree.t(:member_only) %>
+          <%= f.error_message_on :member_only %>
+        <% end %>
+      </div>
+
+      <div data-hook="admin_product_form_member_price">
+        <%= f.field_container :member_price do %>
+          <%= f.label :member_price, Spree.t(:member_price) %>
+          <div class="input-group">
+            <div class="input-group-prepend">
+              <span class="input-group-text"><%= currency_symbol(current_currency) %></span>
+            </div>
+            <%= f.text_field :member_price, class: 'form-control',
+              disabled: (cannot? :update, @product.member_price),
+              value: number_to_currency(@product.member_price, unit: '') %>
+          </div>
+          <%= f.error_message_on :member_price %>
+        <% end %>
+      </div>
+
       <div data-hook="admin_product_form_shipping_categories">
         <%= f.field_container :shipping_category do %>
           <%= f.label :shipping_category_id, Spree.t(:shipping_category) %>
