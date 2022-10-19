@@ -7,6 +7,10 @@ module Spree
       class OptionValueSerializer < BaseSerializer
         ActiveStorage::Current.host = ENV['APP_SELF_URL']
 
+        # Prevent OptionValue results being cached in API response. This enables fresh image URLs to
+        # be retrieved, rather than expired URLs
+        cache_options store: nil
+
         set_type :option_value
 
         attributes :name, :presentation, :position, :public_metadata
