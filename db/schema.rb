@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_09_20_142213) do
+ActiveRecord::Schema.define(version: 2022_10_24_033418) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -1454,6 +1454,7 @@ ActiveRecord::Schema.define(version: 2022_09_20_142213) do
     t.boolean "hide_from_nav", default: false
     t.jsonb "public_metadata"
     t.jsonb "private_metadata"
+    t.boolean "featured"
     t.index ["lft"], name: "index_spree_taxons_on_lft"
     t.index ["name", "parent_id", "taxonomy_id"], name: "index_spree_taxons_on_name_and_parent_id_and_taxonomy_id", unique: true
     t.index ["name"], name: "index_spree_taxons_on_name"

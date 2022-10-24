@@ -49,8 +49,7 @@ module SpreeStarter
 
     config.autoloader = :classic
 
-    # If needed, this can be uncommented for migration
-    # config.active_record.yaml_column_permitted_classes = [BigDecimal, Symbol]
+    config.active_record.yaml_column_permitted_classes = [BigDecimal, Symbol]
 
     # TODO: Temporarily turn off. May need to update redis-rails in MVI production gem
     config.active_record.cache_versioning = false

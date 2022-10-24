@@ -26,9 +26,12 @@ Spree::PermittedAttributes.product_attributes << :wholesale_only
 Spree::PermittedAttributes.product_attributes << :member_only
 Spree::PermittedAttributes.product_attributes << :member_price
 
+Spree::PermittedAttributes.taxon_attributes << :featured
+
 Spree::PermittedAttributes.user_attributes << :first_name
 Spree::PermittedAttributes.user_attributes << :last_name
 Spree::PermittedAttributes.user_attributes << :stamina_customer_number
 
 
 Spree::Api::Dependencies.storefront_product_serializer = 'ProductSerializer'
+Spree::Api::Dependencies.storefront_taxon_serializer = 'TaxonSerializer'

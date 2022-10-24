@@ -72,6 +72,12 @@
           <%= link_to Spree.t(:remove_image), remove_icon_admin_taxonomy_taxon_url(@taxonomy.id, @taxon.id), method: :delete %>
         <% end %>
       <% end %>
+
+      <%= f.field_container :featured, class: ['custom-control', 'custom-checkbox', 'my-4'] do %>
+        <%= f.check_box :featured, class: 'custom-control-input' %>
+        <%= f.label :featured, Spree.t(:featured), class: 'custom-control-label' %>
+        <%= f.error_message_on :featured %>
+      <% end %>
     </div>
   </div>
 
