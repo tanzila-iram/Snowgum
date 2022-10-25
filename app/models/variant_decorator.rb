@@ -15,6 +15,13 @@ module Spree
       prices.detect { |price| price.currency == currency } ||
         Spree::Price.new(variant_id: id, currency: currency)
     end
+
+    ##
+    # Find and return the "Colour" {OptionValue} of this {Variant}
+    # @return {OptionValue}
+    def option_value_colour
+      option_values.detect { |o| o.option_type.name == 'Colour' }
+    end
   end
 end
 
