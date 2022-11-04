@@ -21,7 +21,7 @@ module Spree
         # Extended attributes
         attribute :member_price do |line_item| line_item.product.member_price end
         attribute :wholesale_price do |line_item| line_item.product.wholesale_price end
-        attribute :image_preview do |line_item| line_item.variant.option_value_colour.image.url end
+        attribute :image_preview do |line_item| line_item.variant.option_value_colour&.image&.url end
       end
     end
   end
