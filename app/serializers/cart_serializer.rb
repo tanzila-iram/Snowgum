@@ -6,7 +6,7 @@ class CartSerializer < Spree::V2::Storefront::CartSerializer
     cart.line_items.each do |li|
       price = li.price
       member_price = li.product.member_price
-      savings += price - member_price
+      savings += price - (member_price || 0)
     end
 
     savings
