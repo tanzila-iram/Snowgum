@@ -113,6 +113,7 @@ gem 'spree_reimporter', git: 'ssh://gerrit.mindvision.com.au/lib/spree_reimporte
 gem 'spree_reporter', git: 'ssh://gerrit.mindvision.com.au/lib/spree_reporter', branch: 'rails6'
 gem 'spree_related_products', github: 'spree-contrib/spree_related_products'
 # gem 'spree_slider', github: 'ducl13/spree_slider'
+gem 'spree_slider', git: 'https://github.com/spree-contrib/spree_slider.git'
 gem 'spree_variant_options', git: 'ssh://gerrit.mindvision.com.au/lib/spree_variant_options', branch: 'rails6'
 
 gem 'activerecord-import'
