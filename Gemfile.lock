@@ -10,13 +10,12 @@ GIT
       spree_extension
 
 GIT
-  remote: https://github.com/olympusone/spree_gift_card
-  revision: b4d349a9b0b2dfc82c3560f9266a725a15622507
+  remote: https://github.com/olympusone/spree_gift_card.git
+  revision: 1cfd6df74cb4e0ce0aee8d1a6d207b50b8a68582
   specs:
-    spree_gift_card (4.3.1)
-      spree_api (>= 4.3.1)
-      spree_backend (>= 4.3.1)
-      spree_core (>= 4.3.1)
+    spree_gift_card (1.0.0)
+      spree (>= 4.3.2)
+      spree_backend (>= 4.3.2)
       spree_extension
 
 GIT
