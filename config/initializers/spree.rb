@@ -21,6 +21,8 @@ Spree.user_class = 'Spree::User'
 Spree::PermittedAttributes.address_attributes << :authority_to_leave
 Spree::PermittedAttributes.address_attributes << :business_name
 
+Spree::PermittedAttributes.line_item_attributes << :gift_card
+
 Spree::PermittedAttributes.product_attributes << :wholesale_price
 Spree::PermittedAttributes.product_attributes << :wholesale_only
 Spree::PermittedAttributes.product_attributes << :member_only
@@ -31,6 +33,7 @@ Spree::PermittedAttributes.taxon_attributes << :featured
 Spree::PermittedAttributes.user_attributes << :first_name
 Spree::PermittedAttributes.user_attributes << :last_name
 Spree::PermittedAttributes.user_attributes << :stamina_customer_number
+
 
 
 Spree::Api::Dependencies.storefront_cart_serializer = 'CartSerializer'

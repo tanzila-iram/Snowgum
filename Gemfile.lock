@@ -10,16 +10,6 @@ GIT
       spree_extension
 
 GIT
-  remote: https://github.com/olympusone/spree_gift_card
-  revision: b4d349a9b0b2dfc82c3560f9266a725a15622507
-  specs:
-    spree_gift_card (4.3.1)
-      spree_api (>= 4.3.1)
-      spree_backend (>= 4.3.1)
-      spree_core (>= 4.3.1)
-      spree_extension
-
-GIT
   remote: https://github.com/sass/sassc-ruby.git
   revision: 4fce2b635ca5d616a8b1381c64846410bc785ea4
   specs:
@@ -78,6 +68,17 @@ GIT
       redis-rails (>= 3.1)
       statsd-ruby
       unicorn
+
+GIT
+  remote: ssh://gerrit.mindvision.com.au/lib/spree_gift_card
+  revision: 744ac36a766ff2824fb7e9b2b9d18e99e3a05b92
+  specs:
+    spree_gift_card (4.4.0)
+      spree_api (>= 4.4.0)
+      spree_backend (>= 4.4.0)
+      spree_core (>= 4.4.0)
+      spree_extension
+      spree_frontend (>= 4.4.0)
 
 GIT
   remote: ssh://gerrit.mindvision.com.au/lib/spree_reimporter
@@ -267,6 +268,8 @@ GEM
       activesupport (>= 3.0.0)
       uniform_notifier (~> 1.11)
     cancancan (3.4.0)
+    canonical-rails (0.2.14)
+      rails (>= 4.1, <= 7.1)
     capybara (3.37.1)
       addressable
       matrix
@@ -757,6 +760,19 @@ GEM
     spree_extension (0.0.9)
       activerecord (>= 4.2)
       spree_core
+    spree_frontend (4.4.0)
+      babel-transpiler (~> 0.7)
+      bootstrap (~> 4.0)
+      canonical-rails (~> 0.2, >= 0.2.10)
+      glyphicons (~> 1.0)
+      inline_svg (~> 1.5)
+      jquery-rails (~> 4.3)
+      responders
+      sass-rails (>= 5)
+      spree_api (>= 4.4.0)
+      spree_core (>= 4.4.0)
+      sprockets (~> 4.0)
+      turbolinks (~> 5.2)
     spree_gateway (3.9.4)
       spree_core (>= 3.7.0)
       spree_extension
@@ -804,6 +820,9 @@ GEM
       actionpack (>= 6.0.0)
       activejob (>= 6.0.0)
       railties (>= 6.0.0)
+    turbolinks (5.2.1)
+      turbolinks-source (~> 5.2)
+    turbolinks-source (5.2.0)
     tzinfo (2.0.5)
       concurrent-ruby (~> 1.0)
     unicode-display_width (2.3.0)
@@ -850,7 +869,6 @@ DEPENDENCIES
   bootsnap
   bullet
   dalli
-  deface
   dotenv-rails (~> 2.1, >= 2.1.1)
   draper
   figaro
