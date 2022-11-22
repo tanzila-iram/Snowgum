@@ -18,8 +18,11 @@ module Spree
         belongs_to :variant
         has_many :digital_links
 
+        ##
         # Extended attributes
-        attribute :member_price do |line_item| line_item.product.member_price end
+        # Line item prices can get updated when user logs in, so we still want access to the original RRP
+        attribute :recommended_retail_price do |line_item| line_item.variant.price_including_vat_for(tax_zone: line_item.tax_zone) end
+        attribute :club_price do |line_item| line_item.product.member_price end
         attribute :wholesale_price do |line_item| line_item.product.wholesale_price end
         attribute :image_preview do |line_item| line_item.variant.option_value_colour&.image&.url end
       end
