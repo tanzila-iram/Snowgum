@@ -3,9 +3,9 @@ document.addEventListener("spree:load", function() {
 
   tinymce.init({
     selector: '.spree-rte',
-    plugins: 'image,table,code,link,table',
+    plugins: 'image,table,code,link,lists,table',
     menubar: false,
-    toolbar: 'undo redo | styleselect | bold italic link forecolor backcolor | alignleft aligncenter alignright alignjustify | table | bullist numlist outdent indent | image | code ',
+    toolbar: 'undo redo | bold italic link | bullist numlist | forecolor backcolor | fontfamily fontsize | styles | alignleft aligncenter alignright alignjustify | outdent indent | table image | code ',
     images_upload_url: '/tinymce_assets',
     convert_urls: false
   });
