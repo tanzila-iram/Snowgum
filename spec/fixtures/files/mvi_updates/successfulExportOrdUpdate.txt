@@ -1,0 +1,4 @@
+"Customer_ID"	"Invoice_Id"	"Courier"	"Date_sent"	"Tracking_URL"	"Web_Order"
+"12345"	"12345*ABC"	"AUSTRALIA POST"	"23/05/2018"	"tracking_1"	"SGM-2000006"
+"12345"	"12345*ABC"	"AUSTRALIA POST"	"23/05/2018"	"tracking_2"	"SGM-2000006"
+"99999"	"88888*GHI"	"AUSTRALIA POST"	"24/05/2018"	"tracking_3"	"SGM-2000007"
