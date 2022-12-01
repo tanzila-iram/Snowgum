@@ -98,12 +98,11 @@ module Spree
           end
         end
 
-        def product_ids_string
-          product_ids.join(',')
-        end
-
+        ##
+        # Take array of IDs and format to save
+        # @param (Array)
         def product_ids_string=(s)
-          self.product_ids = s.to_s.split(',').map(&:strip)
+          self.product_ids = s.reject(&:blank?)
         end
       end
     end

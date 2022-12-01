@@ -49,7 +49,8 @@ RSpec.describe Spree::Promotion::Rules::Product, type: :model do
         { policy: 'ten', count: 10 },
         { policy: 'twenty', count: 20 },
         { policy: 'fifty', count: 50 },
-        { policy: 'hundred', count: 100 }
+        { policy: 'hundred', count: 100 },
+        { policy: 'none', count: 1 }
       ].each do |np|
         context "when preferred match policy is '#{np[:policy]}'" do
           before do
@@ -71,11 +72,16 @@ RSpec.describe Spree::Promotion::Rules::Product, type: :model do
           end
 
           it "returns 'true' if at least #{np[:policy]} order products match eligible products" do
-            Spree::Product.limit(np[:count]).each do |p|
-              create(:line_item, order: @order, product: p)
-              create(:line_item, order: @order, product: @random_product) if np[:policy] == 'any'
-              # Need to add eligible products or it will fail on any because it chooses the random one instead
-              create(:line_item, order: @order, product: @product) if np[:policy] == 'any'
+            if np[:policy] == 'none'
+              order_product = create(:base_product)
+              create(:line_item, order: @order, product: order_product)
+            else
+              Spree::Product.limit(np[:count]).each do |p|
+                create(:line_item, order: @order, product: p)
+                create(:line_item, order: @order, product: @random_product) if np[:policy] == 'any'
+                # Need to add eligible products or it will fail on any because it chooses the random one instead
+                create(:line_item, order: @order, product: @product) if np[:policy] == 'any'
+              end
             end
 
             expect(@rule.eligible?(@order.reload)).to be true
@@ -84,6 +90,7 @@ RSpec.describe Spree::Promotion::Rules::Product, type: :model do
           it 'returns "false" if not enough order products match eligible products' do
             products = Spree::Product.limit(np[:count] - 1)
             products = [@random_product] if np[:policy] == 'any'
+            products = Spree::Product.limit(np[:count]) if np[:policy] == 'none'
 
             products.each do |p|
               create(:line_item, order: @order, product: p)
@@ -93,6 +100,53 @@ RSpec.describe Spree::Promotion::Rules::Product, type: :model do
           end
         end
       end
+    end
+  end
+
+  describe '#actionable?' do
+    it 'returns true when promotion rule products include line item product' do
+      product = create(:base_product)
+      promotion_rule = create(:spree_product_promotion_rule, product: product)
+      rule = create(:spree_promotion_rules_product, product_promotion_rules: [promotion_rule])
+      order = create(:spree_order)
+      line_item = create(:line_item, order: order, product: product)
+
+      %w[any two three four five six eight ten twenty fifty hundred all].each do |p|
+        allow_any_instance_of(Spree::Promotion::Rules::Product).to receive(:preferred_match_policy) { p }
+        expect(rule.actionable?(line_item)).to be true
+      end
+    end
+
+    it 'returns true when promotion rule products exclude line item product when match policy is "none"' do
+      product = create(:base_product)
+      promotion_rule = create(:spree_product_promotion_rule, product: product)
+      rule = create(:spree_promotion_rules_product, product_promotion_rules: [promotion_rule])
+      order = create(:spree_order)
+      order_product = create(:base_product)
+      line_item = create(:line_item, order: order, product: order_product)
+
+      allow_any_instance_of(Spree::Promotion::Rules::Product).to receive(:preferred_match_policy) { 'none' }
+      expect(rule.actionable?(line_item)).to be true
+    end
+
+    it 'handles unexpected match policy' do
+      rule = create(:spree_promotion_rules_product)
+      order = create(:spree_order)
+      order_product = create(:base_product)
+      line_item = create(:line_item, order: order, product: order_product)
+
+      allow_any_instance_of(Spree::Promotion::Rules::Product).to receive(:preferred_match_policy) { 'error' }
+      expect{ rule.actionable?(line_item) }.to raise_error 'unexpected match policy: "error"'
+    end
+  end
+
+  describe '#product_ids_string=' do
+    it 'applies array of product IDs to rule products association' do
+      create(:base_product, id: 123)
+      create(:base_product, id: 456)
+      rule = build(:spree_promotion_rules_product, product_ids_string: ['', 123, 456, nil])
+
+      expect(rule.product_ids).to eq([123, 456])
     end
   end
 end
