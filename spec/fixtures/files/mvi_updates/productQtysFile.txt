@@ -1,0 +1,3 @@
+"ProductCode"	"Avail_Qty"
+"123"	"11"
+"456"	"19"

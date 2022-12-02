@@ -1,0 +1,2 @@
+"Customer_ID"	"Invoice_Id"	"Courier"	"Date_sent"	"Tracking_URL"	"Web_Order"
+"67890"	"67890*ABC"	"AUSTRALIA POST"	"24/05/2018"	"tracking_1"	"SGM-67890"

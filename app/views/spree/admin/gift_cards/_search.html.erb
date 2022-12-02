@@ -1,0 +1,36 @@
+<% content_for :table_filter do %>
+  <div data-hook="admin_gift_cards_index_search">
+    <%= search_form_for [:admin, @q] do |f| %>
+      <div class="row">
+        <div class="col-xs-12 col-sm-3">
+          <%= label_tag :q_email_cont, 'Email', class: 'inline' %>
+          <%= f.search_field :email_cont, class: 'form-control js-quick-search-target',
+            value: params[:q] && params[:q][:email_cont] %>
+        </div>
+
+        <div class="col-xs-12 col-sm-3">
+          <%= label_tag nil, 'Name', class: 'inline' %>
+          <%= f.search_field :name_cont, class: 'form-control',
+            value: params[:q] && params[:q][:name_cont] %>
+        </div>
+
+        <div class="col-xs-12 col-sm-3">
+          <%= label_tag nil, 'Note', class: 'inline' %>
+          <%= f.search_field :note_cont, class: 'form-control',
+            value: params[:q] && params[:q][:note_cont] %>
+        </div>
+
+        <div class="col-xs-12 col-sm-3">
+          <%= label_tag nil, 'Value', class: 'inline' %>
+          <%= f.select :original_value_eq, @values,
+            { include_blank: true, selected: params[:q] && params[:q][:original_value_eq] },
+            { class: 'form-control', style: 'width: auto;' } %>
+        </div>
+      </div>
+
+      <div data-hook="admin_gift_cards_index_search_buttons" class="form-actions">
+        <%= button Spree.t(:filter_results), 'search' %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

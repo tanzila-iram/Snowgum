@@ -40,6 +40,11 @@ group :development, :test do
   gem 'memory_profiler'
 
   gem 'webmock'
+
+  gem 'email_spec'
+  gem 'rails-controller-testing'
+  gem 'rspec-rails'
+  gem 'rubocop-rspec'
 end
 
 group :development do
@@ -102,7 +107,6 @@ gem 'oj'
 # Fix SCSS errors with Ruby 3 on MacOS
 gem 'sassc', github: 'sass/sassc-ruby', group: :development
 
-
 # Spree extensions
 gem 'spree_gift_card', git: 'ssh://gerrit.mindvision.com.au/lib/spree_gift_card'
 gem 'spree_comments', git: 'https://github.com/ducl13/spree_comments.git'
@@ -119,7 +123,6 @@ gem 'figaro'
 gem 'fop_remote', git: 'ssh://gerrit.mindvision.com.au/lib/fop_remote', branch: 'master'
 gem 'simple_form'
 gem 'tinymce-rails', '~> 6.1'
-
 
 group :production, :preview do
   gem 'gelf' # Graylog for production server logs

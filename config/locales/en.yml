@@ -30,6 +30,47 @@
 # available at https://guides.rubyonrails.org/i18n.html.
 
 en:
-  hello: "Hello world"
   spree:
+    checkout_payment_methods:
+      Gift Card: 'Gift Voucher Code'
+    city: Suburb
+    eligibility_errors:
+      messages:
+        need_two_applicable_products: You need to add at least two applicable products before applying this coupon code.
+        need_three_applicable_products: You need to add at least three applicable products before applying this coupon code.
+        need_four_applicable_products: You need to add at least four applicable products before applying this coupon code.
+        need_five_applicable_products: You need to add at least five applicable products before applying this coupon code.
+        need_six_applicable_products: You need to add at least six applicable products before applying this coupon code.
+        need_eight_applicable_products: You need to add at least eight applicable products before applying this coupon code.
+        need_ten_applicable_products: You need to add at least ten applicable products before applying this coupon code.
+        need_twenty_applicable_products: You need to add at least twenty applicable products before applying this coupon code.
+        need_fifty_applicable_products: You need to add at least fifty applicable products before applying this coupon code.
+        need_hundred_applicable_products: You need to add at least one hundred applicable products before applying this coupon code.
     enabled: 'Enabled'
+    gift_card_email:
+      subject: 'Your Snowgum GIFTCARD is here!'
+    product_rule:
+      match_any: at least 1
+      match_two: at least 2
+      match_three: at least 3
+      match_four: at least 4
+      match_five: at least 5
+      match_six: at least 6
+      match_eight: at least 8
+      match_ten: at least 10
+      match_twenty: at least 20
+      match_fifty: at least 50
+      match_hundred: at least 100
+    promotion_rule_types:
+      affiliate:
+        name: 'Affiliate Promotion'
+        description: 'Available to orders linked to an affiliate'
+      free_standard_shipping:
+        name: 'Free Standard Shipping'
+        description: 'Available to orders with standard shipping'
+    street_address: Business Name / Street Address
+    zip: Postcode
+  devise:
+    user_passwords:
+      spree_user:
+        send_instructions: 'If your email is in our system you will receive an email with instructions about how to reset your password in a few minutes.'
