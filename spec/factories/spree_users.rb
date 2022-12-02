@@ -11,6 +11,10 @@ FactoryBot.define do
     first_name { 'Spree' }
     last_name { 'User' }
 
+    factory :member_user do
+      spree_roles { [Spree::Role.find_or_create_by!(name: :user)] }
+    end
+
     factory :wholesale_user do
       spree_roles { [Spree::Role.find_or_create_by!(name: :wholesaler)] }
     end

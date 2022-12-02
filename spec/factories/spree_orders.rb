@@ -3,7 +3,6 @@ FactoryBot.define do
     association(:user, factory: :spree_user)
     bill_address
     completed_at { nil }
-    email { user.email }
     store
 
     transient do
