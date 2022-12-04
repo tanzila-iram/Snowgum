@@ -11,4 +11,12 @@ class CartSerializer < Spree::V2::Storefront::CartSerializer
 
     savings
   end
+
+  attribute :gift_card do |cart|
+    cart.total_applied_gift_card
+  end
+
+  attribute :balance do |cart|
+    cart.order_total_after_store_credit
+  end
 end
