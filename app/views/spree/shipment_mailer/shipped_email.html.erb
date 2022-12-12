@@ -1,0 +1,36 @@
+<p>Dear <%= @shipment.address.firstname %>,</p>
+
+<p>We thought you'd like to know that your order <%= @shipment.order.number %> has been shipped.</p>
+
+<% if @shipment.tracking == 'untracked' || @shipment.tracking.blank? %>
+  <p>
+    Your order has been shipped via untracked standard letter post, please allow up to 2 weeks delivery.<br>
+    You can check the details by logging into your account <%= link_to 'www.snowgum.com.au/shop/account', 'www.snowgum.com.au/shop/account' %>.
+  </p>
+<% else %>
+  <p>You can check the details of your order by logging into your account <%= link_to 'www.snowgum.com.au/shop/account', 'www.snowgum.com.au/shop/account' %>.</p>
+
+  <% urls = @shipment.tracking.split('|').compact %>
+
+  <% if urls.any? %>
+    <p>You can use the following URL(s) to track your items.<br>
+      <% urls.each do |url| %>
+        <%= link_to url, url %>
+      <% end %>
+    </p>
+  <% end %>
+
+  <p>Also keep any eye out for a shipment tracking email from our <%= link_to 'smartfreight.com', 'smartfreight.com' %> system today with the subject: Your Goods Have Been Dispatched From Inspire Apparel.</p>
+<% end %>
+
+<p>Thank you for shopping with Snowgum, if you have any questions please contact us at
+<%= link_to CLIENT_DETAILS[:email], "mailto:#{CLIENT_DETAILS[:email]}" %> or call <%= CLIENT_DETAILS[:phone] %>.</p>
+
+<p>Stay Adventurous,</p>
+
+<p>Team @ <%= SITE_TITLE %></p>
+
+<p><%= link_to CLIENT_DETAILS[:website], CLIENT_DETAILS[:website] %><br />
+  Like us on Facebook snowgum.australia<br />
+  <img src="<%= ENV["APP_SELF_URL"] %>logo-sm.png" /></p>
+
