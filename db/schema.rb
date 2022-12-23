@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_10_24_033418) do
+ActiveRecord::Schema.define(version: 2022_12_23_040955) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -135,6 +135,7 @@ ActiveRecord::Schema.define(version: 2022_10_24_033418) do
     t.boolean "authority_to_leave"
     t.string "business_name"
     t.datetime "billing_changed_at", default: "2020-01-01 00:00:00"
+    t.string "braintree_id"
     t.index ["country_id"], name: "index_spree_addresses_on_country_id"
     t.index ["deleted_at"], name: "index_spree_addresses_on_deleted_at"
     t.index ["firstname"], name: "index_addresses_on_firstname"
@@ -182,6 +183,22 @@ ActiveRecord::Schema.define(version: 2022_10_24_033418) do
     t.index ["position"], name: "index_spree_assets_on_position"
     t.index ["viewable_id"], name: "index_assets_on_viewable_id"
     t.index ["viewable_type", "type"], name: "index_assets_on_viewable_type_and_type"
+  end
+
+  create_table "spree_braintree_checkouts", id: :serial, force: :cascade do |t|
+    t.string "transaction_id"
+    t.string "state"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "paypal_email"
+    t.string "advanced_fraud_data"
+    t.string "risk_id"
+    t.string "risk_decision"
+    t.string "braintree_last_digits", limit: 4
+    t.string "braintree_card_type"
+    t.boolean "admin_payment"
+    t.index ["state"], name: "index_spree_braintree_checkouts_on_state"
+    t.index ["transaction_id"], name: "index_spree_braintree_checkouts_on_transaction_id"
   end
 
   create_table "spree_calculators", force: :cascade do |t|
@@ -696,6 +713,8 @@ ActiveRecord::Schema.define(version: 2022_10_24_033418) do
     t.jsonb "public_metadata"
     t.jsonb "private_metadata"
     t.string "intent_client_key"
+    t.string "braintree_token"
+    t.string "braintree_nonce"
     t.index ["number"], name: "index_spree_payments_on_number", unique: true
     t.index ["order_id"], name: "index_spree_payments_on_order_id"
     t.index ["payment_method_id"], name: "index_spree_payments_on_payment_method_id"

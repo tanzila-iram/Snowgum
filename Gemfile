@@ -110,12 +110,13 @@ gem 'sassc', github: 'sass/sassc-ruby', group: :development
 # Spree extensions
 gem 'spree_gift_card', git: 'ssh://gerrit.mindvision.com.au/lib/spree_gift_card'
 gem 'spree_comments', git: 'https://github.com/ducl13/spree_comments.git'
-gem 'spree_paypal_express', git: 'ssh://gerrit.mindvision.com.au/lib/better_spree_paypal_express', branch: 'rails6'
+gem 'spree_braintree_vzero', github: 'spree-contrib/spree_braintree_vzero'
 gem 'spree_reimporter', git: 'ssh://gerrit.mindvision.com.au/lib/spree_reimporter', branch: 'spree-4-4'
 gem 'spree_reporter', git: 'ssh://gerrit.mindvision.com.au/lib/spree_reporter', branch: 'rails6'
 gem 'spree_related_products', github: 'spree-contrib/spree_related_products'
 gem 'spree_slider', git: 'https://github.com/spree-contrib/spree_slider.git'
 gem 'spree_variant_options', git: 'ssh://gerrit.mindvision.com.au/lib/spree_variant_options', branch: 'rails6'
+
 
 gem 'activerecord-import'
 gem 'draper'
