@@ -1,4 +1,4 @@
-# Overriding {Spree::Products::Sort} to include sorting by Product.member_price
+# Overriding {Spree::Products::Sort} to include sorting by Product.member_price and Product.name
 module Spree
   module Products
     class Sort < ::Spree::BaseSorter
@@ -12,6 +12,7 @@ module Spree
         products = by_price(products)
         products = by_sku(products)
         products = by_member_price(products)
+        products = by_name(products)
 
         products.distinct
       end
@@ -55,6 +56,13 @@ module Spree
           distinct.
           where(spree_prices: { currency: currency }).
           order(Arel.sql("#{order} #{value[1]}"))
+      end
+
+      def by_name(scope)
+        return scope unless (value = sort_by?('name'))
+
+        scope.select("#{Spree::Product.table_name}.*, #{Spree::Product.table_name}.name").
+          order("#{Spree::Product.table_name}.name #{value[1]}")
       end
 
       def sort_by?(field)
