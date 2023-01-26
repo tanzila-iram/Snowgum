@@ -6,10 +6,14 @@ module Spree
     # refresh the order to update club prices and totals.
     def associate
       result = super
-      id = JSON.parse(result)['data']['id']
-      order = Spree::Order.find(id)
+      data = JSON.parse(result)['data']
 
-      order.refresh! if order.user
+      if data
+        id = JSON.parse(result)['data']['id']
+        order = Spree::Order.find(id)
+
+        order.refresh! if order.user
+      end
     end
   end
 end
