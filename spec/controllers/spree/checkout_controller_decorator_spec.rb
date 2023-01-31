@@ -1,8 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe Spree::CheckoutController, type: :controller do
-  render_views
-
+RSpec.describe Spree::Api::V2::Storefront::CheckoutController, type: :controller do
   describe '#clear_affiliate_cookie' do
     pending 'clears cookie only if order completed and code matches' do
       # Apparently CookieJar does not play nice with rspec on rails 5

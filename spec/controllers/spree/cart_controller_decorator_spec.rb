@@ -26,4 +26,14 @@ RSpec.describe Spree::Api::V2::Storefront::CartController, type: :controller do
       patch :associate, params: { guest_order_token: '123abc' }
     end
   end
+
+  describe '#empty' do
+    it 'deletes affiliate code cookie' do
+      request.cookies['affiliate_code'] = 'TEST_AFFILIATE_CODE'
+
+      spree_post :empty
+
+      expect(response.cookies['affiliate_code']).to be_nil
+    end
+  end
 end

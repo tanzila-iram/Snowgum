@@ -35,8 +35,17 @@ Spree::PermittedAttributes.user_attributes << :last_name
 Spree::PermittedAttributes.user_attributes << :stamina_customer_number
 
 
-
+# API Dependencies
 Spree::Api::Dependencies.storefront_cart_serializer = 'CartSerializer'
 Spree::Api::Dependencies.storefront_product_serializer = 'ProductSerializer'
 Spree::Api::Dependencies.storefront_store_serializer = 'StoreSerializer'
 Spree::Api::Dependencies.storefront_taxon_serializer = 'TaxonSerializer'
+
+
+# Promotion Rules
+Rails.application.config.after_initialize do
+  Rails.application.config.spree.promotions.rules.concat [
+    Spree::Promotion::Rules::Affiliate,
+    Spree::Promotion::Rules::FreeStandardShipping
+  ]
+end
