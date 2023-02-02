@@ -72,7 +72,7 @@ GIT
 
 GIT
   remote: ssh://gerrit.mindvision.com.au/lib/spree_gift_card
-  revision: a4f342f8c4b1afb0901875e202948301e67324e8
+  revision: 95e74bbb6a699ec5e970e4015da833960745a39a
   specs:
     spree_gift_card (4.4.0)
       spree_api (>= 4.4.0)
