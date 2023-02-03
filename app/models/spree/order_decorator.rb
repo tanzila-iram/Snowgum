@@ -133,9 +133,7 @@ module Spree
     # @param (Array<String>)
     # @return nil
     def self.ship_items(ids)
-      ids.each do |order_id|
-        Spree::Order.find(order_id).shipments.where(state: 'ready').each { |s| s.ship! }
-      end
+      Spree::Shipment.where(order_id: ids, state: 'ready').each { |s| s.ship! }
     end
 
     private

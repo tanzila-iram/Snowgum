@@ -14,4 +14,7 @@
         reset_digitals_admin_order_url(@order),
         icon: 'hdd.svg' %>
   <% end %>
+
+  <%= button_link_to 'Generate FTP File', main_app.spree_admin_generate_order_ftp_file_path(@order.number),
+    method: :post, icon: 'file.svg' %>
 <% end %>

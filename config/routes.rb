@@ -17,4 +17,11 @@ Rails.application.routes.draw do
   mount Sidekiq::Web, at: '/sidekiq'
 
   post '/tinymce_assets' => 'tinymce_assets#create'
+
+  Spree::Core::Engine.routes.draw do
+    namespace :admin do
+      post 'orders/:id/generate_ftp_file/', to: 'orders#generate_ftp_file', as: 'generate_order_ftp_file'
+      post 'orders/ship_orders/', to: 'orders#ship_orders', as: 'ship_orders'
+    end
+  end
 end
