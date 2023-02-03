@@ -8,4 +8,8 @@ FactoryBot.define do
     payment_method { create(:credit_card_payment_method, stores: [order.store]) }
     association(:source, factory: :credit_card)
   end
+
+  factory :spree_check_payment, class: Spree::Payment do
+    payment_method { create(:check_payment_method, stores: [order.store]) }
+  end
 end
