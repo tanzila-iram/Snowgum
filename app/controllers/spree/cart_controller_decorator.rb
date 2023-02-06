@@ -1,5 +1,18 @@
+##
+# Extend {Spree::Api::V2::Storefront::CartController} to handle deleting affiliate cookies and override
+# #associate method.
 module Spree
   module CartControllerDecorator
+    extend ActiveSupport::Concern
+
+    included do
+      include ActionController::Callbacks
+
+      before_action only: :empty do
+        cookies.delete :affiliate_code
+      end
+    end
+
     ##
     # Extend Spree::Api::V2::Storefront::CartController#associate to refresh order.
     # This action is called when user logs in and associates the current cart to that user. In this process we want to
