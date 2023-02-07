@@ -57,18 +57,18 @@
             <fo:block margin-bottom="1em" font-weight="bold">
               Billing Address
             </fo:block>
-            <%# if @order.billing_address.business_name.present? %>
+            <% if @order.billing_address.business_name.present? %>
               <fo:block>
-                <%#= @order.billing_address.business_name %>
+                <%= @order.billing_address.business_name %>
               </fo:block>
-            <%# end %>
+            <% end %>
             <fo:block>
               <%= order.billing_name %>
             </fo:block>
             <fo:block>
               <%= @order.billing_address.address1 %>
             </fo:block>
-            <% unless @order.billing_address.address2.empty? %>
+            <% unless @order.billing_address.address2&.empty? %>
               <fo:block>
                 <%= @order.billing_address.address2 %>
               </fo:block>
@@ -85,18 +85,18 @@
             <fo:block margin-bottom="1em" font-weight="bold">
               Shipping Address
             </fo:block>
-            <%# if @order.billing_address.business_name.present? %>
+            <% if @order.shipping_address.business_name.present? %>
               <fo:block>
-                <%#= @order.billing_address.business_name %>
+                <%= @order.shipping_address.business_name %>
               </fo:block>
-            <%# end %>
+            <% end %>
             <fo:block>
               <%= order.shipping_name %>
             </fo:block>
             <fo:block>
               <%= @order.shipping_address.address1 %>
             </fo:block>
-            <% unless @order.shipping_address.address2.empty? %>
+            <% unless @order.shipping_address.address2&.empty? %>
               <fo:block>
                 <%= @order.shipping_address.address2 %>
               </fo:block>
