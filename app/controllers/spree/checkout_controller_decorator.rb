@@ -11,7 +11,7 @@ module Spree
     # Clear affiliate cookie (if any) when order is complete and order affiliate code matches
     # cookie code
     def clear_affiliate_cookie
-      if @order.completed?
+      if @order&.completed?
         cookie_code = cookies[:affiliate_code]
         cookies.delete :affiliate_code if @order.affiliate_code == cookie_code
       end

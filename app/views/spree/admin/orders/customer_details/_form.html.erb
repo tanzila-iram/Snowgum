@@ -64,6 +64,13 @@
         <div class="card-body">
           <% if can? :edit, @order.user %>
             <%= f.fields_for :bill_address do |ba_form| %>
+              <div class="form-group">
+                <span data-hook="authority_to_leave">
+                  <%= check_box_tag 'order[bill_address_attributes][authority_to_leave]', '1', @order.bill_address.authority_to_leave?, class: 'checkbox' %>
+                  <%= label_tag 'order[bill_address_attributes][authority_to_leave]', Spree.t(:authority_to_leave), class: 'form-check-label' %>
+                </span>
+              </div>
+
               <%= render 'spree/admin/shared/address_form', f: ba_form, type: "billing" %>
             <% end %>
           <% else %>
