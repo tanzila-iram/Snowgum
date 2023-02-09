@@ -1,0 +1,7 @@
+Customer shipping file process FAIL
+
+File processed by SPREE on <%= DateTime.current.strftime('%d %b %Y @ %H:%M:%S') %> for <%= SITE_TITLE %> website with the following row errors which were not processed:
+
+<% @errors.each do |e| %>
+  ROW: <%= e %>
+<% end %>

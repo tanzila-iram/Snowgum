@@ -926,6 +926,7 @@ DEPENDENCIES
   spring
   stackprof
   terser
+  timecop
   tinymce-rails (~> 6.1)
   vcr
   web-console (~> 4.0)
