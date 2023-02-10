@@ -1,6 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe Spree::Admin::OrdersController, type: :controller do
+  render_views
+
   before do
     user = create(:spree_admin_user)
     sign_in(user)

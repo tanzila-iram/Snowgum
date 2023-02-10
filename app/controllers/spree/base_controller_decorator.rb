@@ -1,8 +1,8 @@
-# Override {Spree::Api::V2::ResourceController} in order to hanbdle setting affiliate code cookie.
-# This is a base level controller executed with most API requests so we can ensure cookie behaviour works when visting
+# Override {Spree::Api::V2::BaseController} in order to handle setting affiliate code cookie.
+# This is a base level controller executed with most API requests so we can ensure cookie behaviour works when visiting
 # any page as long as front end submits correct query string params.
 module Spree
-  module ResourceControllerDecorator
+  module BaseControllerDecorator
     include ActionController::Cookies
     include Spree::Api::V2::Storefront::OrderConcern
 
@@ -44,4 +44,4 @@ module Spree
   end
 end
 
-Spree::Api::V2::ResourceController.prepend Spree::ResourceControllerDecorator
+Spree::Api::V2::BaseController.prepend Spree::BaseControllerDecorator

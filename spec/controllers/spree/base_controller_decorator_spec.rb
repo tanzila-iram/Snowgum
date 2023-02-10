@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe Spree::Api::V2::ResourceController, type: :controller do
+RSpec.describe Spree::Api::V2::BaseController, type: :controller do
   describe '#handle_affiliate' do
     context 'when param passed' do
       it 'updates order affiliate code if current order' do
