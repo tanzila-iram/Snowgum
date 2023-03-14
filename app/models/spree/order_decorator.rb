@@ -2,6 +2,8 @@
 # Used to override the default Spree's Order class
 module Spree
   Order.class_eval do
+    include StaminaFtpHelper
+
     after_commit :set_inspire_order, on: :create
 
     validates :special_instructions, length: { maximum: 60 }
@@ -19,8 +21,6 @@ module Spree
     # @return (Boolean)
     def save_txt_file
       order = OrderDecorator.new(self)
-
-      file_path = ENV['ORDER_FTP_PATH'] || 'tmp/orders/'
 
       headings = ['CustomerOrderNumber', 'AccountNumber', 'PaymentGatewayNumber', 'OrderStatus',
         'OrderDate', 'FirstName', 'Surname', 'ClubMemberNumber', 'ScoutName', 'ScoutNumber',
@@ -117,11 +117,20 @@ module Spree
         fields
       end
 
-      if out_file = File.new("#{file_path}#{self.id + ORDER_STARTING_NUMBER}.txt", 'w')
-        out_file.puts(headings.join("\t"))
+      file_name = "#{self.id + ORDER_STARTING_NUMBER}.txt"
+      options = ftp_options(file_name)
 
+      if out_file = File.new(options[:local_orders_path] + file_name, 'w')
+        out_file.puts(headings.join("\t"))
         order_line_items_array.each { |line_item| out_file.puts(line_item.join("\t")) }
         out_file.close
+
+        Net::FTP.open(options[:host], options[:username], options[:password]) do |ftp|
+          ftp.puttextfile(out_file)
+        end
+
+        File.delete(out_file)
+
         true
       else
         false

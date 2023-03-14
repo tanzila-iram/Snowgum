@@ -12,20 +12,47 @@ describe OrderDecorator do
       Spree::Config.default_country_id = @australia.id
     end
 
-    it 'handles local orders' do
-      local_order = create(:spree_order_with_line_items, completed_at: DateTime.current,
-        ship_address: @local_address, user: @user)
+    context 'FTP connection' do
+      before do
+        ENV['FTP_IP'] = 'test.com'
+        ENV['FTP_USER'] = 'test'
+        ENV['FTP_PASSWORD'] = 'test'
+        @ftp_double = double('ftp').as_null_object
+        allow(Net::FTP).to receive(:open).with('test.com', 'test', 'test').and_yield(@ftp_double)
+      end
 
-      expect(local_order.save_txt_file).to be true
-    end
+      context 'with local orders' do
+        before :all do
+          @order = create(:spree_order_with_line_items, completed_at: DateTime.current,
+            ship_address: @local_address, user: @user)
+        end
 
-    it 'handles international orders' do
-      int_state = create(:state, country: @int_country, name: 'Ohio')
-      international_address = create(:ship_address, country: @int_country, state: int_state)
-      international_order = create(:spree_order_with_line_items, completed_at: DateTime.current,
-        ship_address: international_address, user: @user)
+        it 'places file on FTP server' do
+          out_file = instance_double(File)
 
-      expect(international_order.save_txt_file).to be true
+          allow(File).to receive(:new).and_return(out_file)
+          allow(File).to receive(:delete).with(out_file)
+          allow(out_file).to receive(:puts)
+          allow(out_file).to receive(:close)
+
+          expect(@ftp_double).to receive(:puttextfile).with(out_file)
+
+          @order.save_txt_file
+        end
+
+        it 'returns "true" after processed' do
+          expect(@order.save_txt_file).to be true
+        end
+      end
+
+      it 'handles international orders' do
+        int_state = create(:state, country: @int_country, name: 'Ohio')
+        international_address = create(:ship_address, country: @int_country, state: int_state)
+        international_order = create(:spree_order_with_line_items, completed_at: DateTime.current,
+          ship_address: international_address, user: @user)
+
+        expect(international_order.save_txt_file).to be true
+      end
     end
 
     it 'returns false if file does not get generated' do

@@ -2,7 +2,13 @@ require 'spec_helper'
 
 describe StaminaProductUpdate do
   describe '#perform' do
-    before :all do
+    before do
+      ENV['FTP_IP'] = 'test.com'
+      ENV['FTP_USER'] = 'test'
+      ENV['FTP_PASSWORD'] = 'test'
+      @ftp_double = double('ftp').as_null_object
+      allow(Net::FTP).to receive(:open).with('test.com', 'test', 'test').and_yield(@ftp_double)
+
       ENV['ORDER_FTP_PATH'] = (Rails.root + 'spec/fixtures/files/').to_s
       stock_location = create(:stock_location, admin_name: 'MDC')
       @variant_one = create(:variant, sku: '123', track_inventory: false)
@@ -36,6 +42,12 @@ describe StaminaProductUpdate do
       expect {
         @worker.perform
       }.to output("Exception: 123,11\n | undefined method `first_or_create' for nil:NilClass\n\nException: 456,19\n | undefined method `first_or_create' for nil:NilClass\n\n").to_stdout
+    end
+
+    it 'closes FTP up afterward' do
+      expect(@ftp_double).to receive(:close)
+
+      @worker.perform
     end
   end
 end

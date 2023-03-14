@@ -4,7 +4,13 @@ describe StaminaOrderUpdate do
   describe '#perform' do
     before do
       ENV['ORDER_FTP_PATH'] = (Rails.root + 'spec/fixtures/files/').to_s
-      @updates = "#{ENV['ORDER_FTP_PATH']}mvi_updates/"
+      @updates = "#{ENV['ORDER_FTP_PATH']}/mvi_updates/"
+
+      ENV['FTP_IP'] = 'test.com'
+      ENV['FTP_USER'] = 'test'
+      ENV['FTP_PASSWORD'] = 'test'
+      @ftp_double = double('ftp').as_null_object
+      allow(Net::FTP).to receive(:open).with('test.com', 'test', 'test').and_yield(@ftp_double)
     end
 
     context 'successful process' do
@@ -52,17 +58,19 @@ describe StaminaOrderUpdate do
         expect(@stamina_user.reload.stamina_customer_number).to eq('54321')
       end
 
-      it 'copies file to "success" folder' do
-        Timecop.freeze(2020, 1, 8, 12, 34, 56) do
-          @worker.perform
-          expect(File).to exist("#{@updates}success/exportOrdUpdate-20200108_123456.txt")
-        end
-      end
-
       it 'delivers success email' do
         Timecop.freeze(2020, 1, 8, 12, 34, 56) do
           expect(OrderUpdateMailer).to receive(:process_success).
             with("#{@updates}success/exportOrdUpdate-20200108_123456.txt").and_call_original
+
+          @worker.perform
+        end
+      end
+
+      it 'cleans up afterward' do
+        Timecop.freeze(2023, 3, 14, 11, 49, 00) do
+          expect(File).to receive(:delete).with("#{@updates}success/exportOrdUpdate-20230314_114900.txt")
+          expect(@ftp_double).to receive(:close)
 
           @worker.perform
         end
@@ -97,17 +105,19 @@ describe StaminaOrderUpdate do
         }.to output(/Exception: 67890,67890\*DEF,AUSTRALIA POST,24\/05\/2018,tracking_1,SGM-67890\n \| undefined method `user' for nil:NilClass\nDid you mean?  super | l:1\n\n/).to_stdout
       end
 
-      it 'copies file to "fail" folder' do
-        Timecop.freeze(2020, 1, 8, 12, 34, 56) do
-          @worker.perform
-          expect(File).to exist("#{@updates}fail/exportOrdUpdate-20200108_123456.txt")
-        end
-      end
-
       it 'delivers failure email' do
         Timecop.freeze(2020, 1, 8, 12, 34, 56) do
           expect(OrderUpdateMailer).to receive(:process_fail).
             with("#{@updates}fail/exportOrdUpdate-20200108_123456.txt", [1]).and_call_original
+
+          @worker.perform
+        end
+      end
+
+      it 'cleans up afterward' do
+        Timecop.freeze(2023, 3, 14, 11, 49, 00) do
+          expect(File).to receive(:delete).with("#{@updates}fail/exportOrdUpdate-20230314_114900.txt")
+          expect(@ftp_double).to receive(:close)
 
           @worker.perform
         end
