@@ -20,7 +20,7 @@ module Spree
 
     private
       def order_pdf(order)
-        controller = Spree::Admin::OrdersController.new
+        controller = Spree::OrdersController.new
         controller.instance_variable_set(:@order, order)
         fo = controller.render_to_string(action: 'show', layout: false, fo: nil, formats: [:fo])
         FopRemote.xml_to_pdf(fo)
