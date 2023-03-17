@@ -1,5 +1,6 @@
 Rails.application.routes.draw do
   require 'sidekiq/web'
+  require 'sidekiq-scheduler/web'
 
   mount Spree::Core::Engine, at: '/'
   mount MviDeployment::Engine => '/deployment' if Rails.env.production?

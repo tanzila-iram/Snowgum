@@ -73,6 +73,7 @@ gem 'rack-cache' # http caching
 
 # sidekiq
 gem 'sidekiq'
+gem 'sidekiq-scheduler'
 
 # Spree gems
 spree_opts = '>= 4.4.0'
