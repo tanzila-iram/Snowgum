@@ -119,8 +119,9 @@ module Spree
 
       file_name = "#{self.id + ORDER_STARTING_NUMBER}.txt"
       options = ftp_options(file_name)
+      file = options[:local_orders_path] + file_name
 
-      if out_file = File.new(options[:local_orders_path] + file_name, 'w')
+      if out_file = File.new(file, 'w')
         out_file.puts(headings.join("\t"))
         order_line_items_array.each { |line_item| out_file.puts(line_item.join("\t")) }
         out_file.close
@@ -133,6 +134,7 @@ module Spree
 
         true
       else
+        logger.warn "File not found: #{file}"
         false
       end
     end
