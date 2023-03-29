@@ -1,0 +1,33 @@
+development:
+  APP_SELF_URL: http://localhost:4000
+  BUCKETEER_AWS_ACCESS_KEY_ID: *****
+  BUCKETEER_AWS_SECRET_ACCESS_KEY: *****
+  BUCKETEER_AWS_REGION: *****
+  BUCKETEER_BUCKET_NAME: *****
+  FOP_API_URL: http://localhost:9999/pdf
+  FTP_IP: x.x.x.x
+  FTP_USER: *****
+  FTP_PASSWORD: *****
+
+production:
+  ADMIN_EMAIL: spree@example.com
+  ADMIN_PASSWORD: spree123
+  APP_SELF_URL: https://admin.snowgum-uat.oz.to
+  BUCKETEER_AWS_ACCESS_KEY_ID: *****
+  BUCKETEER_AWS_SECRET_ACCESS_KEY: *****
+  BUCKETEER_AWS_REGION: *****
+  BUCKETEER_BUCKET_NAME: *****
+  DOCKERIZED: true
+  EXTERNAL_SMTP: false
+  FOP_API_URL: http://fop.e2.com.au/pdf
+  FTP_IP: x.x.x.x
+  FTP_USER: *****
+  FTP_PASSWORD: *****
+  GRAYLOG_URL: x.x.x.x
+  RAILS_SERVE_STATIC_FILES: true
+  REDIS_URL: redis://localhost:6379/0/deploy
+  SERVER_NAME: admin.snowgum-uat.oz.to
+  TRANSIENT: true
+
+test:
+  APP_SELF_URL: http://test.com
