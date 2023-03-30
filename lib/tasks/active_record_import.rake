@@ -1,12 +1,12 @@
 require 'benchmark'
 
 namespace :import do
-  desc 'imports data from connected source database to destination database'
+  desc 'imports data from connected source DB to destination DB (current DB defined in database.yml)'
 
   task :batch_record, [:model] => :environment do |task, args|
     # Invoke gem models so they are included when we call #descendants.
     # There may be a better way to do this but I could not find it :/
-    MviDeployment::Update
+    MviDeployment::Update rescue nil
     Spree::Comment
     Spree::Country
     Spree::CustomerReturn
@@ -130,6 +130,7 @@ namespace :import do
       end_eval
     end
 
+    # Source DB connection
     DataSource.establish_connection(adapter: 'postgresql', encoding: 'unicode',
       database: 'snowgum-dev', host: 'localhost', user: 'postgres', password: 'password', pool: 10)
 

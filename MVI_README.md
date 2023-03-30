@@ -34,7 +34,20 @@ whether you are checking out an existing project or a new install.
 `rake db:migrate` Bring it up to date with database migrations. This should be constantly tested to
 make sure no breaking occurs in making a database from scratch is effected by any changes.
 
-`rake db:seed` This will ask you to create an admin role or use default admin user (recommended).
+### Migration 
+#### Data migration
+
+If migrating from old Snowgum prod, you will need a local backup of the DB or you can point 
+`lib/tasks/active_record_import.rake` to prod DB.
+
+`rake import:batch_record` This runs on the assumption you have the destination DB created from previous steps. 
+It usually takes about half an hour to run. 
+
+#### Image migration
+
+`rake images:migrate` Assumes a folder structure of `public/spree/**` and uploads files based on `storage.yml` config settings.
+
+Source files can be found in Google Drive `/Shared drives/_Clients Active/Snowgum/Assets Backup/public/spree`
 
 ## Knowledge base
 
