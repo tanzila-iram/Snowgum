@@ -3,13 +3,15 @@ require 'spec_helper'
 describe StaminaProductUpdate do
   describe '#perform' do
     before do
-      ENV['FTP_IP'] = 'test.com'
-      ENV['FTP_USER'] = 'test'
-      ENV['FTP_PASSWORD'] = 'test'
       @ftp_double = double('ftp').as_null_object
       allow(Net::FTP).to receive(:open).with('test.com', 'test', 'test').and_yield(@ftp_double)
 
-      ENV['ORDER_FTP_PATH'] = (Rails.root + 'spec/fixtures/files/').to_s
+      updates_path = 'spec/fixtures/files/mvi_updates'
+      ftp_options = { host: 'test.com', username: 'test', password: 'test',
+        local_file_path: File.join(Rails.root, updates_path, 'productQtysFile.txt'),
+        updates_path: File.join(Rails.root, updates_path) }
+      allow_any_instance_of(StaminaFtpHelper).to receive(:ftp_options).and_return(ftp_options)
+
       stock_location = create(:stock_location, admin_name: 'MDC')
       @variant_one = create(:variant, sku: '123', track_inventory: false)
       @variant_two = create(:variant, sku: '456', track_inventory: false)

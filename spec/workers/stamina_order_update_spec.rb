@@ -3,14 +3,15 @@ require 'rails_helper'
 describe StaminaOrderUpdate do
   describe '#perform' do
     before do
-      ENV['ORDER_FTP_PATH'] = (Rails.root + 'spec/fixtures/files/').to_s
-      @updates = "#{ENV['ORDER_FTP_PATH']}/mvi_updates/"
-
-      ENV['FTP_IP'] = 'test.com'
-      ENV['FTP_USER'] = 'test'
-      ENV['FTP_PASSWORD'] = 'test'
       @ftp_double = double('ftp').as_null_object
       allow(Net::FTP).to receive(:open).with('test.com', 'test', 'test').and_yield(@ftp_double)
+
+      @updates = 'spec/fixtures/files/mvi_updates/'
+      ftp_options = { host: 'test.com', username: 'test', password: 'test',
+        local_file_path: File.join(@updates, 'exportOrdUpdate.txt'),
+        local_orders_path: 'spec/fixtures/files',
+        updates_path: '/mvi_updates/' }
+      allow_any_instance_of(StaminaFtpHelper).to receive(:ftp_options).and_return(ftp_options)
     end
 
     context 'successful process' do
@@ -78,7 +79,7 @@ describe StaminaOrderUpdate do
 
       # Remove processed files
       after do
-        FileUtils.remove(Dir.glob("#{ENV['ORDER_FTP_PATH']}mvi_updates/success/*"))
+        FileUtils.remove(Dir.glob("#{(Rails.root + 'spec/fixtures/files/').to_s}mvi_updates/success/*"))
       end
     end
 
@@ -125,7 +126,7 @@ describe StaminaOrderUpdate do
 
       # Remove processed files
       after do
-        FileUtils.remove(Dir.glob("#{ENV['ORDER_FTP_PATH']}mvi_updates/fail/*"))
+        FileUtils.remove(Dir.glob("#{(Rails.root + 'spec/fixtures/files/').to_s}mvi_updates/fail/*"))
       end
     end
   end

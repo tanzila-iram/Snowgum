@@ -7,11 +7,11 @@ class StaminaOrderGenerator
     unfinished_orders = Spree::Order.where(ftp_generated: false, state: 'complete', payment_state: 'paid')
 
     finalised_orders = unfinished_orders.map do |order|
-      # begin
+      begin
          order.save_txt_file ? order.id : nil
-      # rescue StandardError => e
-        # logger.error "Error saving order file: #{e}"
-      # end
+      rescue StandardError => e
+        logger.error "Error saving order file: #{e}"
+      end
     end
 
     Spree::Order.where(id: finalised_orders.compact).update_all({ ftp_generated: true,

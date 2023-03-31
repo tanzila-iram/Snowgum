@@ -129,12 +129,12 @@ prefer, RubyMine has a "Remote Host" window which you can also use.
 
 * Snowgum
   * Prod Host: `172.31.14.197`
-  * Transient Host: `172.31.6.110`
+  * Transient Host: `10.65.138.114`
   * User (for both): `orderexport`
   * Password (for both): _see Joseph or network admin_
 * Scout Shop
   * Prod Host: `172.31.5.205`
-  * Transient Host: `172.31.15.161`
+  * Transient Host: `10.65.138.115`
   * User (for both): `orderexport`
   * Password (for both): _see Joseph or network admin_
 
