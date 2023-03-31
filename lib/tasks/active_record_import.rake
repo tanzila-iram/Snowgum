@@ -113,6 +113,7 @@ namespace :import do
       Spree::Promotion::Rules::UserLoggedIn
       Spree::ReimbursementType::Exchange
       Spree::ShippingCalculator
+      Spree::Store
       Spree::Wishlist
       Spree::WishedItem
       Spree::OauthAccessToken
@@ -125,7 +126,7 @@ namespace :import do
     %w[lft rgt depth].each do |column|
       Spree::Taxon.module_eval <<-"end_eval", __FILE__, __LINE__
         def #{column}=(x)
-          # do nothing
+          self[:#{column}] = x
         end
       end_eval
     end
@@ -137,7 +138,8 @@ namespace :import do
     if args[:model]
       models = [args[:model].constantize]
     else
-      models = ActiveRecord::Base.descendants.
+      models = [Spree::Store] #Ensure Spree::Store is first
+      models << ActiveRecord::Base.descendants.
         select{ |d| d.table_exists? }.
         reject!{ |d| EXCLUDED_MODELS.include?(d.name) }
     end
@@ -164,6 +166,7 @@ namespace :import do
               new_records = records.map do |attrs|
                 DataSource.cleanup_attributes(attrs)
 
+                model.inheritance_column = nil
                 model.new(attrs)
               end
 
@@ -191,13 +194,30 @@ namespace :import do
       # Final cleanup
       puts "Cleaning up..."
       Spree::OauthAccessToken.delete_all
-      Spree::ProductsStore.delete_all
       store = Spree::Store.first
+
+      puts "Populating linking tables..."
+
+      Spree::ProductsStore.delete_all
       product_stores = Spree::Product.unscoped.map do |p|
         time = Time.zone.now
         { product_id: p.id, store_id: store.id, created_at: time, updated_at: time }
       end
       Spree::ProductsStore.insert_all(product_stores)
+
+      Spree::StorePaymentMethod.delete_all
+      Spree::PaymentMethod.inheritance_column = nil
+      payment_method_stores = Spree::PaymentMethod.unscoped.map do |p|
+        { payment_method_id: p.id, store_id: store.id }
+      end
+      Spree::StorePaymentMethod.insert_all(payment_method_stores)
+
+      Spree::StorePromotion.delete_all
+      promotion_stores = Spree::Promotion.unscoped.map do |p|
+        time = Time.zone.now
+        { promotion_id: p.id, store_id: store.id, created_at: time, updated_at: time }
+      end
+      Spree::StorePromotion.insert_all(promotion_stores)
 
       puts "Resetting PG Sequences..."
       tables = ActiveRecord::Base.connection.tables - %w(schema_migrations spree_payment_methods_stores ar_internal_metadata)
@@ -252,6 +272,8 @@ class DataSource < ActiveRecord::Base
       attrs.delete("show_in_footer")
       attrs["type"] = 'Spree::Cms::Pages::StandardPage'
       attrs["locale"] = 'en'
+      attrs["store_id"] = Spree::Store.first.id
+    elsif (%w[spree_store_credits spree_taxonomies]).include?(table_name)
       attrs["store_id"] = Spree::Store.first.id
     end
 

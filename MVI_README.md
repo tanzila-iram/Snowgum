@@ -195,3 +195,10 @@ following error start the server: `WRONGTYPE Operation against a key holding the
 To fix this you need to enter the Redis CLI and flush the database. Do this in the terminal with
 `redis-cli` -> `FLUSHDB`. 
 
+---
+
+### Known issues
+
+If you get an error `wrong argument type Class (expected Module)` in development I am yet to track 
+this down, but a server restart can make it go away. So look out for it in the backend if API or
+front end are not responding as expected. 
