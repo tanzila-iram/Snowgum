@@ -34,8 +34,14 @@ whether you are checking out an existing project or a new install.
 `rake db:migrate` Bring it up to date with database migrations. This should be constantly tested to
 make sure no breaking occurs in making a database from scratch is effected by any changes.
 
+`yarn install` to build the asset packages
+
 ### Migration 
 #### Data migration
+
+Note that this is specifically when migrating old date from Spree ~3.7 to the newer Spree 4.4 (early 2023).
+At this point in time it has been run on transient data but will need to be run when upgrading Production
+on release.
 
 If migrating from old Snowgum prod, you will need a local backup of the DB or you can point 
 `lib/tasks/active_record_import.rake` to prod DB.
