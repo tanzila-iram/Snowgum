@@ -15,6 +15,8 @@ Spree.config do |config|
   # config.track_inventory_levels = false
 end
 
+require 'spree/core/product_filters'
+
 Spree::Backend::Config[:admin_orders_per_page] = 75
 
 Spree.user_class = 'Spree::User'
