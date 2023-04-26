@@ -1,3 +1,3 @@
 class VariantSerializer < Spree::V2::Storefront::VariantSerializer
-  attribute :discontinue_on
+  attributes :discontinue_on
 end
