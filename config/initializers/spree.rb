@@ -43,7 +43,6 @@ Spree::Api::Dependencies.storefront_product_serializer = 'ProductSerializer'
 Spree::Api::Dependencies.storefront_store_serializer = 'StoreSerializer'
 Spree::Api::Dependencies.storefront_taxon_serializer = 'TaxonSerializer'
 Spree::Api::Dependencies.storefront_user_serializer = 'UserSerializer'
-Spree::Api::Dependencies.storefront_find_by_variant_finder = 'VariantSerializer'
 Spree::Api::Dependencies.storefront_address_serializer = 'AddressSerializer'
 
 
