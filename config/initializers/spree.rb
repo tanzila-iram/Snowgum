@@ -53,3 +53,5 @@ Rails.application.config.after_initialize do
     Spree::Promotion::Rules::FreeStandardShipping
   ]
 end
+
+require_dependency "#{Rails.root}/app/models/concerns/product_scopes.rb"
