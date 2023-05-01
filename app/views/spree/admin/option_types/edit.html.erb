@@ -21,9 +21,11 @@
     <div class="card-body">
       <%= render partial: 'form', locals: { f: f } %>
     </div>
+
     <div class="table-responsive">
-      <table class="table table-condensed sortable" data-hook data-sortable-link="<%= update_values_positions_admin_option_types_url %>">
-        <thead data-hook="option_header">
+      <table class="table sortable" data-hook data-sortable-link="<%= update_values_positions_admin_option_types_url %>">
+
+        <thead>
           <tr>
             <th colspan="2"><%= Spree.t(:name) %> <span class="required">*</span></th>
             <th><%= Spree.t(:display) %> <span class="required">*</span></th>
@@ -32,6 +34,7 @@
             <th class="actions"></th>
           </tr>
         </thead>
+
         <tbody id="sortVert">
           <% if @option_type.option_values.empty? %>
             <tr id="none" data-hook="option_none">
