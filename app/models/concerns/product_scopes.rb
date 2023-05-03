@@ -57,7 +57,7 @@ module Spree
       end
 
       ##
-      # Return products that price full within the range passed
+      # Return products that price fall within the range passed
       # Adjusted to filter based on the member price of the product rather than the original price
       # @param low[integer]
       # @param high[integer]
