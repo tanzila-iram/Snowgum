@@ -1,6 +1,6 @@
 # Override price_between scope to instead use member price
 module Spree
-  module ProductScopes
+  module ProductScopesExtended
     extend ActiveSupport::Concern
 
     included do
