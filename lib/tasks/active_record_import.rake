@@ -139,7 +139,7 @@ namespace :import do
       models = [args[:model].constantize]
     else
       models = [Spree::Store] #Ensure Spree::Store is first
-      models << ActiveRecord::Base.descendants.
+      models += ActiveRecord::Base.descendants.
         select{ |d| d.table_exists? }.
         reject!{ |d| EXCLUDED_MODELS.include?(d.name) }
     end
