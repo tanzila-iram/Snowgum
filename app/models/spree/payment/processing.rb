@@ -9,7 +9,7 @@ module Spree
         self.gateway_options_class = Spree::Payment::GatewayOptions
       end
 
-      def process!(opt_source)
+      def process!(opt_source = {})
         if payment_method&.auto_capture?
           purchase!(opt_source)
         else
@@ -17,7 +17,7 @@ module Spree
         end
       end
 
-      def authorize!(opt_source)
+      def authorize!(opt_source = {})
         handle_payment_preconditions do
           if payment_method.type == 'Spree::Gateway::EwayRapid'
             process_eway_authorization(opt_source)
@@ -28,7 +28,7 @@ module Spree
       end
 
       # Captures the entire amount of a payment.
-      def purchase!(opt_source)
+      def purchase!(opt_source = {})
         handle_payment_preconditions do
           if payment_method.type == 'Spree::Gateway::EwayRapid'
             process_eway_purchase(opt_source)
