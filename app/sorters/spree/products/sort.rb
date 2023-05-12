@@ -1,4 +1,5 @@
-# Overriding {Spree::Products::Sort} to include sorting by Product.member_price and Product.name
+# Overriding {Spree::Products::Sort} to include default sorting and sorting by Product.member_price
+# and Product.name
 module Spree
   module Products
     class Sort < ::Spree::BaseSorter
@@ -9,6 +10,7 @@ module Spree
 
       def call
         products = by_param_attributes(scope)
+        products = by_default(products)
         products = by_price(products)
         products = by_sku(products)
         products = by_member_price(products)
@@ -46,6 +48,10 @@ module Spree
           order("#{Spree::Variant.table_name}.sku #{value[1]}")
       end
 
+      ##
+      # Sort by member_price if present, otherwise fallback to sorting by amount
+      # @param scope (Spree::Product::ActiveRecord_Relation)
+      # @return (Spree::Product::ActiveRecord_Relation)
       def by_member_price(scope)
         return scope unless (value = sort_by?('member_price'))
 
@@ -58,11 +64,29 @@ module Spree
           order(Arel.sql("#{order} #{value[1]}"))
       end
 
+      ##
+      # Sort by name
+      # @param scope (Spree::Product::ActiveRecord_Relation)
+      # @return (Spree::Product::ActiveRecord_Relation)
       def by_name(scope)
         return scope unless (value = sort_by?('name'))
 
-        scope.select("#{Spree::Product.table_name}.*, #{Spree::Product.table_name}.name").
-          order("#{Spree::Product.table_name}.name #{value[1]}")
+        order_column = "UPPER(#{Spree::Product.table_name}.name)"
+
+        scope.select("#{Spree::Product.table_name}.*, #{order_column}").
+          reorder("#{order_column} #{value[1]}")
+      end
+
+      ##
+      # Sort by default product position determined by linked spree_products_taxons table.
+      # Use this sort in absence of specified sort order.
+      # @param scope (Spree::Product::ActiveRecord_Relation)
+      # @return (Spree::Product::ActiveRecord_Relation)
+      def by_default(scope)
+        return scope if sort.any?
+
+        scope.select("#{Spree::Product.table_name}.*, #{Spree::Classification.table_name}.position").
+          joins(:classifications).order('spree_products_taxons.position ASC')
       end
 
       def sort_by?(field)
