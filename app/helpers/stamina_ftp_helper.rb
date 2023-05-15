@@ -16,6 +16,8 @@ module StaminaFtpHelper
 
     # Create temp directories if needed
     FileUtils.mkdir_p(tmp_orders_updates)
+    FileUtils.mkdir_p(tmp_orders_updates + '/fail')
+    FileUtils.mkdir_p(tmp_orders_updates + '/success')
 
     {
       host: ENV['FTP_IP'],
