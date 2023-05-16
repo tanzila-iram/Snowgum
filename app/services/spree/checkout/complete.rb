@@ -4,7 +4,7 @@ module Spree
       prepend Spree::ServiceModule::Base
 
       def call(order:, params: {})
-        handle_eway_gateway_payment(order, params)
+        handle_eway_gateway_payment(order, params) unless params.empty?
 
         Spree::Dependencies.checkout_next_service.constantize.call(order: order) until cannot_make_transition?(order)
 
@@ -18,9 +18,12 @@ module Spree
       private
 
       def handle_eway_gateway_payment(order, params)
-        # retrieve payment_method and check if eWay
-        # handle payment.process for eWay
-        # move forward if not eWay
+        payment = order.payments.checkout.first
+
+        return true unless payment.payment_method.type == 'Spree::Gateway::EwayRapid'
+
+        payment.process!(params['card_params']) # pass card params from frontend
+
         success(order)
       end
 
