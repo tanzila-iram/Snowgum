@@ -18,7 +18,7 @@ module Spree
       private
 
       def handle_eway_gateway_payment(order, params)
-        payment = order.payments.checkout.first
+        payment = order.payments.checkout.from_credit_card.last
 
         return true unless payment&.payment_method&.type == 'Spree::Gateway::EwayRapid'
 
