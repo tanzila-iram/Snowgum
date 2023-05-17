@@ -54,21 +54,10 @@ module SpreeStarter
     # TODO: Temporarily turn off. May need to update redis-rails in MVI production gem
     config.active_record.cache_versioning = false
 
-    if ENV['TRANSIENT'] == 'true'
-      config.middleware.insert_before 0, Rack::Cors do
-        allow do
-          origins 'admin.snowgum-uat.oz.to', /.*/
-          resource '*', headers: :any, methods: :any
-        end
-      end
-    else
-      # FIXME need to deal with IP for deploys being able to view the system
-      config.middleware.insert_before 0, Rack::Cors do
-        allow do
-          # Change to prod URL when we have one
-          origins 'admin.snowgum-uat.oz.to', /.*/
-          resource '*', headers: :any, methods: :any
-        end
+    config.middleware.insert_before 0, Rack::Cors do
+      allow do
+        origins ENV['SERVER_NAME'], /.*/
+        resource '*', headers: :any, methods: :any
       end
     end
   end
