@@ -1,23 +1,23 @@
-stamina_order_ftp_file_generator:
-  every: 1m
-  class: StaminaOrderGenerator
-  queue: default
-  description: "Generates the FTP file for stamina depending on database conditions"
+#stamina_order_ftp_file_generator:
+#  every: 1m
+#  class: StaminaOrderGenerator
+#  queue: default
+#  description: "Generates the FTP file for stamina depending on database conditions"
 
-stamina_order_update:
-  every: 30m
-  class: StaminaOrderUpdate
-  queue: default
-  description: "Reads an FTP file and updates order and customer data"
+#stamina_order_update:
+#  every: 30m
+#  class: StaminaOrderUpdate
+#  queue: default
+#  description: "Reads an FTP file and updates order and customer data"
 
-stamina_product_update:
-  every: 30m
-  class: StaminaProductUpdate
-  queue: default
-  description: "Reads an FTP file and updates product quantities"
+#stamina_product_update:
+#  every: 30m
+#  class: StaminaProductUpdate
+#  queue: default
+#  description: "Reads an FTP file and updates product quantities"
 
-sidekiq_profile:
-  every: 1m
-  class: SidekiqProfiler
-  queue: default
-  description: "Output running sidekiq workers and memory usage to CSV for profiling"
+#sidekiq_profile:
+#  every: 1m
+#  class: SidekiqProfiler
+#  queue: default
+#  description: "Output running sidekiq workers and memory usage to CSV for profiling"
