@@ -20,7 +20,7 @@ module Spree
       def handle_eway_gateway_payment(order, params)
         payment = order.payments.checkout.first
 
-        return true unless payment.payment_method.type == 'Spree::Gateway::EwayRapid'
+        return true unless payment&.payment_method&.type == 'Spree::Gateway::EwayRapid'
 
         payment.process!(params['card_params']) # pass card params from frontend
 
