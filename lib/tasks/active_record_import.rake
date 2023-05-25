@@ -191,47 +191,49 @@ namespace :import do
         count += 1
       end
 
-      # Final cleanup
-      puts "Cleaning up..."
-      Spree::OauthAccessToken.delete_all
-      store = Spree::Store.first
+      unless args[:model]
+        # Final cleanup
+        puts "Cleaning up..."
+        Spree::OauthAccessToken.delete_all
+        store = Spree::Store.first
 
-      puts "Populating linking tables..."
+        puts "Populating linking tables..."
 
-      Spree::ProductsStore.delete_all
-      product_stores = Spree::Product.unscoped.map do |p|
-        time = Time.zone.now
-        { product_id: p.id, store_id: store.id, created_at: time, updated_at: time }
-      end
-      Spree::ProductsStore.insert_all(product_stores)
+        Spree::ProductsStore.delete_all
+        product_stores = Spree::Product.unscoped.map do |p|
+          time = Time.zone.now
+          { product_id: p.id, store_id: store.id, created_at: time, updated_at: time }
+        end
+        Spree::ProductsStore.insert_all(product_stores)
 
-      Spree::StorePaymentMethod.delete_all
-      Spree::PaymentMethod.inheritance_column = nil
-      payment_method_stores = Spree::PaymentMethod.unscoped.map do |p|
-        { payment_method_id: p.id, store_id: store.id }
-      end
-      Spree::StorePaymentMethod.insert_all(payment_method_stores)
+        Spree::StorePaymentMethod.delete_all
+        Spree::PaymentMethod.inheritance_column = nil
+        payment_method_stores = Spree::PaymentMethod.unscoped.map do |p|
+          { payment_method_id: p.id, store_id: store.id }
+        end
+        Spree::StorePaymentMethod.insert_all(payment_method_stores)
 
-      Spree::StorePromotion.delete_all
-      promotion_stores = Spree::Promotion.unscoped.map do |p|
-        time = Time.zone.now
-        { promotion_id: p.id, store_id: store.id, created_at: time, updated_at: time }
-      end
-      Spree::StorePromotion.insert_all(promotion_stores)
+        Spree::StorePromotion.delete_all
+        promotion_stores = Spree::Promotion.unscoped.map do |p|
+          time = Time.zone.now
+          { promotion_id: p.id, store_id: store.id, created_at: time, updated_at: time }
+        end
+        Spree::StorePromotion.insert_all(promotion_stores)
 
-      puts "Resetting PG Sequences..."
-      tables = ActiveRecord::Base.connection.tables - %w(schema_migrations spree_payment_methods_stores ar_internal_metadata)
-      tables.each do |table_name|
-        ActiveRecord::Base.connection.execute(
-          <<-SQL
-            BEGIN;
-            -- protect against concurrent inserts while you update the counter
-            LOCK TABLE #{table_name} IN EXCLUSIVE MODE;
-            -- Update the sequence
-            SELECT setval('#{table_name}_id_seq', COALESCE((SELECT MAX(id)+1 FROM #{table_name}), 1), false);
-            COMMIT;
-          SQL
-        )
+        puts "Resetting PG Sequences..."
+        tables = ActiveRecord::Base.connection.tables - %w(schema_migrations spree_payment_methods_stores ar_internal_metadata)
+        tables.each do |table_name|
+          ActiveRecord::Base.connection.execute(
+            <<-SQL
+              BEGIN;
+              -- protect against concurrent inserts while you update the counter
+              LOCK TABLE #{table_name} IN EXCLUSIVE MODE;
+              -- Update the sequence
+              SELECT setval('#{table_name}_id_seq', COALESCE((SELECT MAX(id)+1 FROM #{table_name}), 1), false);
+              COMMIT;
+            SQL
+          )
+        end
       end
     end
 
