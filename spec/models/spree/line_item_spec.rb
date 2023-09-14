@@ -34,4 +34,22 @@ describe Spree::LineItem do
       expect(line_item.price).to eq(789)
     end
   end
+
+  describe '#name' do
+    it 'returns full name when shorter than 36 chars' do
+      name = 'a' * 35
+      variant = create(:variant, name: name)
+      line_item = create(:spree_line_item, variant: variant)
+
+      expect(line_item.name).to eq(name)
+    end
+
+    it 'truncates to 35 chars when over 35 chars' do
+      name = 'a bb ccc dddd eeeee fffff gggggg hhhhhhh'
+      variant = create(:variant, name: name)
+      line_item = create(:spree_line_item, variant: variant)
+
+      expect(line_item.name).to eq('a bb ccc dddd...f gggggg hhhhhhh')
+    end
+  end
 end
