@@ -4,7 +4,7 @@ module Spree
       prepend Spree::ServiceModule::Base
 
       def call(order:, params: {})
-        handle_eway_gateway_payment(order, params) unless params.empty?
+        handle_eway_gateway_payment(order, params)
 
         Spree::Dependencies.checkout_next_service.constantize.call(order: order) until cannot_make_transition?(order)
 
