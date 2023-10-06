@@ -20,6 +20,7 @@ module Spree
       def authorize!(opt_source)
         handle_payment_preconditions do
           if payment_method.type == 'Spree::Gateway::EwayRapid'
+            byebug
             process_eway_authorization(opt_source)
           else
             process_authorization
