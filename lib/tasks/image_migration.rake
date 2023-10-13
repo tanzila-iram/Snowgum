@@ -11,9 +11,8 @@ namespace :images do
 
     time = Benchmark.realtime do
       [
-        # ['option_values', Spree::OptionValue, :image, :image],
+        ['option_values', Spree::OptionValue, :image, :image],
         ['products', Spree::Asset, :attachment],
-        # ['taxons', Spree::Taxon, :icon, :attachment]
       ].each do |array|
         folder = array[0]
         klass = array[1]

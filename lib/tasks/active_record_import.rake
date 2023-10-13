@@ -131,9 +131,22 @@ namespace :import do
       end_eval
     end
 
+    # Override order address column handling since Spree has it's own definition to write to these.
+    # It tried to find the address first, which we may not have imported yet.
+    # Spree Core code: models/spree/order/address_book.rb
+    Spree::Order::AddressBook.module_eval <<-"end_eval", __FILE__, __LINE__
+      def bill_address_id=(x)
+        self[:bill_address_id] = x
+      end
+
+      def ship_address_id=(x)
+        self[:ship_address_id] = x
+      end
+    end_eval
+
     # Source DB connection
     DataSource.establish_connection(adapter: 'postgresql', encoding: 'unicode',
-      database: 'snowgum-dev', host: 'localhost', user: 'postgres', password: 'password', pool: 10)
+      database: 'snowgum-old_prod', host: 'localhost', user: 'postgres', password: 'password', pool: 10)
 
     if args[:model]
       models = [args[:model].constantize]
