@@ -19,4 +19,6 @@ Rails.application.routes.draw do
       post 'orders/ship_orders/', to: 'orders#ship_orders', as: 'ship_orders'
     end
   end
+
+  post '/tinymce_assets' => 'tinymce_assets#create'
 end
