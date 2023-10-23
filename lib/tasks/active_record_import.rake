@@ -233,7 +233,23 @@ namespace :import do
         end
         Spree::StorePromotion.insert_all(promotion_stores)
 
+
+        puts "Updating RTE binary references..."
+
+        ActiveRecord::Base.connection.execute(
+          <<-SQL
+            -- Make relative absolute
+            UPDATE spree_products
+            SET description = REPLACE(description, '="/ckeditor_assets/', '="https://admin.snowgum.com.au/ckeditor_assets/');
+
+            -- Point absolute to new URL
+            UPDATE spree_products
+            SET description = REPLACE(description, '="https://www.snowgum.com.au/ckeditor_assets/', '="https://admin.snowgum.com.au/ckeditor_assets/');
+          SQL
+        )
+
         puts "Resetting PG Sequences..."
+
         tables = ActiveRecord::Base.connection.tables - %w(schema_migrations spree_payment_methods_stores ar_internal_metadata)
         tables.each do |table_name|
           ActiveRecord::Base.connection.execute(
