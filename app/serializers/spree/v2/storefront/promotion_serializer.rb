@@ -8,8 +8,11 @@ module Spree
 
         attributes :name, :description, :code, :public_metadata
 
-        has_many :products do |promotion|
-          promotion.products
+        has_many :products do |order_promotion_or_promotion|
+          # Depending on the context, this serializer can be an OrderPromotion instead of a Promotion
+          # Why? That is a question for Spree.
+
+          order_promotion_or_promotion.products rescue order_promotion_or_promotion.promotion.products
         end
       end
     end
