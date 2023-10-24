@@ -248,6 +248,7 @@ namespace :import do
           SQL
         )
 
+
         puts "Resetting PG Sequences..."
 
         tables = ActiveRecord::Base.connection.tables - %w(schema_migrations spree_payment_methods_stores ar_internal_metadata)
