@@ -16,8 +16,8 @@
 #  queue: default
 #  description: "Reads an FTP file and updates product quantities"
 
-#sidekiq_profile:
-#  every: 1m
-#  class: SidekiqProfiler
-#  queue: default
-#  description: "Output running sidekiq workers and memory usage to CSV for profiling"
+sidekiq_profile:
+  every: 1m
+  class: SidekiqProfiler
+  queue: default
+  description: "Output running sidekiq workers and memory usage to CSV for profiling"
