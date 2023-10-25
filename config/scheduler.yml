@@ -5,7 +5,7 @@ stamina_order_ftp_file_generator:
   description: "Generates the FTP file for stamina depending on database conditions"
 
 stamina_order_update:
-  every: 30m
+  every: 10m
   class: StaminaOrderUpdate
   queue: default
   description: "Reads an FTP file and updates order and customer data"
