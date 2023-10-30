@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_12_23_040955) do
+ActiveRecord::Schema.define(version: 2023_10_30_024142) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -646,7 +646,7 @@ ActiveRecord::Schema.define(version: 2022_12_23_040955) do
     t.jsonb "public_metadata"
     t.jsonb "private_metadata"
     t.string "affiliate_code"
-    t.boolean "ftp_generated", default: true
+    t.boolean "ftp_generated", default: false
     t.datetime "ftp_generated_at", default: "1970-01-01 00:00:00"
     t.index ["approver_id"], name: "index_spree_orders_on_approver_id"
     t.index ["bill_address_id"], name: "index_spree_orders_on_bill_address_id"

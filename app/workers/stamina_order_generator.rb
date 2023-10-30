@@ -8,7 +8,7 @@ class StaminaOrderGenerator
 
     finalised_orders = unfinished_orders.map do |order|
       begin
-         order.save_txt_file ? order.id : nil
+        order.save_txt_file ? order.id : nil
       rescue StandardError => e
         logger.error "Error saving order file: #{e}"
       end
