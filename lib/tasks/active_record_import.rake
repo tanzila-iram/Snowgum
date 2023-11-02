@@ -242,9 +242,16 @@ namespace :import do
             UPDATE spree_products
             SET description = REPLACE(description, '="/ckeditor_assets/', '="https://admin.snowgum.com.au/ckeditor_assets/');
 
+            UPDATE spree_cms_pages
+            SET content = REPLACE(content, '="/ckeditor_assets/', '="https://admin.snowgum.com.au/ckeditor_assets/');
+
+
             -- Point absolute to new URL
             UPDATE spree_products
             SET description = REPLACE(description, '="https://www.snowgum.com.au/ckeditor_assets/', '="https://admin.snowgum.com.au/ckeditor_assets/');
+
+            UPDATE spree_cms_pages
+            SET content = REPLACE(content, '="https://www.snowgum.com.au/ckeditor_assets/', '="https://admin.snowgum.com.au/ckeditor_assets/');
           SQL
         )
 
