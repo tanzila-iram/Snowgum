@@ -92,7 +92,7 @@ GIT
 
 GIT
   remote: ssh://gerrit.mindvision.com.au/lib/spree_reimporter
-  revision: 5e66cc9f59c13b81b9d04309b3fcf2eba8712de4
+  revision: 66f81f5f87aa3600a6c6a9727318678c88b8b09a
   branch: spree-4-4
   specs:
     spree_reimporter (0.2.0)
@@ -102,7 +102,7 @@ GIT
 
 GIT
   remote: ssh://gerrit.mindvision.com.au/lib/spree_reporter
-  revision: 4ec10cadb8069e0503eb878f6f7b624651b78013
+  revision: 4829c642c7242706924cac392f1db36915ad38a6
   branch: rails6
   specs:
     spree_reporter (0.0.1)
