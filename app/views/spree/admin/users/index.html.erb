@@ -49,6 +49,7 @@
     <table class="table" id="listing_users" data-hook>
       <thead>
         <tr data-hook="admin_users_index_headers">
+          <th>Name</th>
           <th>
             <%= sort_link @search,:email, Spree.t(:user), {}, {title: 'users_email_title'} %>
           </th>
@@ -58,6 +59,7 @@
       <tbody>
         <% @users.each do |user| %>
           <tr id="<%= spree_dom_id user %>" data-hook="admin_users_index_rows">
+            <td><%= link_to user.full_name, edit_admin_user_url(user) %></td>
             <td class='user_email'><%= link_to user.email, edit_admin_user_url(user) %></td>
             <td data-hook="admin_users_index_row_actions" class="actions">
               <span class="d-flex justify-content-end">

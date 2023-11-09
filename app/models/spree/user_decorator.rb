@@ -7,6 +7,8 @@ module Spree
 
     after_create { spree_roles << Spree::Role.find_or_create_by!(name: :user) }
 
+    default_scope { order(:last_name, :first_name) }
+
     ##
     # Concatenates the last name in uppercase to the first name
     # @return (String)
