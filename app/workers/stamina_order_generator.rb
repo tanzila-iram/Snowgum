@@ -1,5 +1,7 @@
 ##
-# Worker to check for orders that match our conditions to generate the ftp order file every 30 minutes
+# Worker to check for orders that match our conditions to generate the ftp order file every 30 minutes.
+# Stamina checks FTP server every 5mins
+# 2nd phantom process runs to process downloaded files into Visage backend
 class StaminaOrderGenerator
   include Sidekiq::Worker
 
