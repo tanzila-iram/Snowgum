@@ -30,6 +30,11 @@
 # available at https://guides.rubyonrails.org/i18n.html.
 
 en:
+  activerecord:
+    attributes:
+      spree/order:
+        payment_state: Payment
+        shipment_state: Shipment
   spree:
     checkout_payment_methods:
       Gift Card: 'Gift Voucher Code'
