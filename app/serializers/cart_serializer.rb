@@ -19,4 +19,7 @@ class CartSerializer < Spree::V2::Storefront::CartSerializer
   attribute :balance do |cart|
     cart.order_total_after_store_credit
   end
+
+  has_many :order_promotions, object_method_name: :valid_promotions,
+    id_method_name: :valid_promotion_ids, serializer: Spree::V2::Storefront::OrderPromotionSerializer
 end
