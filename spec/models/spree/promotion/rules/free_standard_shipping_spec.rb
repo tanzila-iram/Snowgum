@@ -61,6 +61,14 @@ RSpec.describe Spree::Promotion::Rules::FreeStandardShipping, type: :model do
           expect(@rule.eligible?(@order)).to be false
         end
       end
+
+      it 'returns "false" if shipment has no shipping method' do
+        shipping_rate = Spree::ShippingRate.new(shipping_method: nil)
+        @shipment.shipping_rates = [shipping_rate]
+        @shipment.save!
+
+        expect(@rule.eligible?(@order)).to be false
+      end
     end
 
     it 'returns "false" if order has a no shipments' do

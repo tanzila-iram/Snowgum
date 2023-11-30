@@ -12,7 +12,7 @@ module Spree
           shipment = order.shipments.first
 
           if shipment
-            if shipment.shipping_method.code.include?('FREE')
+            if shipment.shipping_method&.code&.include?('FREE')
               true
             else
               # In case we previously selected a free shipping method and now
