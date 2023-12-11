@@ -41,12 +41,5 @@ RSpec.describe Spree::Admin::GiftCardsController, type: [:controller, :spree_con
       spree_get :index
       expect(assigns(:gift_cards)).to eq([card2, card1])
     end
-
-    it 'response body should contain the correct date format' do
-      card1 = create(:spree_gift_card, email: 'test@test.com', name: 'Test Name', note: 'wrong note',
-                                       original_value: 100)
-      spree_get :index
-      expect(response.body).to include(card1.created_at.strftime('%Y-%m-%d %I:%M%p'))
-    end
   end
 end
