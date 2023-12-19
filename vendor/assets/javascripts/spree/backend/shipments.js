@@ -164,6 +164,46 @@ document.addEventListener("spree:load", function() {
       }
     })
   })
+
+  function toggleInstructionsEdit (event) {
+    event.preventDefault();
+
+    var link = $(this);
+    link.parents('tbody').find('tr.edit-special_instructions').toggle();
+    link.parents('tbody').find('tr.show-special_instructions').toggle();
+  }
+
+  // handle instructions edit click
+  $('a.edit-special_instructions').click(toggleInstructionsEdit);
+  $('a.cancel-special_instructions').click(toggleInstructionsEdit);
+
+  // handle instructions save
+  $('[data-hook=admin_shipment_form] a.save-special_instructions').on('click', function (event) {
+    event.preventDefault();
+
+    var link = $(this);
+    var orderNumber = link.data('order-number');
+    var instructions = link.parents('tbody').find('textarea#special_instructions').val();
+    var url = Spree.url(Spree.routes.orders_api_v2 + '/' + orderNumber + '.json');
+
+    $.ajax({
+      type: 'PUT',
+      url: url,
+      data: {
+        order: {
+          special_instructions: instructions
+        }
+      },
+      headers: Spree.apiV2Authentication()
+    }).done(function (json) {
+      link.parents('tbody').find('tr.edit-special_instructions').toggle();
+
+      var show = link.parents('tbody').find('tr.show-special_instructions');
+
+      show.toggle();
+      show.find('.special_instructions-value').html($('<strong>').html('Special Instructions: ')).append(json.data.attributes.special_instructions);
+    });
+  });
 })
 
 function adjustShipmentItems(shipmentNumber, variantId, quantity) {

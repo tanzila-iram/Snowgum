@@ -114,6 +114,36 @@
             </span>
           </td>
         </tr>
+
+        <tr class="edit-special_instructions is-hidden total">
+          <td colspan="5">
+            <label><%= Spree.t(:special_instructions) %>:</label>
+            <%= text_area_tag :special_instructions, order.special_instructions,
+              class: 'form-control' %>
+          </td>
+
+          <td class="actions">
+            <%= link_to_with_icon 'cancel.svg', Spree.t('actions.cancel'), "#",
+              class: 'cancel-special_instructions btn btn-outline-secondary btn-sm',
+              data: { action: 'cancel' }, title: Spree.t('actions.cancel'), no_text: true %>
+            <%= link_to_with_icon 'save.svg', Spree.t('actions.save'), "#",
+              class: 'save-special_instructions btn btn-success btn-sm',
+              data: { 'order-number' => order.number, action: 'save' },
+              title: Spree.t('actions.save'), no_text: true %>
+          </td>
+        </tr>
+
+        <tr class='show-special_instructions'>
+          <td colspan="5" class="special_instructions-value">
+            <strong><%= Spree.t(:special_instructions) %>:&nbsp;</strong><%= simple_format(order.special_instructions) %>
+          </td>
+
+          <td class="actions text-center">
+            <%= link_to_with_icon 'edit.svg', Spree.t('edit'), "#",
+              class: 'edit-special_instructions btn btn-outline-secondary btn-sm', data: { action: 'edit' },
+              title: Spree.t('edit'), no_text: true %>
+          </td>
+        </tr>
       </tbody>
     </table>
   </div>
