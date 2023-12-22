@@ -16,8 +16,8 @@ module Spree
 
       if shipment.tracking
         links = shipment.tracking.split('|').map do |t|
-          uri = URI.parse(t)
-          valid_url = uri.is_a?(URI::HTTP) || uri.is_a?(URI::HTTPS) rescue nil
+          uri = URI.parse(t) rescue nil
+          valid_url = uri.is_a?(URI::HTTP) || uri.is_a?(URI::HTTPS)
 
           link_to_if(valid_url, h(t), h(t), options)
         end

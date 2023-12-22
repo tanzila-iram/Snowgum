@@ -28,6 +28,12 @@ describe Spree::ExtendedBaseHelper do
         to eq('TEST_TRACKING<br><a href="http://www.example.com">http://www.example.com</a>')
     end
 
+    it 'handles tracking where no URL present' do
+      shipment = create(:spree_shipment, tracking: 'TEST TRACKING')
+
+      expect(helper.link_to_tracking(shipment)).to eq('TEST TRACKING')
+    end
+
     it 'returns tracking_url if present' do
       allow_any_instance_of(Spree::Shipment).to receive(:tracking_url).and_return('http://www.example.com')
       shipment = create(:spree_shipment, tracking: nil)
