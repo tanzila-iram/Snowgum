@@ -7,8 +7,7 @@ module Spree
         width, height = size.chop.split('x')
 
         {
-          url: generate_url(size: size),
-          s3_url: s3_generate_url(size: size) || '',
+          url: s3_generate_url(size: size),
           size: size,
           width: width,
           height: height
