@@ -1,11 +1,12 @@
 require 'spec_helper'
 
-describe CartSerializer do
+describe Spree::V2::Storefront::CartSerializer do
   context 'attributes' do
     describe 'club_price_savings' do
       it 'returns zero when no line_items' do
         order = create(:spree_order)
-        serialized = CartSerializer.new(order).serializable_hash.as_json['data']
+        serialized = Spree::V2::Storefront::CartSerializer.new(order).serializable_hash.
+          as_json['data']
 
         expect(serialized).to have_attribute('club_price_savings').with_value(0)
       end
@@ -21,7 +22,8 @@ describe CartSerializer do
         variant_two = create(:variant, price: 40, product: product_two)
         create(:line_item, order: order, variant: variant_two)
 
-        serialized = CartSerializer.new(order.reload).serializable_hash.as_json['data']
+        serialized = Spree::V2::Storefront::CartSerializer.new(order.reload).serializable_hash.
+          as_json['data']
 
         expect(serialized).to have_attribute('club_price_savings').with_value('20.0')
       end
@@ -33,7 +35,8 @@ describe CartSerializer do
 
         order = create(:spree_order, total: 100)
         create(:payment, amount: 10, order: order, source_type: 'Spree::GiftCard')
-        @serialized = CartSerializer.new(order.reload).serializable_hash.as_json['data']
+        @serialized = Spree::V2::Storefront::CartSerializer.new(order.reload).serializable_hash.
+          as_json['data']
       end
 
       describe 'gift_card' do
