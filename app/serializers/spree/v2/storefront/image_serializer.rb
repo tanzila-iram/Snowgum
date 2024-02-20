@@ -7,10 +7,6 @@ module Spree
         set_type :image
 
         attributes :styles, :position, :alt, :original_url
-
-        attribute :s3_original_url do |image|
-          image.attachment.url
-        end
       end
     end
   end
