@@ -67,8 +67,14 @@ module Spree
 
         @payments.braintree.each do |payment|
           checkout = payment.source
-          checkout.state = provider::Transaction.find(checkout.transaction_id).status rescue nil
-          checkout.save if checkout.state_changed?
+          transaction = provider::Transaction.find(checkout.transaction_id)
+
+          if transaction
+            checkout.state = transaction.status
+            checkout.save if checkout.state_changed?
+
+            payment.update!(payment_type: transaction.payment_instrument_type)
+          end
         end
       end
 

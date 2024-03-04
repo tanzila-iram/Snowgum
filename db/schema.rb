@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2023_11_09_074436) do
+ActiveRecord::Schema.define(version: 2024_02_09_080348) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -60,6 +60,318 @@ ActiveRecord::Schema.define(version: 2023_11_09_074436) do
     t.bigint "blob_id", null: false
     t.string "variation_digest", null: false
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
+  end
+
+  create_table "alchemy_attachments", id: :serial, force: :cascade do |t|
+    t.string "name"
+    t.string "file_name"
+    t.string "file_mime_type"
+    t.integer "file_size"
+    t.integer "creator_id"
+    t.integer "updater_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.text "cached_tag_list"
+    t.string "file_uid"
+    t.index ["file_uid"], name: "index_alchemy_attachments_on_file_uid"
+  end
+
+  create_table "alchemy_cells", id: :serial, force: :cascade do |t|
+    t.integer "page_id"
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "alchemy_contents", id: :serial, force: :cascade do |t|
+    t.string "name"
+    t.string "essence_type"
+    t.integer "essence_id"
+    t.integer "element_id"
+    t.integer "position"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "creator_id"
+    t.integer "updater_id"
+    t.index ["element_id", "position"], name: "index_contents_on_element_id_and_position"
+  end
+
+  create_table "alchemy_elements", id: :serial, force: :cascade do |t|
+    t.string "name"
+    t.integer "position"
+    t.integer "page_id"
+    t.boolean "public", default: true
+    t.boolean "folded", default: false
+    t.boolean "unique", default: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "creator_id"
+    t.integer "updater_id"
+    t.integer "cell_id"
+    t.text "cached_tag_list"
+    t.integer "parent_element_id"
+    t.index ["page_id", "parent_element_id"], name: "index_alchemy_elements_on_page_id_and_parent_element_id"
+    t.index ["page_id", "position"], name: "index_elements_on_page_id_and_position"
+  end
+
+  create_table "alchemy_elements_alchemy_pages", id: false, force: :cascade do |t|
+    t.integer "element_id"
+    t.integer "page_id"
+  end
+
+  create_table "alchemy_essence_booleans", id: :serial, force: :cascade do |t|
+    t.boolean "value"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "creator_id"
+    t.integer "updater_id"
+    t.index ["value"], name: "index_alchemy_essence_booleans_on_value"
+  end
+
+  create_table "alchemy_essence_dates", id: :serial, force: :cascade do |t|
+    t.datetime "date"
+    t.integer "creator_id"
+    t.integer "updater_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "alchemy_essence_files", id: :serial, force: :cascade do |t|
+    t.integer "attachment_id"
+    t.string "title"
+    t.string "css_class"
+    t.integer "creator_id"
+    t.integer "updater_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "link_text"
+  end
+
+  create_table "alchemy_essence_htmls", id: :serial, force: :cascade do |t|
+    t.text "source"
+    t.integer "creator_id"
+    t.integer "updater_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "alchemy_essence_links", id: :serial, force: :cascade do |t|
+    t.string "link"
+    t.string "link_title"
+    t.string "link_target"
+    t.string "link_class_name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "creator_id"
+    t.integer "updater_id"
+  end
+
+  create_table "alchemy_essence_pictures", id: :serial, force: :cascade do |t|
+    t.integer "picture_id"
+    t.string "caption"
+    t.string "title"
+    t.string "alt_tag"
+    t.string "link"
+    t.string "link_class_name"
+    t.string "link_title"
+    t.string "css_class"
+    t.string "link_target"
+    t.integer "creator_id"
+    t.integer "updater_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "crop_from"
+    t.string "crop_size"
+    t.string "render_size"
+  end
+
+  create_table "alchemy_essence_richtexts", id: :serial, force: :cascade do |t|
+    t.text "body"
+    t.text "stripped_body"
+    t.boolean "public"
+    t.integer "creator_id"
+    t.integer "updater_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "alchemy_essence_selects", id: :serial, force: :cascade do |t|
+    t.string "value"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "creator_id"
+    t.integer "updater_id"
+    t.index ["value"], name: "index_alchemy_essence_selects_on_value"
+  end
+
+  create_table "alchemy_essence_spree_products", id: :serial, force: :cascade do |t|
+    t.integer "spree_product_id"
+    t.index ["spree_product_id"], name: "index_alchemy_essence_spree_products_on_spree_product_id"
+  end
+
+  create_table "alchemy_essence_spree_taxons", id: :serial, force: :cascade do |t|
+    t.integer "taxon_id"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+    t.index ["taxon_id"], name: "index_alchemy_essence_spree_taxons_on_taxon_id"
+  end
+
+  create_table "alchemy_essence_texts", id: :serial, force: :cascade do |t|
+    t.text "body"
+    t.string "link"
+    t.string "link_title"
+    t.string "link_class_name"
+    t.boolean "public", default: false
+    t.string "link_target"
+    t.integer "creator_id"
+    t.integer "updater_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "alchemy_folded_pages", id: :serial, force: :cascade do |t|
+    t.integer "page_id"
+    t.integer "user_id"
+    t.boolean "folded", default: false
+  end
+
+  create_table "alchemy_languages", id: :serial, force: :cascade do |t|
+    t.string "name"
+    t.string "language_code"
+    t.string "frontpage_name"
+    t.string "page_layout", default: "intro"
+    t.boolean "public", default: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "creator_id"
+    t.integer "updater_id"
+    t.boolean "default", default: false
+    t.string "country_code", default: "", null: false
+    t.integer "site_id"
+    t.string "locale"
+    t.index ["language_code", "country_code"], name: "index_alchemy_languages_on_language_code_and_country_code"
+    t.index ["language_code"], name: "index_alchemy_languages_on_language_code"
+    t.index ["site_id"], name: "index_alchemy_languages_on_site_id"
+  end
+
+  create_table "alchemy_legacy_page_urls", id: :serial, force: :cascade do |t|
+    t.string "urlname", null: false
+    t.integer "page_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["urlname"], name: "index_alchemy_legacy_page_urls_on_urlname"
+  end
+
+  create_table "alchemy_pages", id: :serial, force: :cascade do |t|
+    t.string "name"
+    t.string "urlname"
+    t.string "title"
+    t.string "language_code"
+    t.boolean "language_root"
+    t.string "page_layout"
+    t.text "meta_keywords"
+    t.text "meta_description"
+    t.integer "lft"
+    t.integer "rgt"
+    t.integer "parent_id"
+    t.integer "depth"
+    t.boolean "visible", default: false
+    t.integer "locked_by"
+    t.boolean "restricted", default: false
+    t.boolean "robot_index", default: true
+    t.boolean "robot_follow", default: true
+    t.boolean "sitemap", default: true
+    t.boolean "layoutpage", default: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "creator_id"
+    t.integer "updater_id"
+    t.integer "language_id"
+    t.text "cached_tag_list"
+    t.datetime "published_at"
+    t.datetime "public_on"
+    t.datetime "public_until"
+    t.datetime "locked_at"
+    t.index ["language_id"], name: "index_pages_on_language_id"
+    t.index ["locked_at", "locked_by"], name: "index_alchemy_pages_on_locked_at_and_locked_by"
+    t.index ["parent_id", "lft"], name: "index_pages_on_parent_id_and_lft"
+    t.index ["public_on", "public_until"], name: "index_alchemy_pages_on_public_on_and_public_until"
+    t.index ["urlname"], name: "index_pages_on_urlname"
+  end
+
+  create_table "alchemy_pictures", id: :serial, force: :cascade do |t|
+    t.string "name"
+    t.string "image_file_name"
+    t.integer "image_file_width"
+    t.integer "image_file_height"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "creator_id"
+    t.integer "updater_id"
+    t.string "upload_hash"
+    t.text "cached_tag_list"
+    t.string "image_file_uid"
+    t.integer "image_file_size"
+    t.string "image_file_format"
+  end
+
+  create_table "alchemy_sites", id: :serial, force: :cascade do |t|
+    t.string "host"
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.boolean "public", default: false
+    t.text "aliases"
+    t.boolean "redirect_to_primary_host"
+    t.index ["host", "public"], name: "alchemy_sites_public_hosts_idx"
+    t.index ["host"], name: "index_alchemy_sites_on_host"
+  end
+
+  create_table "alchemy_users", id: :serial, force: :cascade do |t|
+    t.string "firstname"
+    t.string "lastname"
+    t.string "login"
+    t.string "email"
+    t.string "gender"
+    t.string "language"
+    t.string "encrypted_password", limit: 128, default: "", null: false
+    t.string "password_salt", limit: 128, default: "", null: false
+    t.integer "sign_in_count", default: 0, null: false
+    t.integer "failed_attempts", default: 0, null: false
+    t.datetime "last_request_at"
+    t.datetime "current_sign_in_at"
+    t.datetime "last_sign_in_at"
+    t.string "current_sign_in_ip"
+    t.string "last_sign_in_ip"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "creator_id"
+    t.integer "updater_id"
+    t.text "cached_tag_list"
+    t.string "reset_password_token"
+    t.datetime "reset_password_sent_at"
+    t.string "alchemy_roles", default: "member"
+    t.index ["alchemy_roles"], name: "index_alchemy_users_on_alchemy_roles"
+    t.index ["email"], name: "index_alchemy_users_on_email", unique: true
+    t.index ["firstname"], name: "index_alchemy_users_on_firstname"
+    t.index ["lastname"], name: "index_alchemy_users_on_lastname"
+    t.index ["login"], name: "index_alchemy_users_on_login", unique: true
+    t.index ["reset_password_token"], name: "index_alchemy_users_on_reset_password_token", unique: true
+  end
+
+  create_table "ckeditor_assets", id: :serial, force: :cascade do |t|
+    t.string "data_file_name", null: false
+    t.string "data_content_type"
+    t.integer "data_file_size"
+    t.integer "assetable_id"
+    t.string "assetable_type", limit: 30
+    t.string "type", limit: 30
+    t.integer "width"
+    t.integer "height"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["assetable_type", "assetable_id"], name: "idx_ckeditor_assetable"
+    t.index ["assetable_type", "type", "assetable_id"], name: "idx_ckeditor_assetable_type"
   end
 
   create_table "friendly_id_slugs", force: :cascade do |t|
@@ -662,6 +974,35 @@ ActiveRecord::Schema.define(version: 2023_11_09_074436) do
     t.index ["user_id", "created_by_id"], name: "index_spree_orders_on_user_id_and_created_by_id"
   end
 
+  create_table "spree_pages", id: :serial, force: :cascade do |t|
+    t.string "title"
+    t.text "body"
+    t.string "slug"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.boolean "show_in_header", default: false, null: false
+    t.string "foreign_link"
+    t.integer "position", default: 1, null: false
+    t.boolean "visible", default: true
+    t.string "meta_keywords"
+    t.string "meta_description"
+    t.string "layout"
+    t.boolean "show_in_sidebar", default: false, null: false
+    t.string "meta_title"
+    t.boolean "render_layout_as_partial", default: false
+    t.boolean "show_in_footer", default: false, null: false
+    t.index ["slug"], name: "index_spree_pages_on_slug"
+  end
+
+  create_table "spree_pages_stores", id: false, force: :cascade do |t|
+    t.integer "store_id"
+    t.integer "page_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["page_id"], name: "index_spree_pages_stores_on_page_id"
+    t.index ["store_id"], name: "index_spree_pages_stores_on_store_id"
+  end
+
   create_table "spree_payment_capture_events", force: :cascade do |t|
     t.decimal "amount", precision: 10, scale: 2, default: "0.0"
     t.bigint "payment_id"
@@ -715,6 +1056,7 @@ ActiveRecord::Schema.define(version: 2023_11_09_074436) do
     t.string "intent_client_key"
     t.string "braintree_token"
     t.string "braintree_nonce"
+    t.string "payment_type"
     t.index ["number"], name: "index_spree_payments_on_number", unique: true
     t.index ["order_id"], name: "index_spree_payments_on_order_id"
     t.index ["payment_method_id"], name: "index_spree_payments_on_payment_method_id"
@@ -1209,6 +1551,17 @@ ActiveRecord::Schema.define(version: 2023_11_09_074436) do
     t.index ["tax_rate_id"], name: "index_spree_shipping_rates_on_tax_rate_id"
   end
 
+  create_table "spree_skrill_transactions", id: :serial, force: :cascade do |t|
+    t.string "email"
+    t.float "amount"
+    t.string "currency"
+    t.integer "transaction_id"
+    t.integer "customer_id"
+    t.string "payment_type"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+  end
+
   create_table "spree_slide_locations", force: :cascade do |t|
     t.string "name"
     t.datetime "created_at", null: false
@@ -1411,6 +1764,30 @@ ActiveRecord::Schema.define(version: 2023_11_09_074436) do
     t.index ["default"], name: "index_spree_stores_on_default"
     t.index ["deleted_at"], name: "index_spree_stores_on_deleted_at"
     t.index ["url"], name: "index_spree_stores_on_url"
+  end
+
+  create_table "spree_taggings", id: :serial, force: :cascade do |t|
+    t.integer "tag_id"
+    t.string "taggable_type"
+    t.integer "taggable_id"
+    t.string "tagger_type"
+    t.integer "tagger_id"
+    t.string "context", limit: 128
+    t.datetime "created_at"
+    t.index ["context"], name: "index_spree_taggings_on_context"
+    t.index ["tag_id", "taggable_id", "taggable_type", "context", "tagger_id", "tagger_type"], name: "spree_taggings_idx", unique: true
+    t.index ["tag_id"], name: "index_spree_taggings_on_tag_id"
+    t.index ["taggable_id", "taggable_type", "tagger_id", "context"], name: "spree_taggings_idy"
+    t.index ["taggable_id"], name: "index_spree_taggings_on_taggable_id"
+    t.index ["taggable_type"], name: "index_spree_taggings_on_taggable_type"
+    t.index ["tagger_id", "tagger_type"], name: "index_spree_taggings_on_tagger_id_and_tagger_type"
+    t.index ["tagger_id"], name: "index_spree_taggings_on_tagger_id"
+  end
+
+  create_table "spree_tags", id: :serial, force: :cascade do |t|
+    t.string "name"
+    t.integer "taggings_count", default: 0
+    t.index ["name"], name: "index_spree_tags_on_name", unique: true
   end
 
   create_table "spree_tax_categories", force: :cascade do |t|
@@ -1635,6 +2012,24 @@ ActiveRecord::Schema.define(version: 2023_11_09_074436) do
     t.string "kind", default: "state"
     t.index ["default_tax"], name: "index_spree_zones_on_default_tax"
     t.index ["kind"], name: "index_spree_zones_on_kind"
+  end
+
+  create_table "taggings", id: :serial, force: :cascade do |t|
+    t.integer "tag_id"
+    t.integer "taggable_id"
+    t.string "taggable_type"
+    t.integer "tagger_id"
+    t.string "tagger_type"
+    t.string "context", limit: 128
+    t.datetime "created_at"
+    t.index ["tag_id", "taggable_id", "taggable_type", "context", "tagger_id", "tagger_type"], name: "taggings_idx", unique: true
+    t.index ["taggable_id", "taggable_type", "context"], name: "index_taggings_on_taggable_id_and_taggable_type_and_context"
+  end
+
+  create_table "tags", id: :serial, force: :cascade do |t|
+    t.string "name"
+    t.integer "taggings_count", default: 0
+    t.index ["name"], name: "index_tags_on_name", unique: true
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
