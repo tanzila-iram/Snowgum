@@ -1,0 +1,72 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: https://api.sandbox.braintreegateway.com/merchants/change%20me/transactions/123
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept-Encoding:
+      - gzip
+      Accept:
+      - application/xml
+      User-Agent:
+      - Braintree Ruby Gem 4.9.0
+      X-Apiversion:
+      - '6'
+      Content-Type:
+      - application/xml
+      Authorization:
+      - Basic Y2hhbmdlIG1lOmNoYW5nZSBtZQ==
+  response:
+    status:
+      code: 200
+      message: ''
+    headers:
+      Date:
+      - Tue, 05 Mar 2024 01:25:12 GMT
+      Content-Type:
+      - application/xml; charset=utf-8
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Xss-Protection:
+      - 1; mode=block
+      X-Content-Type-Options:
+      - nosniff
+      X-Download-Options:
+      - noopen
+      X-Permitted-Cross-Domain-Policies:
+      - none
+      Referrer-Policy:
+      - strict-origin-when-cross-origin
+      Www-Authenticate:
+      - Basic realm="Braintree API"
+      Vary:
+      - Accept-Encoding, Origin
+      Content-Encoding:
+      - gzip
+      Cache-Control:
+      - no-cache
+      X-Runtime:
+      - '0.002461'
+      X-Request-Id:
+      - b251ebc9-dacf-4545-9977-b04e674be017
+      Content-Security-Policy:
+      - frame-ancestors 'self'
+      X-Broxyid:
+      - b251ebc9-dacf-4545-9977-b04e674be017
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
+      Paypal-Debug-Id:
+      - fb711eca0d224
+    body:
+      encoding: ASCII-8BIT
+      string: !binary |-
+        H4sIAHh05mUAA/IICQlQcEoszky2UnBMTk4tLlZISc3LTE3R4wIAAAD//wMAaO1LWhsAAAA=
+  recorded_at: Tue, 05 Mar 2024 01:25:12 GMT
+recorded_with: VCR 6.1.0
