@@ -67,10 +67,10 @@ GIT
 
 GIT
   remote: ssh://gerrit.mindvision.com.au/lib/mvi_production
-  revision: a0fa1ebf576cb9852fd94e74af9ef64d0c722f01
-  branch: rails-6
+  revision: c8d6fdbd57ab9d54d0e92c5582ebd1373646297a
+  branch: snowgum-rails-6
   specs:
-    mvi_production (0.1.0)
+    mvi_production (0.0.50)
       airbrake
       airbrake-ruby
       rails (>= 6.0)
