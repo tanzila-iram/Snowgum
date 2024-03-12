@@ -135,3 +135,7 @@ group :production, :preview do
   gem 'mvi_deployment', git: 'ssh://gerrit.mindvision.com.au/mvi_deployment', branch: 'spree'
   gem 'mvi_production', git: 'ssh://gerrit.mindvision.com.au/lib/mvi_production', branch: 'snowgum-rails-6'
 end
+
+# Apparently nokogiri needs this and prod and transient deploys complain if this is not there.
+# Not an issue on local machines
+gem 'mini_portile2'

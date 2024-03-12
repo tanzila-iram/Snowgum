@@ -904,6 +904,7 @@ DEPENDENCIES
   listen
   lograge
   memory_profiler
+  mini_portile2
   mvi_deployment!
   mvi_production!
   oj
