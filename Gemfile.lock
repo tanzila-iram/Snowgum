@@ -92,10 +92,10 @@ GIT
 
 GIT
   remote: ssh://gerrit.mindvision.com.au/lib/spree_reimporter
-  revision: 66f81f5f87aa3600a6c6a9727318678c88b8b09a
+  revision: 4439d7391788e0ec914d3054589c871bfc66ed17
   branch: spree-4-4
   specs:
-    spree_reimporter (0.2.0)
+    spree_reimporter (0.2.1)
       rails (>= 4.2.2)
       sidekiq (>= 4.0.0)
       spree_core (>= 3.0.0)
