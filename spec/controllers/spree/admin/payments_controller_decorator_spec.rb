@@ -99,7 +99,7 @@ RSpec.describe Spree::Admin::PaymentsController, type: :controller do
   describe '#refresh_braintree_payments' do
     context 'saves the payment and source records' do
       before do
-        @payment = create(:braintree_vzero_payment, payment_type: '')
+        @payment = create(:braintree_vzero_payment, payment_type: '', state: :completed)
         controller.instance_variable_set(:@payments, Spree::Payment.all)
         transaction = double(:transaction, payment_instrument_type: 'paypal', status: 'test_status')
         allow(Braintree::Transaction).to receive(:find).and_return(transaction)

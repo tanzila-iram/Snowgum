@@ -65,7 +65,7 @@ module Spree
 
         provider = Gateway::BraintreeVzeroBase.first.provider
 
-        @payments.braintree.each do |payment|
+        @payments.braintree.completed.each do |payment|
           checkout = payment.source
           transaction = provider::Transaction.find(checkout.transaction_id)
 
