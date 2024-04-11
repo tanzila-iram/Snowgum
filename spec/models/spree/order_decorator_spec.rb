@@ -151,4 +151,19 @@ describe OrderDecorator do
       expect(shipment2.reload.state).to eq('pending')
     end
   end
+
+  describe '#valid_promotion_ids' do
+    it 'returns only an array of valid promotion IDs' do
+      allow_any_instance_of(Spree::Adjustment).to receive(:update!).and_return(nil)
+      allow_any_instance_of(Spree::PromotionAction).to receive(:compute_amount).and_return(1)
+
+      no_source = create(:spree_adjustment, amount: 1, eligible: true, source: nil, source_type: 'Spree::PromotionAction')
+      valid = create(:spree_adjustment, amount: 1, eligible: true, source: create(:promotion_action, promotion: create(:promotion, id: 123)))
+      zero = create(:spree_adjustment, amount: 0, eligible: true, source: create(:promotion_action, promotion: create(:promotion, id: 456)))
+      ineligible = create(:spree_adjustment, amount: 1, eligible: false, source: create(:promotion_action, promotion: create(:promotion, id: 798)))
+      order = create(:spree_order, all_adjustments: [no_source, valid, zero, ineligible])
+
+      expect(order.reload.valid_promotion_ids).to match_array([123])
+    end
+  end
 end

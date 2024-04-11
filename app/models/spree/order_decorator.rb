@@ -147,6 +147,13 @@ module Spree
       Spree::Shipment.where(order_id: ids, state: 'ready').each { |s| s.ship! }
     end
 
+    ##
+    # Overriding /spree_core-4.4.0/app/models/spree/order.rb
+    # Not all adjustments have a source so this prevents blow up
+    def valid_promotion_ids
+      all_adjustments.eligible.nonzero.promotion.map { |a| a.source&.promotion_id }.compact.uniq
+    end
+
     private
 
       # This is used to overrides spree default way of generating number,
