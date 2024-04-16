@@ -4,7 +4,9 @@ class GenerateSitemap
   include Sidekiq::Worker
 
   def perform
-    SitemapGenerator::Interpreter.run
-    # need to ping search engine
+    unless ENV['TRANSIENT'] == 'true'
+      SitemapGenerator::Interpreter.run
+      # need to ping search engine
+    end
   end
 end
