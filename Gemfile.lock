@@ -101,7 +101,7 @@ GIT
 
 GIT
   remote: ssh://gerrit.mindvision.com.au/lib/spree_reimporter
-  revision: e0ae32830167e2c7f96754ca4035ecacb89fabfd
+  revision: 97a0c6b8de98fda1ce87b3936700009af691fb41
   branch: spree-4-4
   specs:
     spree_reimporter (0.2.1)

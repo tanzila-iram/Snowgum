@@ -3,6 +3,8 @@
 # shows the correct prices for each line item
 module Spree
   Variant.class_eval do
+    delegate :meta_title, to: :product
+
     ##
     # @override price_in so that we can get the wholesale price
     def price_in(currency, user = nil)
