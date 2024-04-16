@@ -11,3 +11,4 @@ end
 
 
 SpreeVirtualGiftCard::Engine.load_seed if defined?(SpreeVirtualGiftCard::Engine)
+SitemapGenerator::Interpreter.run if defined?(SitemapGenerator::Interpreter)
