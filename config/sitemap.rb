@@ -1,3 +1,4 @@
+SitemapGenerator::Sitemap.compress = false
 SitemapGenerator::Sitemap.default_host = "https://#{Spree::Store.default.url}"
 
 ##

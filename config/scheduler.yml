@@ -21,3 +21,9 @@ sidekiq_profile:
   class: SidekiqProfiler
   queue: default
   description: "Output running sidekiq workers and memory usage to CSV for profiling"
+
+sitemap_generator:
+  every: 1w
+  class: GenerateSitemap
+  queue: default
+  description: "Generate sitemap.xml weekly"
