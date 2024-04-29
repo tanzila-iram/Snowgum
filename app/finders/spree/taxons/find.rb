@@ -1,4 +1,4 @@
-# Overriding {Spree::Taxon::Find} so we can filter and sort by taxons for nav menu
+# Overriding {Spree::Taxons::Find} so we can filter and sort by taxons for nav menu
 module Spree
   module Taxons
     class Find
