@@ -27,7 +27,7 @@ module Spree
       variant = attachment.variant(gravity: gravity, resize: size, extent: size,
         background: background, quality: quality.to_i)
 
-      variant.service_url
+      variant.processed&.url
     end
   end
 end
