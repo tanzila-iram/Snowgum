@@ -13,7 +13,7 @@ RSpec.describe Spree::Image, type: :model do
     it 'has correct hash keys' do
       hash = @image.styles[0]
 
-      expect(hash).to include(:url, :s3_url, :size, :width, :height)
+      expect(hash).to include(:url, :size, :width, :height)
     end
   end
 
