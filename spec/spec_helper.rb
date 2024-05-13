@@ -28,5 +28,3 @@ require File.expand_path('../../config/environment', __FILE__)
 
 require 'webdrivers/chromedriver'
 require 'spree_dev_tools/rspec/spec_helper'
-
-ActiveStorage::Current.host = ENV['APP_SELF_URL']

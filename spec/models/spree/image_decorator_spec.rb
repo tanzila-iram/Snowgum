@@ -26,8 +26,8 @@ RSpec.describe Spree::Image, type: :model do
       expect(@image.send(:s3_generate_url, size: '123')).to be_nil
     end
 
-    it 'calls #url' do
-      expect_any_instance_of(ActiveStorage::VariantWithRecord).to receive(:url)
+    it 'calls service_url' do
+      expect_any_instance_of(ActiveStorage::VariantWithRecord).to receive(:service_url)
 
       @image.send(:s3_generate_url, size: '48x48>')
     end
