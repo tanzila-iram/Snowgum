@@ -71,10 +71,11 @@ module Spree
       def by_name(scope)
         return scope unless (value = sort_by?('name'))
 
+        snowgum_priority = "CASE WHEN #{Spree::Product.table_name}.name ILIKE '%snowgum%' THEN 1 ELSE 2 END"
         order_column = "UPPER(#{Spree::Product.table_name}.name)"
 
-        scope.select("#{Spree::Product.table_name}.*, #{order_column}").
-          reorder("#{order_column} #{value[1]}")
+        scope.select("#{Spree::Product.table_name}.*, #{snowgum_priority}, #{order_column}").
+          reorder(Arel.sql("#{snowgum_priority}, #{order_column} #{value[1]}"))
       end
 
       ##
