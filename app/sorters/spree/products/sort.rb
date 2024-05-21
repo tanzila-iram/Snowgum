@@ -6,6 +6,7 @@ module Spree
       def initialize(scope, current_currency, params = {}, allowed_sort_attributes = [])
         super(scope, params, allowed_sort_attributes)
         @currency = params[:currency] || current_currency
+        @name = params[:filter][:name] if params[:filter].present?
       end
 
       def call
@@ -21,7 +22,7 @@ module Spree
 
       private
 
-      attr_reader :sort, :scope, :currency, :allowed_sort_attributes
+      attr_reader :sort, :scope, :currency, :allowed_sort_attributes, :name
 
       def by_price(scope)
         return scope unless (value = sort_by?('price'))
@@ -71,11 +72,17 @@ module Spree
       def by_name(scope)
         return scope unless (value = sort_by?('name'))
 
-        snowgum_priority = "CASE WHEN #{Spree::Product.table_name}.name ILIKE '%snowgum%' THEN 1 ELSE 2 END"
-        order_column = "UPPER(#{Spree::Product.table_name}.name)"
+        table = Spree::Product.table_name
+        title_snowgum = "CASE WHEN #{table}.name ILIKE '%snowgum%' AND #{table}.name ILIKE '%#{name}%' THEN 1 ELSE 2 END"
+        title = "CASE WHEN #{table}.name ILIKE '%#{name}%' THEN 1 ELSE 2 END"
+        keywords_snowgum = "CASE WHEN #{table}.name ILIKE '%snowgum%' AND #{table}.meta_keywords ILIKE '%#{name}%' THEN 1 ELSE 2 END"
+        keywords = "CASE WHEN #{table}.meta_keywords ILIKE '%#{name}%' THEN 1 ELSE 2 END"
+        description_snowgum = "CASE WHEN #{table}.name ILIKE '%snowgum%' AND #{table}.description ILIKE '%#{name}%' THEN 1 ELSE 2 END"
+        description = "CASE WHEN #{table}.description ILIKE '%#{name}%' THEN 1 ELSE 2 END"
+        other = "UPPER(#{table}.name)"
+        order = "#{title_snowgum}, #{title}, #{keywords_snowgum}, #{keywords}, #{description_snowgum}, #{description}, #{other}"
 
-        scope.select("#{Spree::Product.table_name}.*, #{snowgum_priority}, #{order_column}").
-          reorder(Arel.sql("#{snowgum_priority}, #{order_column} #{value[1]}"))
+        scope.select("#{Spree::Product.table_name}.*, #{order}").reorder(Arel.sql("#{order} #{value[1]}"))
       end
 
       ##

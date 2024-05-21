@@ -19,13 +19,15 @@ describe Spree::Products::Sort do
   describe '#by_name' do
     it 'orders products by name, putting snowgum products first' do
       product_1 = create(:product, name: 'apples')
-      product_2 = create(:product, name: 'Bananas')
-      product_3 = create(:product, name: 'Snowgum bananas')
-      product_4 = create(:product, name: 'Banana snowgum')
+      product_2 = create(:product, name: 'snowgum apples')
+      product_3 = create(:product, name: 'Bananas', meta_keywords: 'apple')
+      product_4 = create(:product, name: 'Snowgum bananas', meta_keywords: 'apple')
+      product_5 = create(:product, name: 'pear', description: 'apple')
+      product_6 = create(:product, name: 'fruit', description: 'apple')
       scope = Spree::Product.all
-      sort = Spree::Products::Sort.new(scope, 'AUD', { sort: 'name' })
+      sort = Spree::Products::Sort.new(scope, 'AUD', { filter: { name: 'apple' }, sort: 'name' })
 
-      expect(sort.send(:by_name, scope)).to eq([product_4, product_3, product_1, product_2])
+      expect(sort.send(:by_name, scope)).to eq([product_2, product_1, product_4, product_3, product_6, product_5])
     end
   end
 
