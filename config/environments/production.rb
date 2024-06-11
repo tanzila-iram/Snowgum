@@ -173,6 +173,21 @@ Rails.application.configure do
   # Graylog definition
   if ENV['GRAYLOG_URL'].present?
     config.logger = GELF::Logger.new(ENV['GRAYLOG_URL'], 12_201, 'WAN', { host: ENV['APP_SELF_URL'], level: GELF::WARN })
+
+    config.lograge.enabled = true
+    config.lograge.custom_options = lambda do |event|
+      {
+        current_order: event.payload[:current_order],
+        current_user: event.payload[:current_user],
+        exception: event.payload[:exception],
+        exception_object: event.payload[:exception_object],
+        filtered_parameters: event.payload[:filtered_parameters],
+        params: event.payload[:params],
+        referer: event.payload[:referer],
+        user_agent: event.payload[:user_agent],
+        user_ip: event.payload[:user_ip]
+      }
+    end
   end
 
   # Transient mailer setting
