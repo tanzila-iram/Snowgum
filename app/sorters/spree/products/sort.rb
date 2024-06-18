@@ -72,13 +72,14 @@ module Spree
       def by_name(scope)
         return scope unless (value = sort_by?('name'))
 
+        quoted_name = ActiveRecord::Base.connection.quote_string(name)
         table = Spree::Product.table_name
-        title_snowgum = "CASE WHEN #{table}.name ILIKE '%snowgum%' AND #{table}.name ILIKE '%#{name}%' THEN 1 ELSE 2 END"
-        title = "CASE WHEN #{table}.name ILIKE '%#{name}%' THEN 1 ELSE 2 END"
-        keywords_snowgum = "CASE WHEN #{table}.name ILIKE '%snowgum%' AND #{table}.meta_keywords ILIKE '%#{name}%' THEN 1 ELSE 2 END"
-        keywords = "CASE WHEN #{table}.meta_keywords ILIKE '%#{name}%' THEN 1 ELSE 2 END"
-        description_snowgum = "CASE WHEN #{table}.name ILIKE '%snowgum%' AND #{table}.description ILIKE '%#{name}%' THEN 1 ELSE 2 END"
-        description = "CASE WHEN #{table}.description ILIKE '%#{name}%' THEN 1 ELSE 2 END"
+        title_snowgum = "CASE WHEN #{table}.name ILIKE '%snowgum%' AND #{table}.name ILIKE '%#{quoted_name}%' THEN 1 ELSE 2 END"
+        title = "CASE WHEN #{table}.name ILIKE '%#{quoted_name}%' THEN 1 ELSE 2 END"
+        keywords_snowgum = "CASE WHEN #{table}.name ILIKE '%snowgum%' AND #{table}.meta_keywords ILIKE '%#{quoted_name}%' THEN 1 ELSE 2 END"
+        keywords = "CASE WHEN #{table}.meta_keywords ILIKE '%#{quoted_name}%' THEN 1 ELSE 2 END"
+        description_snowgum = "CASE WHEN #{table}.name ILIKE '%snowgum%' AND #{table}.description ILIKE '%#{quoted_name}%' THEN 1 ELSE 2 END"
+        description = "CASE WHEN #{table}.description ILIKE '%#{quoted_name}%' THEN 1 ELSE 2 END"
         other = "UPPER(#{table}.name)"
         order = "#{title_snowgum}, #{title}, #{keywords_snowgum}, #{keywords}, #{description_snowgum}, #{description}, #{other}"
 
