@@ -86,23 +86,8 @@ gem 'spree_auth_devise'
 gem 'spree_i18n', '>= 5.0'
 gem 'spree_dev_tools', require: false, group: %w[test development]
 
-# Sentry Client
-gem 'sentry-raven'
-
-# Scout Client
-gem 'scout_apm'
-
 # Rack CORS Middleware
 gem 'rack-cors'
-
-# SendGrid
-gem 'sendgrid-actionmailer'
-
-# logging
-gem 'remote_syslog_logger'
-
-gem 'activerecord-nulldb-adapter'
-
 # improved JSON rendering performance
 gem 'oj'
 
