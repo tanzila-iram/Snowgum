@@ -12,7 +12,7 @@ RSpec.describe Spree::Stock::Estimator, type: :model do
     end
 
     it 'sets default rate to selected if found' do
-      default_method = create(:shipping_method, code: 'DEFAULT')
+      default_method = create(:shipping_method, code: 'FREE DEFAULT')
       default_rate = build(:spree_shipping_rates, shipping_method: default_method)
       shipping_rate = build(:spree_shipping_rates)
 

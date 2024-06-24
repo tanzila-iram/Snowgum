@@ -29,5 +29,12 @@ module Spree
     def is_member?
       self.has_spree_role?('user') || self.has_spree_role?('admin')
     end
+
+    ##
+    # Formatted string for log output
+    # @return (String)
+    def to_log_string
+      "ID: #{id} - #{email} - #{full_name}"
+    end
   end
 end

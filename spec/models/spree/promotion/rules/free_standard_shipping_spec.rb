@@ -29,7 +29,7 @@ RSpec.describe Spree::Promotion::Rules::FreeStandardShipping, type: :model do
       end
 
       it 'returns "true" if order has a shipment and shipping method code is "FREE"' do
-        shipping_method = create(:shipping_method, code: 'FREE')
+        shipping_method = create(:shipping_method, code: 'DEFAULT FREE')
         shipping_rate = Spree::ShippingRate.new(shipping_method: shipping_method)
         @shipment.shipping_rates = [shipping_rate]
         @shipment.save!

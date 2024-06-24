@@ -33,4 +33,12 @@ describe Spree::User do
       expect(user.is_member?).to be true
     end
   end
+
+  describe '#to_log_string' do
+    it 'returns log formatted user string' do
+      user = create(:spree_user, id: 12345, email: 'test@example.com', first_name: 'Test', last_name: 'Name')
+
+      expect(user.to_log_string).to eq('ID: 12345 - test@example.com - NAME, Test')
+    end
+  end
 end
