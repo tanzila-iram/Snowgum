@@ -12,4 +12,9 @@ FactoryBot.define do
   factory :spree_check_payment, class: Spree::Payment do
     payment_method { create(:check_payment_method, stores: [order.store]) }
   end
+
+  factory :spree_gift_card_payment, class: Spree::Payment do
+    payment_method { create(:gift_card_payment_method, stores: [order.store]) }
+    association(:source, factory: :spree_gift_card)
+  end
 end

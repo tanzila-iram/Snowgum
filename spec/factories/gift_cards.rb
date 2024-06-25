@@ -5,5 +5,6 @@ FactoryBot.define do
     current_value { 10.00 }
     original_value { 10.00 }
     variant
+    enabled { true }
   end
 end
