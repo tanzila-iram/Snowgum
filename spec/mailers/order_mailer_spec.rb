@@ -4,47 +4,85 @@ describe Spree::OrderMailer, type: :mailer do
   include EmailSpec::Helpers
   include EmailSpec::Matchers
 
-  let!(:order) do
-    FactoryBot.create(:free_shipping_method)
-    state = FactoryBot.create(:state, name: FFaker::Name.first_name, abbr: FFaker::Name.first_name[0..2])
-    billing_address = FactoryBot.create(:address, firstname: 'name',
-                                                  lastname: 'lastname', address1: 'address', address2: 'address2',
-                                                  state: state)
-    user = FactoryBot.create(:user, first_name: FFaker::Name.first_name, last_name: FFaker::Name.last_name)
-    order = FactoryBot.create(:order, user: user, number: 'RFS123', billing_address: billing_address,
-                                      shipping_address: billing_address, completed_at: Time.now)
-    product = stub_model(Spree::Product, name: %q{The "BEST" product})
-    variant = stub_model(Spree::Variant, product: product)
-    price = stub_model(Spree::Price, variant: variant, amount: 5.00)
-    line_item = stub_model(Spree::LineItem, variant: variant, order: order, quantity: 1,
-                                            price: 4.99)
+  describe '#confirm_email' do
+    before do
+      FopRemote.stub(:xml_to_pdf) { [] }
+      user = create(:spree_user, email: 'test@example.com')
+      @order = create(:spree_order_with_line_items, completed_at: DateTime.yesterday, id: 123456, user: user)
+      @id = @order.id
+    end
 
-    allow(variant).to receive_messages(default_price: price)
-    allow(order).to receive_messages(line_items: [line_item])
+    context 'normal email' do
+      before do
+        @email = Spree::OrderMailer.confirm_email([@order, @id].sample, false)
+      end
 
-    order
+      it 'should have the correct to address' do
+        expect(@email).to deliver_to('test@example.com')
+      end
+
+      it 'should have the correct subject' do
+        expect(@email).to have_subject('Spree Test Store Order Confirmation #6123456')
+      end
+
+      it 'should have the correct attachment' do
+        set_current_email(@email)
+        expect(current_email_attachments[0].filename).to eq('6123456_invoice.pdf')
+      end
+    end
+
+    context 'resent email' do
+      it 'should have the correct subject' do
+        email = Spree::OrderMailer.confirm_email([@order, @id].sample, true)
+
+        expect(email).to have_subject('[RESEND] Spree Test Store Order Confirmation #6123456')
+      end
+    end
   end
 
-  before do
-    FactoryBot.create(:shipment, order: order)
-    CONTACT_US_EMAIL = 'customer.service@snowgum.com.au'
+  describe '#cancel_email' do
+    before do
+      user = create(:spree_user, email: 'test@example.com')
+      @order = create(:spree_order_with_line_items, id: 123456, user: user)
+      @id = @order.id
+    end
+
+    context 'normal email' do
+      before do
+        @email = Spree::OrderMailer.cancel_email([@order, @id].sample, false)
+      end
+
+      it 'should have the correct to address' do
+        expect(@email).to deliver_to('test@example.com')
+      end
+
+      it 'should have the correct subject' do
+        expect(@email).to have_subject('Snowgum - Cancellation of Order #6123456')
+      end
+    end
+
+    context 'resent email' do
+      it 'should have the correct subject' do
+        email = Spree::OrderMailer.cancel_email([@order, @id].sample, true)
+
+        expect(email).to have_subject('[RESEND] Snowgum - Cancellation of Order #6123456')
+      end
+    end
   end
 
-  pending 'confirm_email accepts an order id as an alternative to an Order object' do
-    expect(Spree::Order).to receive(:find).with(order.id).and_return(order)
-    expect { Spree::OrderMailer.confirm_email(order.id).body }.not_to raise_error
-  end
+  describe '#store_owner_notification_email' do
+    before do
+      order = create(:spree_order)
+      id = order.id
+      @email = Spree::OrderMailer.store_owner_notification_email([order, id].sample)
+    end
 
-  it 'cancel_email accepts an order id as an alternative to an Order object' do
-    expect(Spree::Order).to receive(:find).with(order.id).and_return(order)
-    expect { Spree::OrderMailer.cancel_email(order.id).body }.not_to raise_error
-  end
+    it 'should have the correct to address' do
+      expect(@email).to deliver_to('store-owner@example.com')
+    end
 
-  context 'attaches invoice to email' do
-    pending 'has email name of order number_invoice.pdf' do
-      # Spec failing - needs fixing not detecting has attachment but is there.
-      confirmation_email = Spree::OrderMailer.confirm_email(order)
-      expect(confirmation_email.attachments.first.filename).to eq("RFS123_invoice.pdf")
+    it 'should have the correct subject' do
+      expect(@email).to have_subject('Spree Test Store received a new guest checkout order')
     end
   end
 end
