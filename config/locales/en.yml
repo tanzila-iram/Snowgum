@@ -54,6 +54,13 @@ en:
     enabled: 'Enabled'
     gift_card_email:
       subject: 'Your Snowgum GIFTCARD is here!'
+    order_mailer:
+      store_owner_notification_email:
+        heading: New Guest Order Received
+        instructions: You have received a new guest checkout order.
+        order_summary: Order %{number} Summary
+        subject: '%{store_name} received a new guest checkout order'
+        thanks: Thank you,
     product_rule:
       match_any: at least 1
       match_two: at least 2
