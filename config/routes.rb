@@ -18,6 +18,16 @@ Rails.application.routes.draw do
       post 'orders/:id/generate_ftp_file/', to: 'orders#generate_ftp_file', as: 'generate_order_ftp_file'
       post 'orders/ship_orders/', to: 'orders#ship_orders', as: 'ship_orders'
     end
+
+    namespace :api, defaults: { format: 'json' } do
+      namespace :v2 do
+        namespace :storefront do
+          resources :checkout do
+            post :recaptcha_verify, on: :collection
+          end
+        end
+      end
+    end
   end
 
   post '/tinymce_assets' => 'tinymce_assets#create'

@@ -570,6 +570,7 @@ GEM
     rb-inotify (0.10.1)
       ffi (~> 1.0)
     rbtree3 (0.7.1)
+    recaptcha (5.17.0)
     redis (4.8.0)
     redis-actionpack (5.4.0)
       actionpack (>= 5, < 8)
@@ -911,6 +912,7 @@ DEPENDENCIES
   rack-timeout
   rails (~> 6.1.4)
   rails-controller-testing
+  recaptcha
   rspec-rails
   rspec_junit_formatter
   rubocop-rspec

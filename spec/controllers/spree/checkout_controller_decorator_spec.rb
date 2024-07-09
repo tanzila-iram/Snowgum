@@ -16,4 +16,29 @@ RSpec.describe Spree::Api::V2::Storefront::CheckoutController, type: :controller
       expect(cookies['affiliate_code']).to be_nil
     end
   end
+
+  describe '#recaptcha_verify' do
+    before do
+      allow(controller).to receive(:spree_current_order) { create(:spree_order) }
+
+      @token = 'valid_token'
+    end
+
+    it 'renders a success response if token verified' do
+      allow(controller).to receive(:verify_recaptcha).with(response: @token).and_return(true)
+
+      spree_post :recaptcha_verify, recaptcha_token: @token
+
+      expect(response).to have_http_status(:ok)
+      expect(JSON.parse(response.body)).to eq('success' => true)
+    end
+
+    it 'renders an error response when verification fails' do
+      allow(controller).to receive(:verify_recaptcha).with(response: @token).and_return(false)
+
+      spree_post :recaptcha_verify, recaptcha_token: @token
+
+      expect(JSON.parse(response.body)).to eq('error' => 'reCAPTCHA verification failed, please try again.')
+    end
+  end
 end

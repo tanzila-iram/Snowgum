@@ -124,3 +124,5 @@ end
 # Apparently nokogiri needs this and prod and transient deploys complain if this is not there.
 # Not an issue on local machines
 gem 'mini_portile2'
+
+gem 'recaptcha'
