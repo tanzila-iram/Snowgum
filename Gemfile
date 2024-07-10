@@ -95,7 +95,7 @@ gem 'oj'
 gem 'sassc', github: 'sass/sassc-ruby', group: :development
 
 # Spree extensions
-gem 'spree_braintree_vzero', github: 'spree-contrib/spree_braintree_vzero'
+gem 'spree_braintree_vzero', git: 'https://github.com/mdavo6/spree_braintree_vzero.git', branch: 'spree4.6'
 gem 'spree_comments', git: 'https://github.com/ducl13/spree_comments.git'
 gem 'spree_gift_card', git: 'ssh://gerrit.mindvision.com.au/lib/spree_gift_card'
 gem 'spree_reimporter', git: 'ssh://gerrit.mindvision.com.au/lib/spree_reimporter', branch: 'spree-4-4'

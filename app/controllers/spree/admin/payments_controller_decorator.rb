@@ -58,15 +58,6 @@ module Spree
         redirect_to new_admin_order_payment_url(@order) if @payments.empty?
       end
 
-      ##
-      # Overriding #new action to set Braintree client token before calling superclass' #new method
-      def new
-        gateway = Spree::Gateway::BraintreeVzeroDropInUi.active.first
-        @client_token = gateway.client_token(@order, @order.user)
-
-        super
-      end
-
       private
 
       def refresh_braintree_payments

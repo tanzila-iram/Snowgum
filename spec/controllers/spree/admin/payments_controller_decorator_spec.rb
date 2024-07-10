@@ -96,18 +96,6 @@ RSpec.describe Spree::Admin::PaymentsController, type: :controller do
     end
   end
 
-  describe 'GET #new' do
-    it 'assigns client token' do
-      create(:vzero_dropin_ui_gateway, stores: [@store])
-      allow_any_instance_of(Spree::Gateway::BraintreeVzeroDropInUi).to receive(:client_token).
-        and_return('sample_client_token')
-
-      spree_get :new, order_id: @order.number
-
-      expect(assigns(:client_token)).to eq('sample_client_token')
-    end
-  end
-
   describe '#refresh_braintree_payments' do
     context 'saves the payment and source records' do
       before do
