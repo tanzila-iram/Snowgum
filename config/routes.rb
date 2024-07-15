@@ -13,12 +13,14 @@ Rails.application.routes.draw do
     mount Sidekiq::Web => '/sidekiq'
   end
 
-  Spree::Core::Engine.routes.append do
+  Spree::Core::Engine.routes.draw do
     namespace :admin do
       post 'orders/:id/generate_ftp_file/', to: 'orders#generate_ftp_file', as: 'generate_order_ftp_file'
       post 'orders/ship_orders/', to: 'orders#ship_orders', as: 'ship_orders'
     end
+  end
 
+  Spree::Core::Engine.routes.append do
     namespace :api, defaults: { format: 'json' } do
       namespace :v2 do
         namespace :storefront do
