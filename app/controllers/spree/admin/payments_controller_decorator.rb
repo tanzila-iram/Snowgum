@@ -63,10 +63,11 @@ module Spree
       def refresh_braintree_payments
         return unless @payments.braintree.any?
 
-        provider = Gateway::BraintreeVzeroBase.first.provider
+        provider = Gateway::BraintreeVzeroDropInUi.first.provider
 
         @payments.braintree.completed.each do |payment|
           checkout = payment.source
+
           transaction = provider::Transaction.find(checkout.transaction_id)
 
           if transaction
