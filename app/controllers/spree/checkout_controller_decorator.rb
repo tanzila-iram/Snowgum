@@ -22,11 +22,11 @@ module Spree
     def recaptcha_verify
       token = params[:recaptcha_token]
       verified = verify_recaptcha(response: token)
-      error = Recaptcha::Helpers.to_error_message(:verification_failed)
 
       if verified
         render_serialized_payload(200) { { success: true } }
       else
+        error = Recaptcha::Helpers.to_error_message(:verification_failed)
         render_error_payload(error)
       end
     end
