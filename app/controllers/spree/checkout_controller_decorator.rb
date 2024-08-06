@@ -30,6 +30,17 @@ module Spree
         render_error_payload(error)
       end
     end
+
+    def client_token
+      payment_method = Spree::PaymentMethod.find_by(type: 'Spree::Gateway::BraintreeVzeroDropInUi', active: true)
+
+      if payment_method
+        token = payment_method.client_token(spree_current_order, spree_current_user)
+        render_serialized_payload { { client_token: token } }
+      else
+        render_error_payload('Unable to generate client token')
+      end
+    end
   end
 end
 

@@ -25,6 +25,7 @@ Rails.application.routes.draw do
       namespace :v2 do
         namespace :storefront do
           resources :checkout do
+            get :client_token, on: :collection
             post :recaptcha_verify, on: :collection
           end
         end
