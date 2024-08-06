@@ -41,4 +41,31 @@ RSpec.describe Spree::Api::V2::Storefront::CheckoutController, type: :controller
       expect(JSON.parse(response.body)).to eq('error' => 'reCAPTCHA verification failed, please try again.')
     end
   end
+
+  describe '#client_token' do
+    before do
+      store = create(:store)
+      order = create(:spree_order, store: store, token: 'valid_token')
+
+      allow(controller).to receive(:spree_current_order) { order }
+      allow(controller).to receive(:spree_current_store) { store }
+      allow_any_instance_of(Spree::Gateway::BraintreeVzeroDropInUi).to receive(:client_token).and_return('test_token')
+    end
+
+    it 'returns a client token if payment method found' do
+      create(:payment_method, active: true, type: 'Spree::Gateway::BraintreeVzeroDropInUi')
+
+      spree_get :client_token
+
+      expect(JSON.parse(response.body)).to eq('client_token' => 'test_token')
+    end
+
+    it 'returns an error message if no payment method found' do
+      create(:payment_method, active: true, type: 'Spree::Gateway::InvalidGateway')
+
+      spree_get :client_token
+
+      expect(JSON.parse(response.body)).to eq('error' => 'Unable to generate client token')
+    end
+  end
 end

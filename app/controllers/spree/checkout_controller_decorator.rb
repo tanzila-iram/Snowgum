@@ -24,6 +24,8 @@ module Spree
       verified = verify_recaptcha(response: token)
 
       if verified
+        spree_current_order.update!(recaptcha_verified: true)
+
         render_serialized_payload(200) { { success: true } }
       else
         error = Recaptcha::Helpers.to_error_message(:verification_failed)
@@ -32,10 +34,12 @@ module Spree
     end
 
     def client_token
+      order = spree_current_order
       payment_method = Spree::PaymentMethod.find_by(type: 'Spree::Gateway::BraintreeVzeroDropInUi', active: true)
+      user = spree_current_user
 
-      if payment_method
-        token = payment_method.client_token(spree_current_order, spree_current_user)
+      if payment_method && (order.recaptcha_verified? || user)
+        token = payment_method.client_token(order, user)
         render_serialized_payload { { client_token: token } }
       else
         render_error_payload('Unable to generate client token')
