@@ -97,18 +97,18 @@ gem 'sassc', github: 'sass/sassc-ruby', group: :development
 # Spree extensions
 gem 'spree_braintree_vzero', git: 'https://github.com/mdavo6/spree_braintree_vzero.git', branch: 'master'
 gem 'spree_comments', git: 'https://github.com/ducl13/spree_comments.git'
-gem 'spree_gift_card', git: 'ssh://gerrit.mindvision.com.au/lib/spree_gift_card'
-gem 'spree_reimporter', git: 'ssh://gerrit.mindvision.com.au/lib/spree_reimporter', branch: 'spree-4-4'
-gem 'spree_reporter', git: 'ssh://gerrit.mindvision.com.au/lib/spree_reporter', branch: 'rails6'
+gem 'spree_gift_card', git: 'https://github.com/mindvision/spree_gift_card.git'
+gem 'spree_reimporter', git: 'https://github.com/mindvision/spree_reimporter.git', branch: 'spree-4-4'
+gem 'spree_reporter', git: 'https://github.com/mindvision/spree_reporter.git', branch: 'rails6'
 gem 'spree_related_products', github: 'spree-contrib/spree_related_products'
 gem 'spree_slider', git: 'https://github.com/spree-contrib/spree_slider.git'
 gem 'spree_sitemap', github: 'spree-contrib/spree_sitemap'
-gem 'spree_variant_options', git: 'ssh://gerrit.mindvision.com.au/lib/spree_variant_options', branch: 'rails6'
+gem 'spree_variant_options', git: 'https://github.com/mindvision/spree_variant_options.git', branch: 'rails6'
 
 gem 'activerecord-import'
 gem 'draper'
 gem 'figaro'
-gem 'fop_remote', git: 'ssh://gerrit.mindvision.com.au/lib/fop_remote', branch: 'master'
+gem 'fop_remote', git: 'https://github.com/mindvision/fop_remote.git', branch: 'master'
 gem 'simple_form'
 gem 'tinymce-rails', '~> 6.1'
 
