@@ -52,25 +52,13 @@ RSpec.describe Spree::Api::V2::Storefront::CheckoutController, type: :controller
       allow_any_instance_of(Spree::Gateway::BraintreeVzeroDropInUi).to receive(:client_token).and_return('test_token')
     end
 
-    context 'when a payment method found' do
-      before do
-        create(:payment_method, active: true, type: 'Spree::Gateway::BraintreeVzeroDropInUi')
-      end
+    it ' returns token when a payment method found and recaptcha is verified' do
+      create(:payment_method, active: true, type: 'Spree::Gateway::BraintreeVzeroDropInUi')
+      allow_any_instance_of(Spree::Order).to receive(:recaptcha_verified?).and_return(true)
 
-      it 'returns true when recaptcha_verified?' do
-        allow_any_instance_of(Spree::Order).to receive(:recaptcha_verified?).and_return(true)
-      end
+      spree_get :client_token
 
-      it 'returns true when user present' do
-        user = create(:spree_user)
-        allow(controller).to receive(:spree_current_user) { user }
-      end
-
-      after do
-        spree_get :client_token
-
-        expect(JSON.parse(response.body)).to eq('client_token' => 'test_token')
-      end
+      expect(JSON.parse(response.body)).to eq('client_token' => 'test_token')
     end
 
     it 'returns an error message if no payment method found' do

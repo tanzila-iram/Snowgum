@@ -33,12 +33,19 @@ module Spree
       end
     end
 
+    # Generates a client token for the Braintree Vzero Drop-In UI payment method.
+    #
+    # If the payment method is found and the order has been verified with reCAPTCHA,
+    # the client token is rendered as a serialized payload. Otherwise, an error
+    # payload is rendered.
+    #
+    # @return [void]
     def client_token
       order = spree_current_order
       payment_method = Spree::PaymentMethod.find_by(type: 'Spree::Gateway::BraintreeVzeroDropInUi', active: true)
       user = spree_current_user
 
-      if payment_method && (order.recaptcha_verified? || user)
+      if payment_method && order.recaptcha_verified?
         token = payment_method.client_token(order, user)
         render_serialized_payload { { client_token: token } }
       else
