@@ -44,29 +44,45 @@ RSpec.describe Spree::Api::V2::Storefront::CheckoutController, type: :controller
 
   describe '#client_token' do
     before do
-      store = create(:store)
-      order = create(:spree_order, store: store, token: 'valid_token')
-
-      allow(controller).to receive(:spree_current_order) { order }
-      allow(controller).to receive(:spree_current_store) { store }
+      @store = create(:store)
+      allow(controller).to receive(:spree_current_store) { @store }
       allow_any_instance_of(Spree::Gateway::BraintreeVzeroDropInUi).to receive(:client_token).and_return('test_token')
     end
 
-    it ' returns token when a payment method found and recaptcha is verified' do
-      create(:payment_method, active: true, type: 'Spree::Gateway::BraintreeVzeroDropInUi')
-      allow_any_instance_of(Spree::Order).to receive(:recaptcha_verified?).and_return(true)
+    context 'when order less than $24' do
+      it 'returns an error message' do
+        order = create(:spree_order, store: @store, token: 'valid_token', total: 23)
+        allow(controller).to receive(:spree_current_order) { order }
 
-      spree_get :client_token
+        spree_get :client_token
 
-      expect(JSON.parse(response.body)).to eq('client_token' => 'test_token')
+        expect(JSON.parse(response.body)).to eq('error' => 'Gateway returned unexpected response, please ring 03 8401 5907')
+      end
     end
 
-    it 'returns an error message if no payment method found' do
-      create(:payment_method, active: true, type: 'Spree::Gateway::InvalidGateway')
+    context 'when order $24 or over' do
+      before do
+        order = create(:spree_order, store: @store, token: 'valid_token', total: [24, 25].sample)
 
-      spree_get :client_token
+        allow(controller).to receive(:spree_current_order) { order }
+      end
 
-      expect(JSON.parse(response.body)).to eq('error' => 'Unable to generate client token')
+      it ' returns token when a payment method found and recaptcha is verified' do
+        create(:payment_method, active: true, type: 'Spree::Gateway::BraintreeVzeroDropInUi')
+        allow_any_instance_of(Spree::Order).to receive(:recaptcha_verified?).and_return(true)
+
+        spree_get :client_token
+
+        expect(JSON.parse(response.body)).to eq('client_token' => 'test_token')
+      end
+
+      it 'returns an error message if no payment method found' do
+        create(:payment_method, active: true, type: 'Spree::Gateway::InvalidGateway')
+
+        spree_get :client_token
+
+        expect(JSON.parse(response.body)).to eq('error' => 'Unable to generate client token')
+      end
     end
   end
 end

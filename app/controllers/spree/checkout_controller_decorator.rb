@@ -45,7 +45,9 @@ module Spree
       payment_method = Spree::PaymentMethod.find_by(type: 'Spree::Gateway::BraintreeVzeroDropInUi', active: true)
       user = spree_current_user
 
-      if payment_method && order.recaptcha_verified?
+      if order.total.to_f < 24
+        render_error_payload("Gateway returned unexpected response, please ring #{CLIENT_DETAILS[:phone]}")
+      elsif payment_method && order.recaptcha_verified?
         token = payment_method.client_token(order, user)
         render_serialized_payload { { client_token: token } }
       else
