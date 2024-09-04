@@ -23,52 +23,6 @@ GIT
       spree_frontend (>= 3.1.0)
 
 GIT
-  remote: https://github.com/mindvision/fop_remote.git
-  revision: 94ae4f3781ea2cc6a3fdc4178e6b3bc0f88785f8
-  branch: master
-  specs:
-    fop_remote (0.0.2)
-      rails (>= 4.0)
-
-GIT
-  remote: https://github.com/mindvision/spree_gift_card.git
-  revision: 95e74bbb6a699ec5e970e4015da833960745a39a
-  specs:
-    spree_gift_card (4.4.0)
-      spree_api (>= 4.4.0)
-      spree_backend (>= 4.4.0)
-      spree_core (>= 4.4.0)
-      spree_extension
-      spree_frontend (>= 4.4.0)
-
-GIT
-  remote: https://github.com/mindvision/spree_reimporter.git
-  revision: 6da542545acf5684339a2ae2f234037b1374f1fc
-  branch: spree-4-4
-  specs:
-    spree_reimporter (0.2.1)
-      rails (>= 4.2.2)
-      sidekiq (>= 4.0.0)
-      spree_core (>= 3.0.0)
-
-GIT
-  remote: https://github.com/mindvision/spree_reporter.git
-  revision: 4829c642c7242706924cac392f1db36915ad38a6
-  branch: rails6
-  specs:
-    spree_reporter (0.0.1)
-      rails (>= 4.2.2)
-      spree_core (>= 3.0.0)
-
-GIT
-  remote: https://github.com/mindvision/spree_variant_options.git
-  revision: f26a2ea0dda95c116bba7a484907452e9da8d86d
-  branch: rails6
-  specs:
-    spree_variant_options (3.1.0)
-      spree_core (>= 3.2)
-
-GIT
   remote: https://github.com/sass/sassc-ruby.git
   revision: 4fce2b635ca5d616a8b1381c64846410bc785ea4
   specs:
@@ -114,6 +68,14 @@ GIT
       sidekiq (>= 6.3)
 
 GIT
+  remote: ssh://gerrit.mindvision.com.au/lib/fop_remote
+  revision: fcd17992364e684149150ad6633c475d5b675afe
+  branch: master
+  specs:
+    fop_remote (0.0.1)
+      rails (>= 4.0)
+
+GIT
   remote: ssh://gerrit.mindvision.com.au/lib/mvi_production
   revision: c8d6fdbd57ab9d54d0e92c5582ebd1373646297a
   branch: snowgum-rails-6
@@ -126,6 +88,44 @@ GIT
       redis-rails (>= 3.1)
       statsd-ruby
       unicorn
+
+GIT
+  remote: ssh://gerrit.mindvision.com.au/lib/spree_gift_card
+  revision: 95e74bbb6a699ec5e970e4015da833960745a39a
+  specs:
+    spree_gift_card (4.4.0)
+      spree_api (>= 4.4.0)
+      spree_backend (>= 4.4.0)
+      spree_core (>= 4.4.0)
+      spree_extension
+      spree_frontend (>= 4.4.0)
+
+GIT
+  remote: ssh://gerrit.mindvision.com.au/lib/spree_reimporter
+  revision: 6da542545acf5684339a2ae2f234037b1374f1fc
+  branch: spree-4-4
+  specs:
+    spree_reimporter (0.2.1)
+      rails (>= 4.2.2)
+      sidekiq (>= 4.0.0)
+      spree_core (>= 3.0.0)
+
+GIT
+  remote: ssh://gerrit.mindvision.com.au/lib/spree_reporter
+  revision: 4829c642c7242706924cac392f1db36915ad38a6
+  branch: rails6
+  specs:
+    spree_reporter (0.0.1)
+      rails (>= 4.2.2)
+      spree_core (>= 3.0.0)
+
+GIT
+  remote: ssh://gerrit.mindvision.com.au/lib/spree_variant_options
+  revision: f26a2ea0dda95c116bba7a484907452e9da8d86d
+  branch: rails6
+  specs:
+    spree_variant_options (3.1.0)
+      spree_core (>= 3.2)
 
 GIT
   remote: ssh://gerrit.mindvision.com.au/mvi_deployment
@@ -281,7 +281,7 @@ GEM
       autoprefixer-rails (>= 9.1.0)
       popper_js (>= 1.16.1, < 2)
       sassc-rails (>= 2.0.0)
-    braintree (4.21.0)
+    braintree (4.20.0)
       builder (>= 3.2.4)
       rexml (>= 3.1.9)
     builder (3.2.4)
@@ -289,8 +289,8 @@ GEM
       activesupport (>= 3.0.0)
       uniform_notifier (~> 1.11)
     cancancan (3.4.0)
-    canonical-rails (0.2.15)
-      actionview (>= 4.1, <= 7.2)
+    canonical-rails (0.2.14)
+      rails (>= 4.1, <= 7.1)
     capybara (3.37.1)
       addressable
       matrix
@@ -306,12 +306,13 @@ GEM
     capybara-select-2 (0.5.1)
     carmen (1.1.3)
       activesupport (>= 3.0.0)
-    carrierwave (3.0.7)
-      activemodel (>= 6.0.0)
-      activesupport (>= 6.0.0)
+    carrierwave (2.2.2)
+      activemodel (>= 5.0.0)
+      activesupport (>= 5.0.0)
       addressable (~> 2.6)
       image_processing (~> 1.1)
       marcel (~> 1.0.0)
+      mini_mime (>= 0.1.3)
       ssrf_filter (~> 1.0)
     childprocess (4.1.0)
     coderay (1.1.3)
@@ -588,7 +589,7 @@ GEM
       redis-actionpack (>= 5.0, < 6)
       redis-activesupport (>= 5.0, < 6)
       redis-store (>= 1.2, < 2)
-    redis-store (1.11.0)
+    redis-store (1.10.0)
       redis (>= 4, < 6)
     regexp_parser (2.5.0)
     request_store (1.5.1)
@@ -817,7 +818,7 @@ GEM
       actionpack (>= 5.2)
       activesupport (>= 5.2)
       sprockets (>= 3.0.0)
-    ssrf_filter (1.1.2)
+    ssrf_filter (1.1.1)
     stackprof (0.2.21)
     state_machines (0.5.0)
     state_machines-activemodel (0.8.0)
