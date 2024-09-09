@@ -5,9 +5,13 @@ module Spree
     include StaminaFtpHelper
 
     after_commit :set_inspire_order, on: :create
+    before_save :remove_gift_card, if: ->(obj) {obj.state_changed?(to: "payment")}
 
     validates :special_instructions, length: { maximum: 60 }
 
+    def remove_gift_card
+      Spree::Payment.where(order_id: self.id).destroy_all
+    end
     ##
     # Refresh order after user has logged in. It updates cart with member prices if applicable.
     def refresh!
