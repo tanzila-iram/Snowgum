@@ -9,7 +9,7 @@ class ProductSerializer < Spree::V2::Storefront::ProductSerializer
   attribute :active_variants do |product|
     product.variants.not_discontinued.map do |variant|
       Spree::V2::Storefront::VariantSerializer.new(variant).serializable_hash[:data][:attributes].merge(
-        images: variant.images.map { |image| image.url(:large) }
+        images: variant.images.map { |image| { id: image.id, url: image.url(:large) } }
       )
     end
   end
