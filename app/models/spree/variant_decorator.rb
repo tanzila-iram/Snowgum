@@ -25,22 +25,5 @@ module Spree
       option_values.detect { |o| o.option_type.name == 'Colour' }
     end
 
-    ##
-    # Override images method to fetch images for color variant and avoid recursion
-    def images_new
-      method(:images).super_method.call
-    end
-
-    def images
-      color_value = option_value_colour
-      return super unless color_value # Fallback to default if no color option
-
-      # Find the first variant with the same color and return its images
-      color_variant = product.variants.find do |variant|
-        variant.id != self.id && variant.option_values.includes(:option_type).detect { |o| o.option_type.name == 'Colour' }
-      end
-
-      color_variant ? color_variant.images_new : super
-    end
   end
 end
