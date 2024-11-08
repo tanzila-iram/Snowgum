@@ -19,6 +19,11 @@
         <%= f.text_field :sku, class: 'form-control' %>
       </div>
 
+      <div class="form-group" data-hook="price">
+        <%= f.label :price, Spree.t(:price) %>
+        <%= f.text_field :price, value: number_to_currency(@variant.price, unit: ''), class: 'form-control' %>
+      </div>
+
       <div class="form-group" data-hook="tax_category">
         <%= f.label :tax_category_id, Spree.t(:tax_category) %>
         <%= f.collection_select(:tax_category_id, @tax_categories, :id, :name, { include_blank: Spree.t('match_choices.none') }, { class: 'select2' }) %>
