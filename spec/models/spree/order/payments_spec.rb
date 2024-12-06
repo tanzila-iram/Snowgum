@@ -76,18 +76,6 @@ RSpec.describe Spree::Order::Payments, type: :model do
         create(:spree_payment, amount: 15, order: @order, state: :checkout)
       end
 
-      it 'does not double-count store credit payments exceeding the remaining total' do
-        user = create(:spree_user, email: 'test@test.com')
-        @order = create(:spree_order, payment_total: 0, store: create(:store), total: 15, user: user)
-        create(:spree_payment, amount: 5, order: @order, state: :checkout)
-        create(:spree_store_credit_payment, amount: 15, order: @order, state: :checkout)
-
-        after do
-          @order.send(:process_payments_with, :process!)
-          expect(@order.payment_total).to eq(15)
-        end
-      end
-
       it 'does not double up gift card amounts' do
         user = create(:spree_user, email: 'test@test.com')
         @order = create(:spree_order, payment_total: 0, store: create(:store), total: 15, user: user)

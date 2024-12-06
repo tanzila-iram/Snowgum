@@ -69,10 +69,8 @@ module Spree
 
               next unless payment.completed?
 
-              # Ensure store credits and other partial payments are not double-counted.
-              if payment.source.is_a?(Spree::StoreCredit)
-                next if payment.amount > total_without_pending_store_credits
-              elsif !payment.source.is_a?(Spree::GiftCard) && (payment_total != total_without_pending_store_credits)
+              total_not_match = payment_total != total_without_pending_store_credits
+              if payment.completed? && !payment.source.is_a?(Spree::GiftCard) && !payment.source.is_a?(Spree::StoreCredit) && total_not_match
                 self.payment_total += payment.amount
               end
             end
