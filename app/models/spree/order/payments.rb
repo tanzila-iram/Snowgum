@@ -67,8 +67,10 @@ module Spree
 
               payment.public_send(method)
 
+              next unless payment.completed?
+
               total_not_match = payment_total != total_without_pending_store_credits
-              if payment.completed? && !payment.source.is_a?(Spree::GiftCard) && total_not_match
+              if payment.completed? && !payment.source.is_a?(Spree::GiftCard) && !payment.source.is_a?(Spree::StoreCredit) && total_not_match
                 self.payment_total += payment.amount
               end
             end
